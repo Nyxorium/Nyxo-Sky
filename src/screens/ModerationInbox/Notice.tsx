@@ -1,4 +1,4 @@
-import {useCallback, useRef, useState} from 'react'
+import {type RefObject, useCallback, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {AtUri, isAtUriString, isValidDid} from '@atproto/syntax'
 import {moderateProfile} from '@bsky/sdk/moderation'
@@ -348,13 +348,10 @@ function AppealDialog({
   data: tools.ozone.inbox.getActionedSubject.$OutputBody
   appealedAction: tools.ozone.inbox.defs.ActionView | undefined
 }) {
-  const t = useTheme()
-  const {i18n, t: l} = useLingui()
-  const ax = useAnalytics()
-  const [details, setDetails] = useState('')
+  const {t: l} = useLingui()
+  const [contentKey, setContentKey] = useState(0)
   const submitting = useRef(false)
   const appeal = useAppealModerationInboxSubjectMutation(data.src)
-  const invalidateInbox = useModerationInboxCacheMutation()
   const errorCode = matchXrpcError(
     appeal.error,
     tools.ozone.inbox.appealActionedSubject,
@@ -377,6 +374,58 @@ function AppealDialog({
       errorMessage = l`Failed to submit appeal. Please try again.`
       break
   }
+
+  return (
+    <Dialog.Outer
+      control={control}
+      onClose={() => {
+        appeal.reset()
+        setContentKey(k => k + 1)
+        submitting.current = false
+      }}
+      nativeOptions={{preventDismiss: appeal.isPending}}
+      webOptions={{
+        onBackgroundPress: () => {
+          if (!submitting.current) control.close()
+        },
+      }}>
+      <Dialog.Handle />
+      <AppealDialogContent
+        key={contentKey}
+        control={control}
+        data={data}
+        appealedAction={appealedAction}
+        appeal={appeal}
+        submitting={submitting}
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+      />
+    </Dialog.Outer>
+  )
+}
+
+function AppealDialogContent({
+  control,
+  data,
+  appealedAction,
+  appeal,
+  submitting,
+  errorCode,
+  errorMessage,
+}: {
+  control: Dialog.DialogControlProps
+  data: tools.ozone.inbox.getActionedSubject.$OutputBody
+  appealedAction: tools.ozone.inbox.defs.ActionView | undefined
+  appeal: ReturnType<typeof useAppealModerationInboxSubjectMutation>
+  submitting: RefObject<boolean>
+  errorCode: string | undefined
+  errorMessage: string
+}) {
+  const t = useTheme()
+  const {i18n, t: l} = useLingui()
+  const ax = useAnalytics()
+  const invalidateInbox = useModerationInboxCacheMutation()
+  const [details, setDetails] = useState('')
 
   const detailsLength = countGraphemes(details)
   const isOverLimit = detailsLength > MAX_REPORT_REASON_GRAPHEME_LENGTH
@@ -441,90 +490,75 @@ function AppealDialog({
   )
 
   return (
-    <Dialog.Outer
-      control={control}
-      onClose={() => {
-        appeal.reset()
-        setDetails('')
-        submitting.current = false
-      }}
-      nativeOptions={{preventDismiss: appeal.isPending}}
-      webOptions={{
-        onBackgroundPress: () => {
-          if (!submitting.current) control.close()
-        },
-      }}>
-      <Dialog.Handle />
-      <Dialog.ScrollableInner
-        label={l`Appeal this decision`}
-        contentContainerStyle={[a.px_0, a.pt_0]}
-        header={
-          <Dialog.Header renderLeft={cancelButton} renderRight={submitButton}>
-            <Dialog.HeaderText>
-              <Trans>Appeal</Trans>
-            </Dialog.HeaderText>
-          </Dialog.Header>
-        }>
-        <View style={[a.p_lg, a.gap_lg]}>
-          <Text style={[a.text_md]}>
-            <Trans>
-              Tell us why you believe this decision was a mistake. We will
-              review your appeal along with the original content.
-            </Trans>
-          </Text>
+    <Dialog.ScrollableInner
+      label={l`Appeal this decision`}
+      contentContainerStyle={[a.px_0, a.pt_0]}
+      header={
+        <Dialog.Header renderLeft={cancelButton} renderRight={submitButton}>
+          <Dialog.HeaderText>
+            <Trans>Appeal</Trans>
+          </Dialog.HeaderText>
+        </Dialog.Header>
+      }>
+      <View style={[a.p_lg, a.gap_lg]}>
+        <Text style={[a.text_md]}>
+          <Trans>
+            Tell us why you believe this decision was a mistake. We will review
+            your appeal along with the original content.
+          </Trans>
+        </Text>
 
-          {appeal.isError ? (
-            <Admonition type="error">{errorMessage}</Admonition>
-          ) : null}
-          {errorCode ? (
-            <Button
-              label={l`Reload notice`}
-              size="small"
-              color="secondary"
-              onPress={() =>
-                control.close(() => {
-                  void invalidateInbox()
-                })
-              }>
-              <ButtonText>
-                <Trans>Reload notice</Trans>
-              </ButtonText>
-            </Button>
-          ) : null}
-          <View style={[a.gap_2xs]}>
-            <View style={[a.flex_row, a.align_center, a.justify_between]}>
-              <Text style={[a.text_sm, t.atoms.text_contrast_high]}>
-                <Trans>Reason for appeal</Trans>
-              </Text>
-              <Text
-                accessibilityLabel={counterAccessibilityLabel}
-                accessibilityHint=""
-                style={[
-                  a.text_sm,
-                  isOverLimit
-                    ? {color: t.palette.negative_500}
-                    : t.atoms.text_contrast_medium,
-                  {fontVariant: ['tabular-nums']},
-                ]}>
-                {i18n.number(detailsLength)}/
-                {i18n.number(MAX_REPORT_REASON_GRAPHEME_LENGTH)}
-              </Text>
-            </View>
-            <Dialog.Input
-              testID="moderationInboxAppealInput"
-              label={l`Reason for appeal`}
-              value={details}
-              onChangeText={setDetails}
-              editable={!appeal.isPending}
-              autoFocus
-              multiline
-              numberOfLines={3}
-              isInvalid={isOverLimit}
-              maxLength={MAX_REPORT_REASON_GRAPHEME_LENGTH * 10}
-            />
+        {appeal.isError ? (
+          <Admonition type="error">{errorMessage}</Admonition>
+        ) : null}
+        {errorCode ? (
+          <Button
+            label={l`Reload notice`}
+            size="small"
+            color="secondary"
+            onPress={() =>
+              control.close(() => {
+                void invalidateInbox()
+              })
+            }>
+            <ButtonText>
+              <Trans>Reload notice</Trans>
+            </ButtonText>
+          </Button>
+        ) : null}
+        <View style={[a.gap_2xs]}>
+          <View style={[a.flex_row, a.align_center, a.justify_between]}>
+            <Text style={[a.text_sm, t.atoms.text_contrast_high]}>
+              <Trans>Reason for appeal</Trans>
+            </Text>
+            <Text
+              accessibilityLabel={counterAccessibilityLabel}
+              accessibilityHint=""
+              style={[
+                a.text_sm,
+                isOverLimit
+                  ? {color: t.palette.negative_500}
+                  : t.atoms.text_contrast_medium,
+                {fontVariant: ['tabular-nums']},
+              ]}>
+              {i18n.number(detailsLength)}/
+              {i18n.number(MAX_REPORT_REASON_GRAPHEME_LENGTH)}
+            </Text>
           </View>
+          <Dialog.Input
+            testID="moderationInboxAppealInput"
+            label={l`Reason for appeal`}
+            value={details}
+            onChangeText={setDetails}
+            editable={!appeal.isPending}
+            autoFocus
+            multiline
+            numberOfLines={3}
+            isInvalid={isOverLimit}
+            maxLength={MAX_REPORT_REASON_GRAPHEME_LENGTH * 10}
+          />
         </View>
-      </Dialog.ScrollableInner>
-    </Dialog.Outer>
+      </View>
+    </Dialog.ScrollableInner>
   )
 }
