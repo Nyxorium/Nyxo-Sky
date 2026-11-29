@@ -22,6 +22,7 @@ import {
   filterModeratedLinkViews,
   linksFromProfileView,
   linksFromRecords,
+  sameLabels,
 } from './record'
 import {type ProfileLink} from './types'
 
@@ -117,6 +118,7 @@ export function useWriteProfileLinks() {
           before.cid &&
           before.url === link.url &&
           before.title === link.title &&
+          sameLabels(before.labels, link.labels) &&
           sameIcon(before.icon, link.icon)
         ) {
           return {
@@ -128,6 +130,12 @@ export function useWriteProfileLinks() {
           url: link.url as UriString,
           title: link.title,
           icon: link.icon,
+          labels: link.labels?.length
+            ? {
+                $type: 'com.atproto.label.defs#selfLabels' as const,
+                values: link.labels.map(val => ({val})),
+              }
+            : undefined,
           createdAt: toDatetimeString(new Date()),
         }
         const res = before?.uri

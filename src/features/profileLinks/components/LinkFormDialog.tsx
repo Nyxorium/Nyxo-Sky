@@ -31,6 +31,40 @@ import {SupportedSitesDialog} from './SupportedSitesDialog'
 /** The counter stays out of the way until the title is getting long. */
 const SHOW_COUNTER_FROM = 20
 
+const LABEL_OPTIONS = [
+  {val: 'sexual', name: 'Suggestive'},
+  {val: 'nudity', name: 'Nudity'},
+  {val: 'porn', name: 'Porn'},
+  {val: 'graphic-media', name: 'Graphic media'},
+] as const
+
+function sameLabels(a: string[] = [], b: string[] = []) {
+  return a.length === b.length && a.every(v => b.includes(v))
+}
+
+function LabelChip({
+  label,
+  selected,
+  onPress,
+  testID,
+}: {
+  label: string
+  selected: boolean
+  onPress: () => void
+  testID: string
+}) {
+  return (
+    <Button
+      testID={testID}
+      label={label}
+      size="small"
+      color={selected ? 'primary' : 'secondary'}
+      onPress={onPress}>
+      <ButtonText>{label}</ButtonText>
+    </Button>
+  )
+}
+
 /**
  * Turns a page title into something pill-sized: the part before a separator
  * like " | " or " - " (sites append a tagline or their name), cut back to the
@@ -111,6 +145,11 @@ function LinkFormInner({
   const [input, setInput] = useState(startingInput)
   const [touched, setTouched] = useState(false)
   const [title, setTitle] = useState(link?.title ?? '')
+  const [labels, setLabels] = useState<string[]>(link?.labels ?? [])
+  const toggleLabel = (val: string) =>
+    setLabels(prev =>
+      prev.includes(val) ? prev.filter(v => v !== val) : [...prev, val],
+    )
   /*
    * Before saving a new destination we ask the link preview service whether
    * the page exists, and fetch the site's icon. Some sites block scrapers, so
@@ -169,7 +208,10 @@ function LinkFormInner({
 
   const nextTitle = title.trim() || undefined
   const isUnchanged =
-    isEditing && targetUrl === link.url && nextTitle === link.title
+    isEditing &&
+    targetUrl === link.url &&
+    nextTitle === link.title &&
+    sameLabels(labels, link.labels)
   const canSave =
     !validation.isEmpty &&
     !validation.isInsecure &&
@@ -234,6 +276,7 @@ function LinkFormInner({
     }
     const saved: ProfileLink = {url: targetUrl}
     if (nextTitle) saved.title = nextTitle
+    if (labels.length) saved.labels = labels
     if (icon) saved.icon = icon
     if (iconUrl) saved.iconUrl = iconUrl
     // an edit rewrites the same record, so a report on it still points here
@@ -390,6 +433,23 @@ function LinkFormInner({
                 </TextField.SuffixText>
               ) : null}
             </TextField.Root>
+          </View>
+
+          <View>
+            <TextField.LabelText>
+              <Trans>Content labels (optional)</Trans>
+            </TextField.LabelText>
+            <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
+              {LABEL_OPTIONS.map(o => (
+                <LabelChip
+                  key={o.val}
+                  testID={`profileLinkLabel_${o.val}`}
+                  label={o.name}
+                  selected={labels.includes(o.val)}
+                  onPress={() => toggleLabel(o.val)}
+                />
+              ))}
+            </View>
           </View>
         </View>
 
