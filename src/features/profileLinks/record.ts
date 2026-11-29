@@ -10,6 +10,21 @@ import {
 } from './providers'
 import {MAX_PROFILE_LINKS, MAX_TITLE_LENGTH, type ProfileLink} from './types'
 
+export function sameLabels(a: string[] = [], b: string[] = []): boolean {
+  return a.length === b.length && a.every(v => b.includes(v))
+}
+
+/** The self-label values on a link record */
+function selfLabelValues(labels: unknown): string[] {
+  if (!labels || typeof labels !== 'object') return []
+  const {$type, values} = labels as {$type?: string; values?: unknown}
+  if ($type !== 'com.atproto.label.defs#selfLabels') return []
+  if (!Array.isArray(values)) return []
+  return (values as {val?: unknown}[]).flatMap(v =>
+    typeof v?.val === 'string' ? [v.val] : [],
+  )
+}
+
 /**
  * Whether a link can be shown. The AppView applies the same rules, but any
  * client can write link records, so the app checks again.
@@ -86,6 +101,8 @@ export function linksFromRecords(
       : ''
     if (title) link.title = title
     if (record.value.icon) link.icon = record.value.icon
+    const labels = selfLabelValues(record.value.labels)
+    if (labels.length) link.labels = labels
     links.push(link)
   }
   return links
@@ -107,6 +124,7 @@ export function sameProfileLinks(a: ProfileLink[], b: ProfileLink[]): boolean {
         link.url === b[i].url &&
         link.title === b[i].title &&
         link.uri === b[i].uri &&
+        sameLabels(link.labels, b[i].labels) &&
         (link.icon && getBlobCidString(link.icon)) ===
           (b[i].icon && getBlobCidString(b[i].icon)),
     )

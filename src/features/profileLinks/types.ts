@@ -17,6 +17,7 @@ export type ProfileLink = {
   /** The `app.bsky.actor.link` record, once the link has been saved. */
   uri?: string
   cid?: string
+  labels?: string[]
 }
 
 export const MAX_PROFILE_LINKS = 10
