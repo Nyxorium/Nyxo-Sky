@@ -191,6 +191,18 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
   const formatPostStatCount = useFormatPostStatCount()
 
   const post = postShadow
+  const isMe = post.author.did === currentAccount?.did
+  const hideLikes = useIsImpressionHidden('likes', isMe)
+  const hideReposts = useIsImpressionHidden('reposts', isMe)
+  const hideQuotes = useIsImpressionHidden('quotes', isMe)
+  const hideBookmarks = useIsImpressionHidden('bookmarks', isMe)
+  const hasEngagement =
+    post.repostCount !== 0 ||
+    post.likeCount !== 0 ||
+    post.quoteCount !== 0 ||
+    (post.bookmarkCount !== 0 &&
+      (!hideLikes || !hideReposts || post.quoteCount !== 0 || !hideBookmarks))
+
   const record = item.value.post.record
   const postNumbering = item.value
   const showPostNumber = useHasThreadItemPostNumber(postNumbering)
@@ -209,13 +221,6 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
   const threadRootUri = record.reply?.root?.uri || post.uri
   const authorHref = makeProfileLink(post.author)
   const isThreadAuthor = getThreadAuthor(post, record) === currentAccount?.did
-
-  const isMe = post.author.did === currentAccount?.did
-
-  const hideLikes = useIsImpressionHidden('likes', isMe)
-  const hideReposts = useIsImpressionHidden('reposts', isMe)
-  const hideQuotes = useIsImpressionHidden('quotes', isMe)
-  const hideBookmarks = useIsImpressionHidden('bookmarks', isMe)
 
   const pronouns = post.author.pronouns
     ? ' \u00B7 ' + post.author.pronouns
@@ -420,14 +425,7 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
               isThreadAuthor={isThreadAuthor}
               showViewCount={showViewCount}
             />
-            {(post.repostCount !== 0 ||
-              post.likeCount !== 0 ||
-              post.quoteCount !== 0 ||
-              post.bookmarkCount !== 0) &&
-            (!hideLikes ||
-              !hideReposts ||
-              post.quoteCount !== 0 ||
-              !hideBookmarks) ? (
+            {hasEngagement ? (
               // Show this section unless we're *sure* it has no engagement.
               <View
                 style={[
@@ -529,6 +527,7 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
             <View
               style={[
                 a.pb_2xs,
+                !hasEngagement && a.pt_sm,
                 {
                   marginLeft: -5,
                 },
