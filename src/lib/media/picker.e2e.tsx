@@ -55,7 +55,7 @@ async function getFile() {
  */
 async function getAndroidFile() {
   const asset = Asset.fromModule(
-    require('../../../assets/images/welcome-modal-bg.jpg'),
+    require('../../../assets/kawaii.png'), // images/welcome-modal-bg.jpg
   )
   await asset.downloadAsync()
 

@@ -454,6 +454,7 @@ let FeedItemInner = ({
               onPressReply={onPressReply}
               logContext="FeedItem"
               threadgateRecord={threadgateRecord}
+              postNumbering={postNumbering}
               onShowLess={onShowLess}
             />
             <KnownLikers

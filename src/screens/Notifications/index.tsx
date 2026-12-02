@@ -60,6 +60,7 @@ import {Link} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import {type Metrics, useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
+import {useViewTailorPrefs} from '#/state/preferences/view-tailor-prefs'
 
 type Props = NativeStackScreenProps<
   NotificationsTabNavigatorParams,
@@ -70,20 +71,23 @@ export function NotificationsScreen({}: Props) {
   const {t: l} = useLingui()
   const t = useTheme()
   const {openComposer} = useOpenComposer()
+  const {tailors} = useViewTailorPrefs()
 
   return (
     <Layout.Screen testID="notificationsScreen" noInsetTop={IS_NATIVE}>
       <HomeHeaderModeProvider>
         <NotificationsScreenInner />
       </HomeHeaderModeProvider>
-      <FAB
-        testID="composeFAB"
-        onPress={() => openComposer({logContext: 'Fab'})}
-        icon={<EditBigIcon size="lg" fill={t.palette.white} />}
-        accessibilityRole="button"
-        accessibilityLabel={l({message: 'New post', context: 'action'})}
-        accessibilityHint=""
-      />
+      {tailors.newPostButton && (
+        <FAB
+          testID="composeFAB"
+          onPress={() => openComposer({logContext: 'Fab'})}
+          icon={<EditBigIcon size="lg" fill={t.palette.white} />}
+          accessibilityRole="button"
+          accessibilityLabel={l({message: 'New post', context: 'action'})}
+          accessibilityHint=""
+        />
+      )}
     </Layout.Screen>
   )
 }

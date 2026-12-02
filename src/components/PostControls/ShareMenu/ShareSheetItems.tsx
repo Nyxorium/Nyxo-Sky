@@ -1,33 +1,49 @@
 import {useMemo} from 'react'
+import {Linking} from 'react-native'
 import {AtUri} from '@atproto/syntax'
 import {Trans, useLingui} from '@lingui/react/macro'
+import {useNavigation} from '@react-navigation/native'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {makeProfileLink} from '#/lib/routes/links'
+import {type NavigationProp} from '#/lib/routes/types'
 import {simpleShareText} from '#/lib/sharing'
 import {toShareUrl} from '#/lib/strings/url-helpers'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useSwitchboardPrefs} from '#/state/preferences/switchboard-prefs'
+import {useViewTailorPrefs} from '#/state/preferences/view-tailor-prefs'
 import {precachePost} from '#/state/queries/post'
 import {useSession} from '#/state/session'
 import {
   Bookmark_Filled_Corner0_Rounded as BookmarkFilledIcon,
   Bookmark_Stroke2_Corner0_Rounded as BookmarkIcon,
 } from '#/components/icons/Bookmark'
+import {Mark as BlueskyIcon} from '#/components/icons/brands/Mark'
 import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
+import {Image_Stroke2_Corner2_Rounded as ImageIcon} from '#/components/icons/Image'
 import * as Menu from '#/components/Menu'
-import {type ShareAction} from '#/components/ShareDialog/ShareRow'
+import {INSTAGRAM_APPEARANCE} from '#/components/ShareDialog/SharePlatformIcon'
+import {
+  type ShareAction,
+  type ShareAppTile,
+} from '#/components/ShareDialog/ShareRow'
 import {ShareSheetOuter} from '#/components/ShareDialog/ShareSheet'
 import {type ShareSubject} from '#/components/ShareDialog/types'
+import {useAnalytics} from '#/analytics'
+import {
+  useCanSharePostImage,
+  useInstagramStoryAvailable,
+} from '#/features/postImage'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import {usePostBookmark} from '../BookmarkButton'
 import {type ShareMenuItemsProps} from './ShareMenuItems.types'
 
 /**
- * The redesigned share sheet (APP-3670) for a post, behind
- * `share_destinations:enable`. Adds Save to the shared sheet.
+ * The share sheet for a post. Adds Save to the shared sheet.
  */
 export function ShareSheetItems({
   post,
+  postNumbering,
   onShare,
   logContext,
 }: ShareMenuItemsProps): React.ReactNode {
@@ -35,6 +51,10 @@ export function ShareSheetItems({
   const {t: l} = useLingui()
   const [devModeEnabled] = useDevMode()
   const queryClient = useQueryClient()
+  const navigation = useNavigation<NavigationProp>()
+  const ax = useAnalytics()
+  const {tailors} = useViewTailorPrefs()
+  const {switches} = useSwitchboardPrefs()
 
   const postUri = post.uri
   const postAuthor = useProfileShadow(post.author)
@@ -44,10 +64,16 @@ export function ShareSheetItems({
     entryPoint: 'ShareMenu',
   })
 
-  const href = useMemo(() => {
+  const {href, hrefDID, bskyUrl} = useMemo(() => {
     const urip = new AtUri(postUri)
-    return makeProfileLink(postAuthor, 'post', urip.rkey)
+    return {
+      href: makeProfileLink(postAuthor, 'post', urip.rkey),
+      hrefDID: `/profile/${postAuthor.did}/post/${urip.rkey}`,
+      bskyUrl: `https://bsky.app/profile/${postAuthor.handle}/post/${urip.rkey}`,
+    }
   }, [postUri, postAuthor])
+
+  const activeHref = switches.shareByDID ? hrefDID : href
 
   const hideInPWI = useMemo(() => {
     return !!postAuthor.labels?.find(
@@ -59,7 +85,7 @@ export function ShareSheetItems({
     type: 'post',
     uri: postUri,
     authorDid: postAuthor.did,
-    url: toShareUrl(href),
+    url: toShareUrl(activeHref),
     title: l({
       message: `Post by @${postAuthor.handle} on Bluesky`,
       comment: 'Prefilled subject line when sharing a post to email or Reddit',
@@ -70,7 +96,72 @@ export function ShareSheetItems({
     chatEmbed: postUri,
   }
 
-  const actions: ShareAction[] = hasSession
+  const canShareImage = useCanSharePostImage(post)
+  const canShareStory = useInstagramStoryAvailable({enabled: canShareImage})
+  const openPostImage = (mode: 'story' | 'image') => {
+    ax.metric('share:press:postImage', {
+      uri: postUri,
+      authorDid: postAuthor.did,
+      mode,
+    })
+    onShare()
+    navigation.navigate('PostImage', {
+      name: postAuthor.did,
+      rkey: new AtUri(postUri).rkey,
+      mode,
+      opThreadPostIndex: postNumbering?.opThreadPostIndex,
+      opThreadPostCount: postNumbering?.opThreadPostCount,
+    })
+  }
+
+  const appTiles: ShareAppTile[] = canShareStory
+    ? [
+        {
+          id: 'instagramStory',
+          label: l({
+            message: 'Story',
+            comment:
+              'Share menu tile with the Instagram logo that shares the post to an Instagram story',
+          }),
+          accessibilityLabel: l`Share to Instagram Story`,
+          appearance: INSTAGRAM_APPEARANCE,
+          onPress: () => openPostImage('story'),
+        },
+      ]
+    : []
+
+  const imageActions: ShareAction[] = canShareImage
+    ? [
+        {
+          id: 'shareAsImage',
+          label: l({
+            message: 'Image',
+            comment:
+              'Share menu item that turns the post into a picture to share or save',
+          }),
+          accessibilityLabel: l`Share as image`,
+          icon: ImageIcon,
+          onPress: () => openPostImage('image'),
+        },
+      ]
+    : []
+
+  const openInBskyActions: ShareAction[] = tailors.openInBluesky
+    ? [
+        {
+          id: 'openInBluesky',
+          label: l`Open in Bluesky`,
+          accessibilityLabel: l`Open in Bluesky`,
+          icon: BlueskyIcon,
+          onPress: () => {
+            void Linking.openURL(bskyUrl)
+            onShare()
+          },
+        },
+      ]
+    : []
+
+  const saveActions: ShareAction[] = hasSession
     ? [
         {
           id: 'save',
@@ -95,6 +186,8 @@ export function ShareSheetItems({
       ]
     : []
 
+  const actions = [...saveActions, ...openInBskyActions, ...imageActions]
+
   const onShareATURI = () => {
     void simpleShareText(postUri)
   }
@@ -107,6 +200,7 @@ export function ShareSheetItems({
     <ShareSheetOuter
       subject={subject}
       actions={actions}
+      appTiles={appTiles}
       onShare={onShare}
       onBeforeSendToChat={() => precachePost(queryClient, postUri, post)}>
       {devModeEnabled && (

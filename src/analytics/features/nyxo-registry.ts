@@ -39,10 +39,6 @@ export const NYXO_GATE_REGISTRY: Partial<Record<Features, GateRegistryEntry>> =
       label: 'Atmosphere Explore',
       description: 'Show the Atmosphere tab in drawer/left nav',
     },
-    [Features.ShareDestinationsEnable]: {
-      label: 'Share Destinations Enable',
-      description: '',
-    },
     [Features.FollowingV2Enable]: {
       label: 'Following v2 Enable',
       description: '',

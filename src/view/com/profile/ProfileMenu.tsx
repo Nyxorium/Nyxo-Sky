@@ -60,16 +60,13 @@ import {
   useReportDialogControl,
 } from '#/components/moderation/ReportDialog'
 import * as Prompt from '#/components/Prompt'
-import {
-  ShareSheet,
-  useShareSheetEnabled,
-} from '#/components/ShareDialog/ShareSheet'
+import {ShareSheet} from '#/components/ShareDialog/ShareSheet'
 import * as Toast from '#/components/Toast'
 import {useFullVerificationState} from '#/components/verification'
 import {VerificationCreatePrompt} from '#/components/verification/VerificationCreatePrompt'
 import {VerificationRemovePrompt} from '#/components/verification/VerificationRemovePrompt'
 import {useAnalytics} from '#/analytics'
-import {IS_WEB} from '#/env'
+import {IS_NATIVE, IS_WEB} from '#/env'
 import {useActorStatus, useLiveNowConfig} from '#/features/liveNow'
 import {EditLiveDialog} from '#/features/liveNow/components/EditLiveDialog'
 import {GoLiveDialog} from '#/features/liveNow/components/GoLiveDialog'
@@ -121,7 +118,6 @@ let ProfileMenu = ({
   const addToListsDialogControl = useDialogControl()
   const reportLinkDialogControl = useDialogControl()
   const shareSheetControl = useDialogControl()
-  const shareSheetEnabled = useShareSheetEnabled()
   const reportableLinks = useReportableProfileLinks(profile)
   const control = useLabelsOnMeDialogControl()
   const altLabelDisplayProfile = useAltLabelDisplayProfile()
@@ -340,7 +336,7 @@ let ProfileMenu = ({
                 testID="profileHeaderDropdownShareBtn"
                 label={l`Copy link to profile`}
                 onPress={() => {
-                  if (shareSheetEnabled) {
+                  if (IS_NATIVE) {
                     // the sheet shows the logged-out warning itself
                     shareSheetControl.open()
                   } else if (showLoggedOutWarning) {
@@ -660,7 +656,7 @@ let ProfileMenu = ({
         profile={profile}
         onBlock={blockAccount}
       />
-      {shareSheetEnabled && (
+      {IS_NATIVE && (
         <ShareSheet
           control={shareSheetControl}
           subject={{
