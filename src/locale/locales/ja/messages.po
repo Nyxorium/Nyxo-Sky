@@ -8,7 +8,7 @@ msgstr ""
 "Language: ja\n"
 "Project-Id-Version: 49a8cb746fbc2ae5707392ee41ddec4c\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-10-22 08:29\n"
+"PO-Revision-Date: 2026-12-03 11:22\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -18,9 +18,9 @@ msgstr ""
 "X-Crowdin-File: /main/src/locale/locales/en/messages.po\n"
 "X-Crowdin-File-ID: 11\n"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:71
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:110
 msgid "Your account may already be suspended or at risk of suspension. See your notices for details."
-msgstr ""
+msgstr "あなたのアカウントは既に停止されているか、停止される可能性があります。詳細は通知をご覧ください。"
 
 #: src/screens/Signup/StepSelectProvider/index.tsx:107
 msgid " to create your account, then sign in here."
@@ -53,14 +53,14 @@ msgstr "「{0}」"
 #. placeholder {1}: info.creatorHandle
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:436
 msgid "“{0}” feed by @{1} on Bluesky"
-msgstr ""
+msgstr "Blueskyの@{1}による“{0}”フィード"
 
 #. Prefilled subject line when sharing a list to email or Reddit
 #. placeholder {0}: list.name
 #. placeholder {1}: list.creator.handle
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:390
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:391
 msgid "“{0}” list by @{1} on Bluesky"
-msgstr ""
+msgstr "Blueskyの@{1}による\"{0}\"リスト"
 
 #. Accessibility label for a category (e.g. Art, Video Games, Sports, etc.) that shows suggested accounts for the user to follow. The tab is currently selected.
 #: src/components/InterestTabs.tsx:333
@@ -77,7 +77,7 @@ msgstr "「{post}」"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPreview.tsx:129
 msgid "“{text}”"
-msgstr ""
+msgstr "「{text}」"
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:388
 msgid "(Account)"
@@ -150,12 +150,12 @@ msgstr "{0, plural, other {#日}}"
 #. placeholder {0}: profile.followersCount
 #: src/screens/Atmosphere/components/AppCard/AppCardParts.tsx:114
 msgid "{0, plural, one {# follower on Bluesky} other {# followers on Bluesky}}"
-msgstr ""
+msgstr "{0, plural, other {Blueskyのフォロワー#人}}"
 
 #. placeholder {0}: knownFollowers.count
 #: src/screens/Atmosphere/components/AppCard/AppKnownFollowers.tsx:49
 msgid "{0, plural, one {# follower you know} other {# followers you know}}"
-msgstr ""
+msgstr "{0, plural, other {知っているフォロワー#人}}"
 
 #. placeholder {0}: profile.followersCount ?? 0
 #: src/screens/Profile/ProfileFollowers.tsx:33
@@ -198,12 +198,6 @@ msgstr "{0, plural, other {# いいね}}"
 msgid "{0, plural, one {# member} other {# members}}"
 msgstr "{0, plural, other {メンバー#人}}"
 
-#. How long it takes to read an article, in minutes, e.g. “5 min read”.
-#. placeholder {0}: view.readingTime
-#: src/components/atmosphere/StandardSite/Document.tsx:199
-msgid "{0, plural, one {# min read} other {# min read}}"
-msgstr ""
-
 #. placeholder {0}: diff.value
 #: src/lib/hooks/useTimeAgo.ts:149
 msgid "{0, plural, one {# minute} other {# minutes}}"
@@ -224,12 +218,6 @@ msgstr "{0, plural, other {#個の新規参加リクエスト}}"
 #: src/components/dms/MessageItem.tsx:383
 msgid "{0, plural, one {# person} other {# people}} reacted – {1}"
 msgstr "{0, plural, other {#人}}がリアクションしました – {1}"
-
-#. Accessibility label for a scrollable row of photos. The number is how many photos are in it.
-#. placeholder {0}: images.length
-#: src/components/atmosphere/Gallery/GalleryCard.tsx:327
-msgid "{0, plural, one {# photo} other {# photos}}"
-msgstr ""
 
 #. placeholder {0}: post.quoteCount ?? 0
 #: src/screens/Post/PostQuotes.tsx:37
@@ -258,6 +246,12 @@ msgstr "{0, plural, other {#秒}}"
 #: src/view/shell/Drawer.tsx:560
 msgid "{0, plural, one {# unread item} other {# unread items}}"
 msgstr "{0, plural, other {#件の未読}}"
+
+#. At least this many apps are in the Atmosphere apps catalog, rounded down to a multiple of 10, e.g. "90+ apps in the Atmosphere".
+#. placeholder {0}: Math.floor(count / 10) * 10
+#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:228
+msgid "{0, plural, one {#+ app in the Atmosphere} other {#+ apps in the Atmosphere}}"
+msgstr ""
 
 #. How long it takes to read an article, in minutes. Displayed in a short form, e.g. "5m" for 5 minutes.
 #. placeholder {0}: view.readingTime
@@ -368,7 +362,7 @@ msgstr "{0}と{1}がチャットに追加されました"
 #. placeholder {0}: app.title
 #: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:40
 msgid "{0} details"
-msgstr ""
+msgstr "{0}の詳細"
 
 #. placeholder {0}: profile.followsCount || 0
 #: src/screens/Profile/Header/Metrics.tsx:74
@@ -608,85 +602,85 @@ msgid "{accountCount, plural, one {# account} other {# accounts}}, {feedCount, p
 msgstr "{accountCount, plural, other {#アカウント}}、{feedCount, plural, other {#個のフィード}}"
 
 #. Accessibility label for a like button, e.g. “Favorite, 3 favorites” or “Recommend, 3 recommendations”. Both parts are already translated.
-#: src/components/atmosphere/Likes/LikeButton.tsx:171
+#: src/components/atmosphere/Likes/LikeButton.tsx:166
 msgid "{action}, {countLabel}"
-msgstr ""
+msgstr "{action}、{countLabel}"
 
 #. Two people recommended an article, e.g. "Eric and Dan recommended an article". {actor} and {secondActor} are names.
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:58
 msgid "{actor} and {secondActor} recommended an article"
-msgstr ""
+msgstr "{actor}と{secondActor}が記事をおすすめしました"
 
 #. Two people subscribed to a publication, e.g. "Eric and Dan subscribed to a publication". {actor} and {secondActor} are names.
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:96
 msgid "{actor} and {secondActor} subscribed to a publication"
-msgstr ""
+msgstr "{actor}と{secondActor}が媒体を購読しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:65
 msgid "{actor} and <0>{others, plural, one {# other} other {# others}}</0> recommended an article"
-msgstr ""
+msgstr "{actor}、<0>{others, plural, other {他#人}}</0>が記事をおすすめしました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:103
 msgid "{actor} and <0>{others, plural, one {# other} other {# others}}</0> subscribed to a publication"
-msgstr ""
+msgstr "{actor}、<0>{others, plural, other {他#人}}</0>が媒体を購読しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:145
 msgid "{actor} is live"
-msgstr ""
+msgstr "{actor}はライブ中"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:138
 msgid "{actor} is live · <0>{count, plural, one {# livestream} other {# livestreams}}</0>"
-msgstr ""
+msgstr "{actor}はライブ配信中 · <0>{count, plural, other {#件のライブ配信}}</0>"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:125
 msgid "{actor} posted <0>{count, plural, one {# gallery} other {# galleries}}</0>"
-msgstr ""
+msgstr "{actor}が<0>{count, plural, other {#件のギャラリー}}</0>を投稿しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:132
 msgid "{actor} posted a gallery"
-msgstr ""
+msgstr "{actor} がギャラリーを投稿しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:37
 msgid "{actor} published <0>{count, plural, one {# article} other {# articles}}</0>"
-msgstr ""
+msgstr "{actor}が<0>{count, plural, other {#件の記事}}</0>を公開しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:44
 msgid "{actor} published an article"
-msgstr ""
+msgstr "{actor}が記事を公開しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:75
 msgid "{actor} recommended <0>{count, plural, one {# article} other {# articles}}</0>"
-msgstr ""
+msgstr "{actor}が<0>{count, plural, other {#件の記事}}</0>をおすすめしました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:82
 msgid "{actor} recommended an article"
-msgstr ""
+msgstr "{actor}が記事をおすすめしました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:113
 msgid "{actor} subscribed to <0>{count, plural, one {# publication} other {# publications}}</0>"
-msgstr ""
+msgstr "{actor}が<0>{count, plural, other {#個の媒体}}</0>を購読しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:120
 msgid "{actor} subscribed to a publication"
-msgstr ""
+msgstr "{actor}が媒体を購読しました"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:156
 msgid "{actor} was live"
-msgstr ""
+msgstr "{actor}はライブ中でした"
 
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:149
 msgid "{actor} was live <0>{count, plural, one {# time} other {# times}}</0>"
-msgstr ""
+msgstr "{actor}は<0>{count, plural, other {#回}}</0>ライブ中でした"
 
 #. Two people and a count of others recommended an article, e.g. "Eric, Dan, and 2 others recommended an article". {actor} and {secondActor} are names.
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:50
 msgid "{actor}, {secondActor}, and <0>{others, plural, one {# other} other {# others}}</0> recommended an article"
-msgstr ""
+msgstr "{actor}、{secondActor}、<0>{others, plural, other {他#人}}</0>が記事をおすすめしました"
 
 #. Two people and a count of others subscribed to a publication, e.g. "Eric, Dan, and 2 others subscribed to a publication". {actor} and {secondActor} are names.
 #: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:88
 msgid "{actor}, {secondActor}, and <0>{others, plural, one {# other} other {# others}}</0> subscribed to a publication"
-msgstr ""
+msgstr "{actor}、{secondActor}、<0>{others, plural, other {他#人}}</0>が媒体を購読しました"
 
 #: src/screens/Moderation/index.tsx:178
 msgid "{badge, plural, one {# update} other {# updates}}"
@@ -699,13 +693,18 @@ msgstr "{count, plural, =0 {参加リクエストはありません} other {#件
 #. Number of people subscribed to a publication.
 #. placeholder {0}: formatCount(i18n, count)
 #. placeholder {1}: formatCount(i18n, count)
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:255
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:293
 msgid "{count, plural, one {{0} subscriber} other {{1} subscribers}}"
-msgstr ""
+msgstr "{count, plural, one {購読者{0}人} other {購読者{1}人}}"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:58
 msgid "{count, plural, one {# account} other {# accounts}}"
 msgstr "{count, plural, other {#アカウント}}"
+
+#. How many apps are in the Atmosphere apps catalog.
+#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:221
+msgid "{count, plural, one {# app in the Atmosphere} other {# apps in the Atmosphere}}"
+msgstr ""
 
 #: src/components/dms/SystemMessageGroup.tsx:38
 msgid "{count, plural, one {# chat update} other {# chat updates}}"
@@ -736,6 +735,21 @@ msgstr "{count, plural, other {#件の未読}}"
 #. Post view count.
 #: src/screens/PostThread/components/PostViewCount.tsx:45
 msgid "{count, plural, one {# view} other {# views}}"
+msgstr "{count, plural, other {#回表示}}"
+
+#. Below a list of someone’s articles, opens the rest of them.
+#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:203
+msgid "{count, plural, one {+# more article} other {+# more articles}}"
+msgstr ""
+
+#. Below a list of someone’s photo galleries, opens the rest of them.
+#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:210
+msgid "{count, plural, one {+# more gallery} other {+# more galleries}}"
+msgstr ""
+
+#. Below a list of publications someone subscribed to, opens the rest of them.
+#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:218
+msgid "{count, plural, one {+# more publication} other {+# more publications}}"
 msgstr ""
 
 #: src/features/profileLinks/components/ProfileLinks.tsx:363
@@ -778,12 +792,12 @@ msgstr "{estimatedTimeMins, plural, other {分}}"
 #. Number of people who favorited (liked) a photo gallery, read out by screen readers.
 #: src/components/atmosphere/Gallery/GalleryCountPills.tsx:34
 msgid "{favoriteCount, plural, one {{favoriteCountText} favorite} other {{favoriteCountText} favorites}}"
-msgstr ""
+msgstr "{favoriteCount, plural, other {{favoriteCountText}がお気に入り}}"
 
 #. Screen reader summary of a photo gallery, e.g. “3 favorites, 12 photos”. Both counts are already translated.
 #: src/components/atmosphere/Gallery/GalleryCountPills.tsx:44
 msgid "{favorites}, {photos}"
-msgstr ""
+msgstr "{favorites}、{photos}"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:83
 msgid "{feedCount, plural, one {# feed} other {# feeds}}"
@@ -824,7 +838,7 @@ msgstr "{handle}にメッセージを送れません"
 
 #: src/components/moderation/BlockDialog.tsx:199
 msgid "{hiddenCount, plural, one {See # more} other {See # more}}"
-msgstr ""
+msgstr "{hiddenCount, plural, other {さらに#件を表示}}"
 
 #: src/features/liveNow/utils.ts:40
 msgid "{hours, plural, one {# hour {minutesString}} other {# hours {minutesString}}}"
@@ -844,7 +858,7 @@ msgstr "{index}/{count}"
 #: src/view/com/pager/TabBar.tsx:452
 #: src/view/com/pager/TabBar.web.tsx:137
 msgid "{item}, unread"
-msgstr ""
+msgstr "{item}、未読"
 
 #. Displayed when the number of requests is greater than 20
 #: src/screens/Messages/components/RequestStatus.tsx:69
@@ -864,9 +878,9 @@ msgstr "{joinedAllTimeCount, plural, other {#人のユーザーが}}参加しま
 #. How many of a publication’s subscribers the viewer follows, after the number of subscribers, e.g. “31 subscribers · 2 you follow”.
 #. placeholder {0}: formatCount(i18n, knownCount)
 #. placeholder {1}: formatCount(i18n, knownCount)
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:263
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:301
 msgid "{knownCount, plural, one {{0} you follow} other {{1} you follow}}"
-msgstr ""
+msgstr "{knownCount, plural, one {{0}人フォロー} other {{1}人フォロー}}"
 
 #: src/screens/Settings/ViewTailorSettings/TabsVisibility.tsx:77
 #: src/screens/Settings/ViewTailorSettings/TabsVisibility.tsx:83
@@ -883,7 +897,7 @@ msgstr "{label}、ベータ版"
 #. Screen reader label for the carousel position. {label} is the carousel name, {position} is the 1-based number of the current item, and {count} is the total number of items.
 #: src/components/Gallery/PageDots.tsx:42
 msgid "{label}, item {position} of {count}"
-msgstr ""
+msgstr "{label}、{count}中{position}番目のアイテム"
 
 #: src/components/forms/StepSlider.tsx:127
 msgid "{label}: {value}. Tap to edit"
@@ -899,22 +913,22 @@ msgstr ""
 
 #: src/screens/Profile/Header/PronounsDialog.tsx:184
 msgid "{length} out of {MAX_PRONOUNS} characters"
-msgstr ""
+msgstr "{MAX_PRONOUNS}文字中{length}文字"
 
 #. Number of people who favorited (liked) a photo gallery, read out by screen readers. {count} is already formatted.
 #: src/components/atmosphere/Likes/LikeButton.tsx:111
 msgid "{likeCount, plural, one {{count} favorite} other {{count} favorites}}"
-msgstr ""
+msgstr "{likeCount, plural, other {{count}人がいいね}}"
 
 #. Number of people who recommended (liked) an article, read out by screen readers. {count} is already formatted.
 #: src/components/atmosphere/Likes/LikeButton.tsx:137
 msgid "{likeCount, plural, one {{count} recommendation} other {{count} recommendations}}"
-msgstr ""
+msgstr "{likeCount, plural, other {{count}人がおすすめ}}"
 
 #. Accessibility label for a like count on a card.
 #: src/screens/Atmosphere/activity/components/CardStats.tsx:31
 msgid "{likeCount, plural, one {# like} other {# likes}}"
-msgstr ""
+msgstr "{likeCount, plural, other {# いいね}}"
 
 #: src/view/com/composer/videos/SubtitleDialog.tsx:138
 msgid "{MAX_ALT_TEXT, plural, other {Alt text must be less than # characters.}}"
@@ -922,11 +936,11 @@ msgstr "{MAX_ALT_TEXT, plural, other {ALTテキストは#文字未満でなけ�
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:484
 msgid "{MAX_DESCRIPTION, plural, other {Bio is too long. The maximum number of characters is #.}}"
-msgstr ""
+msgstr "{MAX_DESCRIPTION, plural, other {自己紹介が長すぎます。最大で#文字です。}}"
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:433
 msgid "{MAX_DISPLAY_NAME, plural, other {Name is too long. The maximum number of characters is #.}}"
-msgstr ""
+msgstr "{MAX_DISPLAY_NAME, plural, other {名前が長すぎます。最大で#文字です。}}"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:392
 msgid "{MAX_HIDDEN_REPLIES, plural, other {You can hide a maximum of # replies.}}"
@@ -934,7 +948,7 @@ msgstr "{MAX_HIDDEN_REPLIES, plural, other {返信は最大#件まで非表示�
 
 #: src/screens/Profile/Header/PronounsDialog.tsx:204
 msgid "{MAX_PRONOUNS, plural, other {Pronouns can be up to # characters.}}"
-msgstr ""
+msgstr "{MAX_PRONOUNS, plural, other {代名詞は#文字までです。}}"
 
 #. The number of group chat members out of the total number of permitted users.
 #: src/screens/Messages/ConversationSettings/MembersAndRequests.tsx:39
@@ -1074,12 +1088,16 @@ msgstr "{numMatches, plural, other {連絡先が#個見つかりました}}"
 #. Number of photos in a gallery, read out by screen readers.
 #: src/components/atmosphere/Gallery/GalleryCountPills.tsx:27
 msgid "{photoCount, plural, one {{photoCountText} photo} other {{photoCountText} photos}}"
-msgstr ""
+msgstr "{photoCount, plural, other {{photoCountText}枚の写真}}"
 
 #. Accessibility label for the number of photos in a gallery.
+#. Number of photos in a gallery, read out by screen readers.
+#. Number of photos in a gallery.
+#: src/components/atmosphere/PhotoCard/index.tsx:62
+#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:98
 #: src/screens/Atmosphere/activity/components/CardStats.tsx:44
 msgid "{photoCount, plural, one {# photo} other {# photos}}"
-msgstr ""
+msgstr "{photoCount, plural, other {#枚の写真}}"
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:92
 msgid "{policyLabel} – {duration}"
@@ -1088,11 +1106,6 @@ msgstr "{policyLabel} – {duration}"
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:91
 msgid "{policyLabel} – {duration}, now expired"
 msgstr "{policyLabel} – {duration}、現在は期限切れ"
-
-#. Position counter over a row of photos, e.g. “2/5”. {position} is the 1-based number of the first photo in view and {total} is how many photos there are.
-#: src/components/atmosphere/Gallery/GalleryCard.tsx:425
-msgid "{position}/{total}"
-msgstr ""
 
 #: src/components/dialogs/NewskieDialog/utils.ts:49
 msgid "{profileName} joined Bluesky {timeAgoString} ago"
@@ -1123,7 +1136,7 @@ msgstr "{remaining, plural, other {残り#文字}}"
 
 #: src/screens/SavedFeeds.tsx:708
 msgid "{removedCount, plural, one {# invalid saved feed marked for removal. Save your changes to apply.} other {# invalid saved feeds marked for removal. Save your changes to apply.}}"
-msgstr ""
+msgstr "{removedCount, plural, other {#個の無効な保存されたフィードを削除対象としました。変更を保存すると実際に削除されます。}}"
 
 #: src/components/dms/MessageItem.tsx:826
 msgid "{replierDisplayName} replied"
@@ -1151,14 +1164,21 @@ msgstr "{requestCount}件以上のリクエスト"
 msgid "{serviceName} removed your content for violating our <0>Community Guidelines</0>."
 msgstr "<0>コミュニティガイドライン</0>に違反したため、{serviceName}があなたのコンテンツを削除しました。"
 
-#. When and on which app the activity happened, e.g. "6h ago on pckt". {timeElapsed} is already translated. The app name includes its icon. You can reorder the time and app name, e.g. "<0>{appName}</0>で{timeElapsed}".
-#: src/screens/Atmosphere/activity/components/ActivityHeader.tsx:67
-msgid "{timeElapsed} on <0>{appName}</0>"
+#. Number of people subscribed to a publication.
+#. placeholder {0}: formatCount(i18n, subscriberCount)
+#. placeholder {1}: formatCount(i18n, subscriberCount)
+#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:99
+msgid "{subscriberCount, plural, one {{0} subscriber} other {{1} subscribers}}"
 msgstr ""
+
+#. When and on which app the activity happened, e.g. "6h ago on pckt". {timeElapsed} is already translated. The app name includes its icon. You can reorder the time and app name, e.g. "<0>{appName}</0>で{timeElapsed}".
+#: src/screens/Atmosphere/activity/components/ActivityHeader.tsx:68
+msgid "{timeElapsed} on <0>{appName}</0>"
+msgstr "<0>{appName}</0>で{timeElapsed}"
 
 #: src/screens/SavedFeeds.tsx:759
 msgid "{title}. {description}"
-msgstr ""
+msgstr "{title}。{description}"
 
 #: src/screens/Settings/Settings.tsx:210
 #: src/view/shell/Drawer.tsx:707
@@ -1184,9 +1204,9 @@ msgstr ""
 
 #. Prefilled subject line when sharing a profile to email or Reddit
 #. placeholder {0}: profile.handle
-#: src/view/com/profile/ProfileMenu.tsx:667
+#: src/view/com/profile/ProfileMenu.tsx:668
 msgid "@{0} on Bluesky"
-msgstr ""
+msgstr "Blueskyの@{0}"
 
 #: src/components/Post/Embed/AtCard/index.tsx:160
 msgid "@{displayedHandle}"
@@ -1355,7 +1375,7 @@ msgstr "<0>{0}</0> {1, plural, other {保存}}"
 #. placeholder {0}: formatCount(count)
 #: src/screens/PostThread/components/PostViewCount.tsx:60
 msgid "<0>{0}</0> {count, plural, one {view} other {views}}"
-msgstr ""
+msgstr "<0>{0}</0>回{count, plural, other {表示}}"
 
 #. Like count display, the <0> tags enclose the number of likes in bold (will never be 0)
 #. placeholder {0}: formatPostStatCount(likeCount)
@@ -1393,7 +1413,7 @@ msgstr "<4>ニュース、スポーツ、政治、ほか、Bluesky上で起こ�
 
 #: src/components/ageAssurance/AgeAssuranceAccountCard.tsx:251
 msgid "<0>Tap here to update your approximate location via GPS.</0>"
-msgstr ""
+msgstr "<0>ここをタップしてGPSでおおよその位置情報を更新してください。</0>"
 
 #. placeholder {0}: getName(items[1] /* [0] is self, skip it */)
 #: src/screens/StarterPack/Wizard/index.tsx:499
@@ -1460,7 +1480,7 @@ msgstr "あなたのアカウントからラベルが削除されました"
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:115
 msgid "A label was removed from your content"
-msgstr ""
+msgstr "あなたのコンテンツからラベルが削除されました"
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:114
 msgid "A label was removed from your post"
@@ -1468,7 +1488,7 @@ msgstr "あなたの投稿からラベルが削除されました"
 
 #: src/components/Gallery/Storybook.tsx:403
 msgid "A little more content than the first card."
-msgstr ""
+msgstr "最初のカードよりちょっとコンテンツが多い。"
 
 #. If last message does not contain text, fall back to "{user} reacted to {a message}"
 #: src/components/dms/getReactionInfo.ts:58
@@ -1550,7 +1570,7 @@ msgstr "このアプリについて"
 
 #: src/screens/Atmosphere/index.tsx:106
 msgid "About the Atmosphere"
-msgstr ""
+msgstr "Atmosphereについて"
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:98
 msgid "Abusive or discriminatory behavior"
@@ -1586,7 +1606,7 @@ msgstr "この言語の提案を受け入れる"
 
 #: src/components/intents/GroupChatJoinDialog.tsx:117
 msgid "Access requested! The group owner will review your request."
-msgstr "アクセスをリクエストしました！グループのオーナーがリクエストをレビューします。"
+msgstr "アクセスをリクエストしました！グループのオーナーがリクエストを確認します。"
 
 #: src/screens/Settings/AccessibilitySettings.tsx:45
 #: src/screens/Settings/Settings.tsx:276
@@ -1622,11 +1642,11 @@ msgstr "アカウントをブロックしました"
 
 #: src/screens/ModerationInbox/components/util/reportedSubjectStatus.ts:23
 msgid "Account deactivated"
-msgstr ""
+msgstr "アカウントが無効になりました"
 
 #: src/screens/ModerationInbox/components/util/reportedSubjectStatus.ts:21
 msgid "Account deleted"
-msgstr ""
+msgstr "アカウントが削除されました"
 
 #: src/view/com/profile/ProfileMenu.tsx:258
 msgctxt "toast"
@@ -1644,7 +1664,7 @@ msgstr "アカウントが無効です"
 #: src/screens/ModerationInbox/Settings.tsx:89
 msgctxt "moderation-inbox-setting"
 msgid "Account labeling notifications"
-msgstr "アカウントラベル付けの通知"
+msgstr "アカウントへのラベル付けの通知"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:470
 #: src/view/com/profile/ProfileMenu.tsx:176
@@ -1681,7 +1701,7 @@ msgstr "アカウントのステータス"
 
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:39
 msgid "Account status by {authorName}"
-msgstr ""
+msgstr "{authorName}によるアカウントの状態"
 
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:30
 #: src/screens/ModerationInbox/components/util/reportedSubjectStatus.ts:19
@@ -1726,7 +1746,7 @@ msgstr "スカラップ状（帆立貝の形状）の青色のチェックマー
 
 #: src/screens/ModerationInbox/components/AccountActionTimeline.tsx:107
 msgid "Action reversed"
-msgstr ""
+msgstr "アクションが逆になりました"
 
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:46
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:51
@@ -1880,8 +1900,8 @@ msgstr "投稿にメディアを追加する"
 msgid "Add members"
 msgstr "メンバーを追加"
 
-#: src/components/moderation/ReportDialog/index.tsx:617
-#: src/components/moderation/ReportDialog/index.tsx:621
+#: src/components/moderation/ReportDialog/index.tsx:622
+#: src/components/moderation/ReportDialog/index.tsx:626
 msgid "Add more details (optional)"
 msgstr "詳細を追加（オプション）"
 
@@ -1922,7 +1942,7 @@ msgstr ""
 #: src/screens/Profile/Header/PronounsDialog.tsx:102
 #: src/screens/Profile/Header/PronounsDialog.tsx:125
 msgid "Add pronouns"
-msgstr ""
+msgstr "代名詞を追加"
 
 #: src/components/dms/EmojiPopup.android.tsx:56
 msgid "Add Reaction"
@@ -2021,7 +2041,7 @@ msgstr "リストにメンバーを追加しています…"
 msgid "Additional details (limit 1000 characters)"
 msgstr "追加の詳細（1000文字まで）"
 
-#: src/components/moderation/ReportDialog/index.tsx:635
+#: src/components/moderation/ReportDialog/index.tsx:640
 msgid "Additional details (limit 300 characters)"
 msgstr "追加の詳細（300文字まで）"
 
@@ -2105,7 +2125,7 @@ msgstr "すべて"
 #: src/screens/Notifications/index.tsx:110
 msgctxt "notifications tab"
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #. Tab label showing the total count of reactions on a chat message.
 #. placeholder {0}: tab.count
@@ -2143,9 +2163,9 @@ msgstr "保存されたすべてのフィードを1箇所にまとめます。"
 msgid "Allow access to your direct messages"
 msgstr "ダイレクトメッセージへのアクセスを許可"
 
-#: src/features/postImage/PostImageScreen.tsx:273
+#: src/features/postImage/PostImageScreen.tsx:282
 msgid "Allow access to your photos to save the image"
-msgstr ""
+msgstr "画像を保存するには写真へのアクセスを許可してください"
 
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:453
 msgid "Allow anyone to reply"
@@ -2253,7 +2273,7 @@ msgstr "メールが{0}に送信されました。以下に入力できる確認
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:63
 #: src/screens/ModerationInbox/components/util/noticeLabels.ts:65
 msgid "An email was sent about your account"
-msgstr ""
+msgstr "あなたのアカウントについてのメールを送りました"
 
 #: src/components/Gallery/Storybook.tsx:785
 msgid "An empty gallery takes up no space. A single item behaves like any other, without dragging or arrow key navigation to go anywhere."
@@ -2376,7 +2396,7 @@ msgstr "Blueskyアプリが表示されているiPhoneのモックアップで�
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:51
 msgid "An open network of connected apps. Bluesky is one of them, so you’re already part of it!"
-msgstr ""
+msgstr "互いにつながっているアプリのオープンなネットワークです。Blueskyもそのひとつなので、あなたはすでにその一員です！"
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:163
 #: src/components/moderation/ModerationDetailsDialog.tsx:371
@@ -2436,7 +2456,7 @@ msgstr "誰でも即座に参加可能"
 
 #: src/components/WhoCanReply.tsx:83
 msgid "Anyone can reply"
-msgstr ""
+msgstr "誰でも返信できます"
 
 #: src/screens/Messages/components/InviteLinkDialog.tsx:156
 #: src/screens/Messages/components/InviteLinkDialog.tsx:157
@@ -2621,7 +2641,7 @@ msgstr "このチャンネルから更新を適用する"
 
 #: src/screens/Atmosphere/index.tsx:63
 msgid "Apps"
-msgstr ""
+msgstr "アプリ"
 
 #. placeholder {0}: niceDate(i18n, createdAt, 'medium')
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:739
@@ -2664,7 +2684,7 @@ msgstr "アプリパスワード「{0}」を本当に削除しますか？"
 msgid "Are you sure you want to delete this message? The message will be deleted for you, but not for the other participants."
 msgstr "このメッセージを本当に削除しますか？このメッセージはあなたからは削除したように見えますが、他の参加者にとっては削除されません。"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:747
+#: src/screens/StarterPack/StarterPackScreen.tsx:748
 msgid "Are you sure you want to delete this Starter Pack?"
 msgstr "本当にこのスターターパックを削除したいですか？"
 
@@ -2703,7 +2723,7 @@ msgstr "本当にこの投稿を削除しますか？"
 msgid "Are you sure?"
 msgstr "本当によろしいですか？"
 
-#: src/components/moderation/ReportDialog/index.tsx:940
+#: src/components/moderation/ReportDialog/index.tsx:951
 msgid "Are you the person depicted, or an authorized representative acting on behalf of the person depicted?"
 msgstr "あなたは写っている本人ですか？あるいは写っている方から権限を与えられた代理人ですか？"
 
@@ -2717,21 +2737,21 @@ msgstr "アート"
 
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:44
 msgid "Article"
-msgstr ""
+msgstr "記事"
 
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:44
 msgid "Article by {authorName}"
-msgstr ""
+msgstr "{authorName}による記事"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:150
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:148
 msgid "Article options"
-msgstr ""
+msgstr "記事オプション"
 
 #. Accessibility label for a preview of the article the viewer just recommended. {title} is its title, written by its author.
 #. placeholder {0}: subject.view.title
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:200
 msgid "Article: {0}"
-msgstr ""
+msgstr "記事: {0}"
 
 #: src/view/com/composer/labels/LabelsBtn.tsx:176
 msgid "Artistic or non-erotic nudity."
@@ -2769,7 +2789,7 @@ msgstr "Atmosphere"
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:16
 msgid "Audio"
-msgstr ""
+msgstr "オーディオ"
 
 #. Filter search results by a specific post author
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:408
@@ -2831,7 +2851,7 @@ msgstr ""
 
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:55
 msgid "Awaiting review"
-msgstr "レビュー待ち"
+msgstr "確認待ち"
 
 #: src/components/dms/AddMembersFlow.tsx:359
 #: src/components/dms/AddMembersFlow.tsx:527
@@ -2870,9 +2890,9 @@ msgstr "戻る"
 msgid "Back to Chats"
 msgstr "チャットへ戻る"
 
-#: src/features/postImage/PostImageScreen.tsx:444
+#: src/features/postImage/PostImageScreen.tsx:474
 msgid "Background"
-msgstr ""
+msgstr "背景"
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:215
 msgid "Banned activities or security violations"
@@ -2882,15 +2902,15 @@ msgstr "禁止されたアクティビティまたはセキュリティ侵害"
 msgid "Banned user returning"
 msgstr "BANされたユーザーの帰還"
 
-#. Reason after "Recommended for you" in the Activity feed: the content was posted by someone the viewer follows.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:51
+#. Recommendation reason in the Activity feed: the content was posted by someone the viewer follows.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:68
 msgid "Based on people you follow"
-msgstr ""
+msgstr "フォローしている人に基づいています"
 
-#. Reason after "Recommended for you": the content was posted by someone the viewer interacts with, not necessarily someone they follow.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:57
+#. Recommendation reason: the content was posted by someone the viewer interacts with, not necessarily someone they follow.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:74
 msgid "Based on people you interact with"
-msgstr ""
+msgstr "あなたが交流した人々に基づいています"
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:187
 msgid "Based on your device's location, we think you're in <0>{geolocationString}</0>."
@@ -2900,15 +2920,15 @@ msgstr "デバイスの位置情報によれば、あなたは<0>{geolocationStr
 msgid "Based on your device's location, we think you're in <0>{region}</0>."
 msgstr "デバイスの位置情報によれば、あなたは<0>{region}</0>にいると思われます。"
 
-#. Reason after "Recommended for you". The topic is an already translated interest name, such as Photography or Video Games.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:80
+#. Recommendation reason. The topic is an already translated interest name, such as Photography or Video Games.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:97
 msgid "Based on your interest in {topic}"
-msgstr ""
+msgstr "{topic}への興味に基づいて"
 
-#. Reason after "Recommended for you" for a topic-based recommendation when its topic has no known translated label.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:85
+#. Recommendation reason for a topic-based recommendation when its topic has no known translated label.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:102
 msgid "Based on your interests"
-msgstr ""
+msgstr "あなたの興味に基づいて"
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:197
 msgid "Based on your network, we think you're in <0>{geolocationString}</0>. This estimate may be inaccurate if you're using a VPN."
@@ -2991,17 +3011,17 @@ msgstr "ベータ版の機能が有効になりました"
 #: src/screens/Settings/BetaFeaturesSettings.tsx:154
 msgctxt "web"
 msgid "Beta features may be unstable. Some changes may require reloading the app. Some beta features may not work properly with ad blockers or VPNs enabled."
-msgstr ""
+msgstr "ベータ版の機能は不安定である可能性があります。一部の変更はアプリの再読み込みが必要な場合があります。一部のベータ版の機能は広告ブロッカーやVPNが有効になっている場合に正しく動作しない可能性があります。"
 
 #: src/screens/Settings/BetaFeaturesSettings.tsx:159
 msgctxt "native"
 msgid "Beta features may be unstable. Some changes may require restarting the app. Some beta features may not work properly with ad blockers or VPNs enabled."
-msgstr ""
+msgstr "ベータ版の機能は不安定である可能性があります。一部の変更はアプリの再起動が必要な場合があります。一部のベータ版の機能は広告ブロッカーやVPNが有効になっている場合に正しく動作しない可能性があります。"
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:464
 #: src/screens/Profile/Header/EditProfileDialog.tsx:471
 msgid "Bio"
-msgstr ""
+msgstr "自己紹介"
 
 #: src/components/dialogs/BirthDateSettings.tsx:163
 msgid "Birthdate"
@@ -3087,8 +3107,8 @@ msgstr "ユーザーをブロックするかこの会話を削除（あるいは
 msgid "Block user and/or leave this conversation"
 msgstr "ユーザーをブロックするかこの会話から退出（あるいは両方）"
 
-#: src/components/Post/Embed/index.tsx:266
-#: src/features/postImage/components/StoryImage.tsx:1170
+#: src/components/Post/Embed/index.tsx:281
+#: src/features/postImage/components/StoryImage.tsx:1193
 msgid "Blocked"
 msgstr "ブロックされています"
 
@@ -3127,7 +3147,7 @@ msgstr "ブログ"
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:9
 msgid "Blogging"
-msgstr ""
+msgstr "ブログ"
 
 #. Advanced search: Examples of hashtags
 #: src/screens/Search/components/AdvancedSearchDialog/hooks.tsx:17
@@ -3297,7 +3317,7 @@ msgstr "{displayName}というトピックを見る"
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:69
 msgid "Built on the AT Protocol, so your identity, connections and posts aren’t locked inside one platform."
-msgstr ""
+msgstr "ATプロトコル上に構築されているため、あなたのアイデンティティ、つながり、投稿が一つのプラットフォームに閉じ込められることはありません。"
 
 #: src/view/com/auth/SplashScreen.web.tsx:169
 msgid "Business"
@@ -3321,27 +3341,41 @@ msgstr ""
 #. placeholder {0}: sanitizeHandle(handle, '@')
 #. placeholder {0}: sanitizeHandle(item.feed.creator.handle, '@')
 #: src/components/LabelingServiceCard/index.tsx:62
-#: src/components/moderation/ReportDialog/index.tsx:1104
+#: src/components/moderation/ReportDialog/index.tsx:1115
 #: src/screens/Messages/JoinRequest.tsx:185
 #: src/screens/Search/components/StarterPackCard.tsx:114
 #: src/screens/Search/Explore.tsx:996
 msgid "By {0}"
 msgstr "作成者：{0}"
 
+#. Under the name of the publication an article was published in. The handle links to the author's profile.
+#. Under the name of the publication an article was published in. The handle links to the author's profile.
+#: src/components/atmosphere/StandardSite/Document.tsx:395
+#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:156
+msgid "by {authorLink}"
+msgstr ""
+
+#. Under the name of the publication an article was published in: the author's linked handle and the app, whose name includes its icon.
+#. Under the name of the publication an article was published in: the author's linked handle and the app, whose name includes its icon.
+#: src/components/atmosphere/StandardSite/Document.tsx:391
+#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:152
+msgid "by {authorLink} on {appName}"
+msgstr ""
+
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:88
 msgid "By {authorName}"
 msgstr "作成者：{authorName}"
 
 #. Under the name of a publication: who writes it, e.g. "by @alice.com". The handle links to their profile.
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:221
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:259
 msgid "by {handleLink}"
-msgstr ""
+msgstr "作成者：{handleLink}"
 
 #. Under the name of a publication: who writes it and the app it is on, e.g. "by @alice.com on Leaflet". The handle links to their profile, and the app name includes its icon.
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:217
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:252
 msgid "by {handleLink} on <0>{0}</0>"
-msgstr ""
+msgstr "作成者：{handleLink}（<0>{0}</0>）"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:54
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:61
@@ -3362,10 +3396,10 @@ msgstr "著者：@{0}"
 msgid "By <0>{0}</0>"
 msgstr "作成者：<0>{0}</0>"
 
-#. Under the name of the publication an article was published in. The handle links to the author's profile.
-#: src/components/atmosphere/StandardSite/Document.tsx:345
+#. Under the name of a publication: who writes it, e.g. "by @alice.com". The handle links to their profile.
+#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:84
 msgid "by <0>{handle}</0>"
-msgstr ""
+msgstr "作成者：<0>{handle}</0>"
 
 #. The group chat creator, in the format 'By {displayName}'.
 #: src/components/dms/ChatInvite/Card.tsx:86
@@ -3513,7 +3547,7 @@ msgstr "カード{0}"
 
 #: src/components/Gallery/Storybook.tsx:399
 msgid "Card {index}"
-msgstr ""
+msgstr "カード{index}"
 
 #: src/components/Gallery/Storybook.tsx:305
 msgid "Cards and images of different sizes"
@@ -3529,7 +3563,7 @@ msgstr "幅と高さが異なるカード、画像、そしてギャラリーよ
 
 #: src/components/Gallery/Storybook.tsx:353
 msgid "Cards stretch to the tallest sibling. Shortening or removing the tall card should let the whole row shrink again."
-msgstr ""
+msgstr "最も背の高い兄弟にカードを伸ばします。短縮するか、背の高いカードを削除すると、行全体を再び縮小することができます。"
 
 #: src/components/Gallery/Storybook.tsx:768
 msgid "Cards that bleed to the container edges"
@@ -3585,7 +3619,7 @@ msgstr "ハンドルを変更"
 msgid "Change hosting provider"
 msgstr "ホスティングプロバイダーを変更"
 
-#: src/components/moderation/ReportDialog/index.tsx:534
+#: src/components/moderation/ReportDialog/index.tsx:539
 msgid "Change moderation service"
 msgstr "モデレーションサービスを変更"
 
@@ -3598,11 +3632,11 @@ msgstr "パスワードの変更"
 msgid "Change password dialog"
 msgstr "パスワード変更ダイアログ"
 
-#: src/components/moderation/ReportDialog/index.tsx:396
+#: src/components/moderation/ReportDialog/index.tsx:401
 msgid "Change report category"
 msgstr "レポートカテゴリの変更"
 
-#: src/components/moderation/ReportDialog/index.tsx:475
+#: src/components/moderation/ReportDialog/index.tsx:480
 msgid "Change report reason"
 msgstr "報告の理由を変更"
 
@@ -3641,7 +3675,7 @@ msgstr "コンテンツの変更"
 
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:185
 msgid "Changing your password will sign you out. You’ll need to sign in again with your new password."
-msgstr ""
+msgstr "パスワードを変更するとサインアウトされます。新しいパスワードで再度サインインする必要があります。"
 
 #: src/components/OTAChannelNotice.tsx:203
 #: src/components/OTAChannelNotice.tsx:207
@@ -3871,20 +3905,20 @@ msgstr "クリア"
 #: src/screens/Search/components/SearchHistory.tsx:151
 msgctxt "action"
 msgid "Clear"
-msgstr ""
+msgstr "クリア"
 
 #: src/screens/Search/components/SearchHistory.tsx:78
 msgctxt "action"
 msgid "Clear all"
-msgstr ""
+msgstr "すべてクリア"
 
 #: src/screens/Search/components/SearchHistory.tsx:71
 msgid "Clear all recent searches"
-msgstr ""
+msgstr "最近の検索履歴をすべてクリア"
 
 #: src/screens/Search/components/SearchHistory.tsx:148
 msgid "Clear all recent searches?"
-msgstr ""
+msgstr "最近の検索履歴をすべてクリアしますか？"
 
 #: src/screens/Settings/Settings.tsx:541
 msgid "Clear all storage data"
@@ -4270,7 +4304,7 @@ msgstr "{authorName}によるコンテンツ"
 
 #: src/screens/ModerationInbox/components/util/reportedSubjectStatus.ts:27
 msgid "Content deleted"
-msgstr ""
+msgstr "コンテンツが削除されました"
 
 #: src/screens/Moderation/index.tsx:423
 msgid "Content filters"
@@ -4303,7 +4337,7 @@ msgstr "コンテンツを復元しました"
 
 #: src/screens/ModerationInbox/components/util/reportedSubjectStatus.ts:26
 msgid "Content taken down by moderation"
-msgstr ""
+msgstr "モデレーションにより削減されたコンテンツ"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AtmosphereSubjectPreview.tsx:74
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/index.tsx:140
@@ -4413,7 +4447,7 @@ msgstr "ビルドバージョンをクリップボードにコピーしました
 msgid "Copied link to clipboard"
 msgstr "リンクをクリップボードにコピーしました"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:431
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:394
 #: src/components/dms/ChatInvite/Root.tsx:100
 #: src/components/dms/MessageContextMenu.tsx:96
 #: src/components/PostControls/DiscoverDebug.tsx:36
@@ -4447,9 +4481,9 @@ msgstr "コピー"
 msgid "Copy App Password"
 msgstr "アプリパスワードをコピー"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:196
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:194
 msgid "Copy article AT URI"
-msgstr ""
+msgstr "記事のAT URIをコピー"
 
 #: src/view/com/profile/ProfileMenu.tsx:586
 #: src/view/com/profile/ProfileMenu.tsx:589
@@ -4472,9 +4506,9 @@ msgstr "コードをコピー"
 msgid "Copy DID"
 msgstr "DIDをコピー"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:200
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:198
 msgid "Copy gallery AT URI"
-msgstr ""
+msgstr "ギャラリーのAT URIをコピー"
 
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:436
 msgid "Copy host"
@@ -4484,7 +4518,7 @@ msgstr "ホストをコピー"
 msgid "Copy invite link"
 msgstr "招待リンクをコピー"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:207
+#: src/components/atmosphere/useAtmosphereShareMenu.tsx:43
 #: src/components/dms/ChatInvite/Root.tsx:92
 #: src/components/ShareDialog/ShareSheet.tsx:178
 #: src/components/StarterPack/ShareDialog.tsx:116
@@ -4518,9 +4552,9 @@ msgstr "プロフィールへのリンクをコピー"
 msgid "Copy link to Starter Pack"
 msgstr "スターターパックへのリンクをコピー"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:202
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:200
 msgid "Copy livestream AT URI"
-msgstr ""
+msgstr "ライブ配信のAT URIをコピー"
 
 #: src/components/dms/MessageContextMenu.tsx:198
 #: src/components/dms/MessageContextMenu.tsx:202
@@ -4537,9 +4571,9 @@ msgstr "投稿のat:// URIをコピー"
 msgid "Copy post text"
 msgstr "投稿のテキストをコピー"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:198
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:196
 msgid "Copy publication AT URI"
-msgstr ""
+msgstr "媒体のAT URIをコピー"
 
 #: src/components/StarterPack/QrCodeDialog.tsx:178
 msgid "Copy QR code"
@@ -4606,18 +4640,18 @@ msgid "Could not leave chat."
 msgstr "チャットを退出できませんでした。"
 
 #: src/screens/Atmosphere/ActivityList/index.tsx:118
-#: src/screens/Atmosphere/ActivityTab/index.tsx:125
+#: src/screens/Atmosphere/ActivityTab/index.tsx:122
 msgid "Could not load activity. Please try again."
-msgstr ""
+msgstr "アクティビティを読み込めませんでした。もう一度お試しください。"
 
 #: src/screens/Atmosphere/AppsTab.tsx:81
 msgid "Could not load Atmosphere content. Please try again."
-msgstr ""
+msgstr "Atmosphereのコンテンツを読み込めませんでした。もう一度お試しください。"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:251
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:288
 msgid "Could not load drafts. Please try again."
-msgstr ""
+msgstr "下書きを読み込めませんでした。もう一度お試しください。"
 
 #: src/screens/CustomFeed/index.tsx:72
 msgid "Could not load feed"
@@ -4639,7 +4673,7 @@ msgstr "チャットのミュートに失敗しました"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:351
 msgid "Could not refresh drafts. Some may be out of date."
-msgstr ""
+msgstr "下書きを更新できませんでした。いくつか古い可能性があります。"
 
 #: src/components/moderation/BlockDialog.tsx:433
 msgid "Could not remove member."
@@ -4684,42 +4718,42 @@ msgstr "これ以上投稿を読み込めませんでした。もう一度お試
 
 #: src/view/com/composer/Composer.tsx:406
 msgid "Couldn’t load the post to quote"
-msgstr ""
+msgstr "引用する投稿を読み込めませんでした"
 
-#: src/features/postImage/PostImageScreen.tsx:96
+#: src/features/postImage/PostImageScreen.tsx:94
 msgid "Couldn’t load this post."
-msgstr ""
+msgstr "この投稿を読み込めませんでした。"
 
 #: src/components/ShareDialog/ShareRow.tsx:151
 msgid "Couldn’t open {label}"
-msgstr ""
+msgstr "{label}を開けませんでした"
 
-#: src/features/postImage/PostImageScreen.tsx:250
+#: src/features/postImage/PostImageScreen.tsx:259
 msgid "Couldn’t open Instagram"
-msgstr ""
+msgstr "Instagramを開けませんでした"
 
-#: src/features/postImage/PostImageScreen.tsx:288
+#: src/features/postImage/PostImageScreen.tsx:297
 msgid "Couldn’t save the image"
-msgstr ""
+msgstr "画像を保存できませんでした"
 
-#: src/features/postImage/PostImageScreen.tsx:263
+#: src/features/postImage/PostImageScreen.tsx:272
 msgid "Couldn’t share the image"
-msgstr ""
+msgstr "画像を共有できませんでした"
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:261
+#: src/components/atmosphere/Likes/useAtmosphereLike.ts:268
 msgctxt "toast"
 msgid "Couldn’t update your favorite"
-msgstr ""
+msgstr "お気に入りを更新できませんでした"
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:255
+#: src/components/atmosphere/Likes/useAtmosphereLike.ts:262
 msgctxt "toast"
 msgid "Couldn’t update your recommendation"
-msgstr ""
+msgstr "おすすめを更新できませんでした"
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:267
+#: src/components/atmosphere/Likes/useAtmosphereLike.ts:274
 msgctxt "toast"
 msgid "Couldn’t update your subscription"
-msgstr ""
+msgstr "購読を更新できませんでした"
 
 #: src/components/Gallery/Storybook.tsx:450
 msgid "Counter"
@@ -4837,14 +4871,14 @@ msgstr "新しいアカウントを作成"
 msgid "Create or modify an invite link for this group chat"
 msgstr "このグループチャットの招待リンクを作成・変更"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:278
+#: src/components/atmosphere/useAtmosphereShareMenu.tsx:64
 msgid "Create post"
-msgstr ""
+msgstr "投稿を作成"
 
 #. Accessibility label for button to create a moderation report for the selected option
 #. placeholder {0}: option.title
-#: src/components/moderation/ReportDialog/index.tsx:846
-#: src/components/moderation/ReportDialog/index.tsx:891
+#: src/components/moderation/ReportDialog/index.tsx:857
+#: src/components/moderation/ReportDialog/index.tsx:902
 msgid "Create report for {0}"
 msgstr "{0}の報告を作成"
 
@@ -4907,11 +4941,11 @@ msgstr "現在のチャット"
 
 #: src/screens/ModerationInbox/components/ReportedSubjectStatus.tsx:25
 msgid "Current status:"
-msgstr ""
+msgstr "現在の状態："
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.tsx:153
 msgid "Current version of post"
-msgstr ""
+msgstr "投稿の現在のバージョン"
 
 #: src/components/dialogs/AppviewDialog.tsx:76
 #: src/components/dialogs/AppviewDialog.tsx:78
@@ -4963,8 +4997,8 @@ msgstr "夜明け"
 #. Story background option: a daytime blue sky
 #. Story background option: a daytime blue sky
 #: src/features/inviteFriends/components/ThemePicker.tsx:30
-#: src/features/postImage/PostImageScreen.tsx:451
-#: src/features/postImage/PostImageScreen.tsx:457
+#: src/features/postImage/PostImageScreen.tsx:481
+#: src/features/postImage/PostImageScreen.tsx:487
 msgid "Day"
 msgstr "昼"
 
@@ -5003,8 +5037,8 @@ msgstr "デフォルトアイコン"
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:333
 #: src/screens/Settings/AppPasswords.tsx:214
 #: src/screens/StarterPack/StarterPackScreen.tsx:664
-#: src/screens/StarterPack/StarterPackScreen.tsx:778
-#: src/screens/StarterPack/StarterPackScreen.tsx:909
+#: src/screens/StarterPack/StarterPackScreen.tsx:779
+#: src/screens/StarterPack/StarterPackScreen.tsx:910
 msgid "Delete"
 msgstr "削除"
 
@@ -5076,11 +5110,11 @@ msgid "Delete post"
 msgstr "投稿を削除"
 
 #: src/screens/StarterPack/StarterPackScreen.tsx:658
-#: src/screens/StarterPack/StarterPackScreen.tsx:900
+#: src/screens/StarterPack/StarterPackScreen.tsx:901
 msgid "Delete Starter Pack"
 msgstr "スターターパックを削除"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:744
+#: src/screens/StarterPack/StarterPackScreen.tsx:745
 msgid "Delete Starter Pack?"
 msgstr "スターターパックを削除しますか？"
 
@@ -5092,8 +5126,8 @@ msgstr "このリストを削除しますか？"
 msgid "Delete this post?"
 msgstr "この投稿を削除しますか？"
 
-#: src/components/Post/Embed/index.tsx:259
-#: src/features/postImage/components/StoryImage.tsx:1168
+#: src/components/Post/Embed/index.tsx:274
+#: src/features/postImage/components/StoryImage.tsx:1191
 msgid "Deleted"
 msgstr "削除されています"
 
@@ -5145,13 +5179,13 @@ msgstr "説明的なALTテキスト"
 msgid "Detach quote"
 msgstr "引用を切り離す"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:867
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:868
 msgid "Detach quote post?"
 msgstr "引用投稿を切り離しますか？"
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:15
 msgid "Dev"
-msgstr ""
+msgstr "開発"
 
 #: src/screens/Settings/AboutSettings.tsx:182
 msgctxt "toast"
@@ -5302,7 +5336,7 @@ msgstr "みつけよう"
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:75
 msgid "Discover apps, see what people are making, and keep up with people you follow."
-msgstr ""
+msgstr "アプリを見つけたり、人々が作っているものを見たり、フォローしている人の最新情報を確認したりできます。"
 
 #: src/screens/Search/Explore.tsx:457
 msgid "Discover feeds"
@@ -5433,7 +5467,7 @@ msgstr "心配しないでください！すべての既存のメッセージと
 #: src/lib/media/picker.tsx:37
 #: src/screens/Login/components/HostingProviderDialog.tsx:253
 #: src/screens/Login/components/HostingProviderDialog.tsx:255
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:152
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:192
 #: src/screens/Onboarding/StepProfile/index.tsx:355
 #: src/screens/Onboarding/StepProfile/index.tsx:358
 #: src/screens/Profile/Header/PronounsDialog.tsx:216
@@ -5570,7 +5604,7 @@ msgstr "例: 絶対に投稿を見逃してはならないユーザー。"
 #. Example pronouns in the pronouns field
 #: src/screens/Profile/Header/PronounsDialog.tsx:171
 msgid "e.g. they/them"
-msgstr ""
+msgstr "例: they/them"
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:385
 msgid "e.g. Users that repeatedly reply with ads."
@@ -5714,11 +5748,11 @@ msgstr "プロフィールを編集"
 #: src/screens/Profile/Header/PronounsDialog.tsx:102
 #: src/screens/Profile/Header/PronounsDialog.tsx:123
 msgid "Edit pronouns"
-msgstr ""
+msgstr "代名詞を編集"
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:505
 msgid "Edit pronouns: {pronouns}"
-msgstr ""
+msgstr "代名詞を編集: {pronouns}"
 
 #: src/screens/StarterPack/StarterPackScreen.tsx:645
 msgid "Edit Starter Pack"
@@ -5904,7 +5938,7 @@ msgstr "フィードの終わり"
 #. Badge on a livestream thumbnail after the stream has ended. Keep it very short.
 #: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:170
 msgid "ENDED"
-msgstr ""
+msgstr "終了"
 
 #: src/view/com/composer/videos/SubtitleDialog.tsx:182
 msgid "Ensure you have selected a language for each caption file."
@@ -5939,7 +5973,7 @@ msgstr "{prettyNumber} に送信された6桁のコードを入力してくだ�
 
 #: src/screens/Login/LoginForm.tsx:438
 msgid "Enter the code from your email or authenticator app"
-msgstr ""
+msgstr "メールまたは認証アプリからコードを入力してください"
 
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:382
 msgid "Enter the domain you want to use"
@@ -5951,7 +5985,7 @@ msgstr "アカウントの作成に使用したメールアドレスを入力し
 
 #: src/screens/Login/LoginForm.tsx:441
 msgid "Enter the sign in code from your email or authenticator app."
-msgstr ""
+msgstr "メールまたは認証アプリからサインインコードを入力します。"
 
 #: src/screens/Login/LoginForm.tsx:334
 msgid "Enter the username or email address you used when you created your account"
@@ -5985,7 +6019,7 @@ msgstr "エンターテインメント"
 
 #: src/components/Gallery/Storybook.tsx:382
 msgid "Equal-height cards"
-msgstr ""
+msgstr "同じ高さのカード"
 
 #: src/view/com/composer/Composer.tsx:2783
 #: src/view/com/util/error/ErrorScreen.tsx:40
@@ -6027,7 +6061,7 @@ msgstr ""
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:17
 msgid "Events"
-msgstr ""
+msgstr "イベント"
 
 #: src/components/WhoCanReply.tsx:84
 msgid "Everybody can reply"
@@ -6269,7 +6303,7 @@ msgstr "メッセージの削除に失敗しました"
 msgid "Failed to delete post, please try again"
 msgstr "投稿の削除に失敗しました。もう一度お試しください。"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:869
+#: src/screens/StarterPack/StarterPackScreen.tsx:870
 msgid "Failed to delete Starter Pack"
 msgstr "スターターパックの削除に失敗しました"
 
@@ -6558,13 +6592,13 @@ msgstr "選挙に関する誤った情報"
 #. Button that favorites (likes) a photo gallery
 #: src/components/atmosphere/Likes/LikeButton.tsx:125
 msgid "Favorite"
-msgstr ""
+msgstr "お気に入り"
 
 #. Tooltip shown when hovering the heart button on a photo gallery. Favoriting is like liking a post. Keep it short; it names the action, not its state.
 #: src/components/atmosphere/Likes/LikeButton.tsx:105
 msgctxt "tooltip"
 msgid "Favorite"
-msgstr ""
+msgstr "お気に入り"
 
 #: src/Navigation.tsx:496
 msgid "Feature Gate Settings"
@@ -6576,10 +6610,10 @@ msgstr ""
 msgid "Feature Gates"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:54
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:153
+#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:64
+#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:145
 msgid "Featured apps"
-msgstr ""
+msgstr "おすすめアプリ"
 
 #: src/Navigation.tsx:375
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:51
@@ -6631,7 +6665,7 @@ msgstr "フィードメニュー"
 #. Name for a feature flag
 #: src/analytics/features/index.ts:150
 msgid "Feed rendering improvements"
-msgstr ""
+msgstr "フィードのレンダリングの改善"
 
 #: src/components/StarterPack/Wizard/WizardListCard.tsx:56
 msgid "Feed toggle"
@@ -6642,8 +6676,8 @@ msgstr "フィードの切り替え"
 msgid "Feed unavailable"
 msgstr "フィードを利用できません"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:311
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:326
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:274
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:289
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:310
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:328
 msgctxt "toast"
@@ -6670,7 +6704,7 @@ msgstr "フィード ✨"
 #. Description of a feature flag (Feed rendering improvements)
 #: src/analytics/features/index.ts:156
 msgid "Feeds and lists keep only nearby posts in the page, so performance stays steady however far you scroll."
-msgstr ""
+msgstr "フィードとリストはページ内の近くにある投稿のみを保持するため、スクロールした場合でもパフォーマンスは安定します。"
 
 #: src/screens/SavedFeeds.tsx:237
 #: src/screens/SavedFeeds.tsx:415
@@ -7005,18 +7039,18 @@ msgstr "{name}をフォロー中"
 #: src/screens/Settings/ContentAndMediaSettings.tsx:90
 #: src/screens/Settings/ContentAndMediaSettings.tsx:93
 msgid "Following feed preferences"
-msgstr "Followingフィードの設定"
+msgstr "フォロー中フィードの設定"
 
 #: src/Navigation.tsx:451
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
-msgstr "Followingフィードの設定"
+msgstr "フォロー中フィードの設定"
 
 #. Tab label in Notifications that shows people who followed you. Space is tight, so keep it as short as possible.
 #: src/screens/Notifications/index.tsx:137
 msgctxt "notifications tab"
 msgid "Follows"
-msgstr ""
+msgstr "フォロー"
 
 #: src/components/Pills.tsx:215
 #: src/screens/Profile/Header/Handle.tsx:41
@@ -7112,9 +7146,17 @@ msgstr "<0/>から"
 msgid "From these people"
 msgstr "これらの人から"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:66
-msgid "Further violations of our Community Guidelines could lead to permanent suspension."
+#. The publication an article is from. The publication name links to its website.
+#. The publication an article is from. The publication name links to its website.
+#. placeholder {0}: publication.title
+#: src/components/atmosphere/StandardSite/Document.tsx:358
+#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:170
+msgid "From: <0>{0}</0>"
 msgstr ""
+
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:105
+msgid "Further violations of our Community Guidelines could lead to permanent suspension."
+msgstr "コミュニティガイドラインへのさらなる違反は、永久的な利用停止につながる可能性があります。"
 
 #: src/components/Gallery/Storybook.tsx:40
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:48
@@ -7123,7 +7165,7 @@ msgstr "ギャラリー"
 
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:48
 msgid "Gallery by {authorName}"
-msgstr ""
+msgstr "{authorName}によるギャラリー"
 
 #: src/components/Gallery/Storybook.tsx:468
 msgid "Gallery text field"
@@ -7137,11 +7179,11 @@ msgstr "1項目のギャラリー"
 #. placeholder {0}: view.title
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:216
 msgid "Gallery: {0}"
-msgstr ""
+msgstr "ギャラリー: {0}"
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:12
 msgid "Games"
-msgstr ""
+msgstr "ゲーム"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:335
 msgid "Generate a Starter Pack"
@@ -7284,7 +7326,7 @@ msgstr "開始"
 
 #: src/components/MediaPreview.tsx:188
 #: src/components/Post/Embed/VideoEmbed/GifPresentationControls.tsx:93
-#: src/features/postImage/components/StoryImage.tsx:881
+#: src/features/postImage/components/StoryImage.tsx:904
 msgid "GIF"
 msgstr "GIF"
 
@@ -7305,7 +7347,7 @@ msgstr "暴力の賛美"
 #: src/components/Layout/Header/index.tsx:146
 #: src/components/moderation/ScreenHider.tsx:158
 #: src/components/moderation/ScreenHider.tsx:169
-#: src/features/postImage/PostImageScreen.tsx:297
+#: src/features/postImage/PostImageScreen.tsx:306
 #: src/screens/Login/components/AuthLayout/Header/index.tsx:113
 #: src/screens/Login/components/ConfirmHostingProviderDialog.tsx:160
 #: src/screens/Login/components/ConfirmHostingProviderDialog.tsx:163
@@ -7327,7 +7369,7 @@ msgstr "戻る"
 #: src/screens/List/ListHiddenScreen.tsx:227
 #: src/screens/Profile/ErrorState.tsx:66
 #: src/screens/Profile/ErrorState.tsx:70
-#: src/screens/StarterPack/StarterPackScreen.tsx:922
+#: src/screens/StarterPack/StarterPackScreen.tsx:923
 msgid "Go Back"
 msgstr "戻る"
 
@@ -7364,16 +7406,6 @@ msgstr "ライブ開始（無効）"
 #: src/features/liveNow/components/GoLiveDialog.tsx:206
 msgid "Go live for"
 msgstr "ライブ予定時間"
-
-#. Link to start a livestream, e.g. "Go live on Streamplace". The app name includes its icon.
-#. placeholder {0}: STREAMPLACE.name
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:261
-msgid "Go live on <0>{0}</0>"
-msgstr ""
-
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:254
-msgid "Go live on Streamplace"
-msgstr ""
 
 #. placeholder {0}: name.displayName
 #: src/components/Post/KnownLikers.tsx:75
@@ -7604,7 +7636,7 @@ msgstr "位置情報が間違っていますか？<0>ここをタップしてGPS
 #. Suggested pronouns in Edit Profile. Keep the “subject/object” shape if your language has one: picking several suggestions combines the part before the slash, e.g. “he/they”.
 #: src/screens/Profile/Header/PronounsDialog.tsx:35
 msgid "he/him"
-msgstr ""
+msgstr "he/him"
 
 #: src/components/contacts/screens/PhoneInput.tsx:290
 msgid "Held by Bluesky for 7 days to prevent abuse, then deleted"
@@ -7706,7 +7738,7 @@ msgid "Hide this post?"
 msgstr "この投稿を非表示にしますか？"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:838
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:874
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:875
 msgid "Hide this reply?"
 msgstr "この返信を非表示にしますか？"
 
@@ -7973,9 +8005,9 @@ msgstr "画像オプション"
 msgid "Image saved"
 msgstr "画像を保存しました"
 
-#: src/features/postImage/PostImageScreen.tsx:285
+#: src/features/postImage/PostImageScreen.tsx:294
 msgid "Image saved to your photos"
-msgstr ""
+msgstr "画像を写真に保存しました"
 
 #: src/components/Lightbox/Lightbox.web.tsx:84
 msgid "Image viewer"
@@ -8036,7 +8068,7 @@ msgstr "削除された投稿への返信"
 #. In a notification about a mention or quote, the post is a reply to the viewer’s own post. Followed by a preview of that post
 #: src/screens/Notifications/components/NotificationItem/Item/post.tsx:260
 msgid "in reply to you: {previewNode}"
-msgstr ""
+msgstr "あなたへの返信: {previewNode}"
 
 #: src/screens/Settings/NotificationSettings/components/SettingPreview.tsx:30
 msgid "In-app"
@@ -8113,7 +8145,7 @@ msgid "Include via Field In Post Records"
 msgstr ""
 
 #. Checkbox shown when reporting a video. The value is the current playback position, formatted as minutes:seconds.
-#: src/components/moderation/ReportDialog/index.tsx:713
+#: src/components/moderation/ReportDialog/index.tsx:724
 msgid "Include video timestamp ({videoTimestamp})"
 msgstr "ビデオのタイムスタンプを含める（{videoTimestamp}）"
 
@@ -8129,14 +8161,14 @@ msgstr "増分カウンター"
 msgid "Input new password"
 msgstr "新しいパスワードを入力"
 
-#: src/features/postImage/PostImageScreen.tsx:236
+#: src/features/postImage/PostImageScreen.tsx:245
 msgid "Instagram isn’t installed"
-msgstr ""
+msgstr "Instagramがインストールされていません"
 
 #. Title of the screen that shares a post to Instagram Stories
-#: src/features/postImage/PostImageScreen.tsx:311
+#: src/features/postImage/PostImageScreen.tsx:320
 msgid "Instagram Story"
-msgstr ""
+msgstr "Instagramのストーリーズ"
 
 #: src/view/com/composer/threadgate/ThreadgateBtn.tsx:137
 msgid "Interaction limited"
@@ -8201,7 +8233,7 @@ msgstr "無効な反応関連の設定。"
 msgid "Invalid phone number"
 msgstr "無効な電話番号"
 
-#: src/components/moderation/ReportDialog/index.tsx:151
+#: src/components/moderation/ReportDialog/index.tsx:153
 msgid "Invalid report subject"
 msgstr "報告の件名が無効です"
 
@@ -8212,11 +8244,11 @@ msgstr "無効な取消リクエストです。"
 
 #: src/screens/SavedFeeds.tsx:754
 msgid "Invalid saved feed"
-msgstr ""
+msgstr "無効な保存されたフィード"
 
 #: src/screens/SavedFeeds.tsx:754
 msgid "Invalid saved list"
-msgstr ""
+msgstr "無効な保存済みリスト"
 
 #: src/components/intents/VerifyEmailIntentDialog.tsx:88
 msgid "Invalid Verification Code"
@@ -8777,7 +8809,7 @@ msgstr "リンクをコピーしました"
 
 #: src/components/ShareDialog/ShareRow.tsx:154
 msgid "Link copied – paste it in {label}"
-msgstr ""
+msgstr "リンクをコピーしました - {label}に貼り付けてください"
 
 #: src/components/Lightbox/Lightbox.web.tsx:306
 msgid "Link copied to clipboard"
@@ -8925,9 +8957,9 @@ msgid "Lists blocking this user:"
 msgstr "このユーザーをブロックしているリスト："
 
 #. Badge on a livestream thumbnail while it is streaming. Keep it very short.
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:303
+#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:324
 msgid "Live"
-msgstr ""
+msgstr "ライブ"
 
 #. Badge on a livestream thumbnail while it is streaming. Keep it very short.
 #. Live status indicator on avatar. Should be extremely short, not much space for more than 4 characters
@@ -8968,9 +9000,9 @@ msgstr "ライブのリンク"
 msgid "Live link: “{0}”"
 msgstr "ライブリンク：「{0}」"
 
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:53
+#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:64
 msgid "Live now"
-msgstr ""
+msgstr "ライブ配信中"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPreview.tsx:51
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StatusSubjectPreview.tsx:58
@@ -8985,9 +9017,9 @@ msgstr "ライブ配信"
 msgid "Livestream by {authorName}"
 msgstr "{authorName}によるライブ配信"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:186
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:184
 msgid "Livestream options"
-msgstr ""
+msgstr "ライブ配信オプション"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:183
 msgid "Load All"
@@ -9032,16 +9064,16 @@ msgstr "過去のアクションを読み込む"
 
 #: src/screens/Atmosphere/AppsTab.tsx:100
 msgid "Loading Atmosphere content"
-msgstr ""
+msgstr "Atmosphereコンテンツを読み込み中"
 
 #: src/screens/Messages/components/MessageComposer.tsx:309
 msgctxt "placeholder"
 msgid "Loading chat…"
 msgstr "チャットを読み込み中…"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:84
+#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:82
 msgid "Loading featured apps"
-msgstr ""
+msgstr "注目のアプリを読み込み中"
 
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:577
 msgid "Loading lists..."
@@ -9059,9 +9091,9 @@ msgstr "通知の設定を読み込み中"
 msgid "Loading post interaction settings..."
 msgstr "投稿への反応の設定を読み込み中…"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:108
+#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:107
 msgid "Loading recommended publications"
-msgstr ""
+msgstr "おすすめの媒体を読み込み中"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:181
 #: src/view/com/composer/text-input/mobile/Autocomplete.tsx:60
@@ -9128,7 +9160,7 @@ msgstr "すべてのフィードのピン留めを外したようですね。心
 
 #: src/screens/Feeds/NoFollowingFeed.tsx:36
 msgid "Looks like you're missing a following feed. <0>Click here to add one.</0>"
-msgstr "Followingフィードを消したようです。<0>ここをクリックして追加。</0>"
+msgstr "「フォロー中」フィードを消したようです。<0>ここをクリックして追加。</0>"
 
 #. Accessibility label for the icon-only pill that filters the GIF picker to GIFs about love/affection.
 #: src/features/gifPicker/components/GifCategoryPills.tsx:55
@@ -9193,14 +9225,14 @@ msgstr "手動"
 msgid "Manually edit slider value"
 msgstr ""
 
-#: src/screens/ModerationInbox/index.tsx:329
+#: src/screens/ModerationInbox/index.tsx:349
 msgid "Mark all actions as read"
 msgstr "すべてのアクションを既読にする"
 
 #: src/screens/Messages/Inbox.tsx:318
 #: src/screens/Messages/Inbox.tsx:324
-#: src/screens/ModerationInbox/index.tsx:206
-#: src/screens/ModerationInbox/index.tsx:335
+#: src/screens/ModerationInbox/index.tsx:220
+#: src/screens/ModerationInbox/index.tsx:355
 msgid "Mark all as read"
 msgstr "すべて既読にする"
 
@@ -9211,7 +9243,7 @@ msgstr "すべて既読にする"
 msgid "Mark all chats as read"
 msgstr "すべてのチャットを既読にする"
 
-#: src/screens/ModerationInbox/index.tsx:200
+#: src/screens/ModerationInbox/index.tsx:214
 msgid "Mark all reports as read"
 msgstr "すべての報告を既読にする"
 
@@ -9296,11 +9328,11 @@ msgstr "メンバーはまだチャット履歴を読むことができますが
 
 #: src/components/dms/getAddGroupMembersErrorMessage.ts:12
 msgid "Members could not be added because one of the selected accounts has blocked you."
-msgstr ""
+msgstr "選択したアカウントの1つがあなたをブロックしているため、メンバーを追加できませんでした。"
 
 #: src/components/dms/getAddGroupMembersErrorMessage.ts:10
 msgid "Members could not be added because you have blocked one of the selected accounts."
-msgstr ""
+msgstr "選択したアカウントのいずれかをブロックしているため、メンバーを追加できませんでした。"
 
 #: src/components/WhoCanReply.tsx:342
 msgid "mentioned users"
@@ -9435,11 +9467,11 @@ msgstr "モデレーションの詳細"
 
 #: src/Navigation.tsx:231
 #: src/screens/Moderation/index.tsx:299
-#: src/screens/ModerationInbox/index.tsx:98
+#: src/screens/ModerationInbox/index.tsx:109
 msgid "Moderation inbox"
 msgstr "モデレーション受信トレイ"
 
-#: src/screens/ModerationInbox/index.tsx:105
+#: src/screens/ModerationInbox/index.tsx:116
 #: src/screens/ModerationInbox/Settings.tsx:44
 msgid "Moderation inbox settings"
 msgstr "モデレーション受信トレイの設定"
@@ -9500,7 +9532,7 @@ msgstr "モデレーションのツール"
 
 #: src/lib/hooks/useNotificationHandler.ts:245
 msgid "Moderation updates"
-msgstr ""
+msgstr "モデレーションの更新"
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:81
 #: src/lib/moderation/useModerationCauseDescription.ts:45
@@ -9510,7 +9542,7 @@ msgstr "モデレーターによりコンテンツに一般的な警告が設定
 #. Share menu item that opens the system share sheet with every other way to share
 #: src/components/ShareDialog/ShareSheet.tsx:185
 msgid "More"
-msgstr ""
+msgstr "その他"
 
 #: src/view/shell/desktop/Feeds.tsx:108
 #: src/view/shell/desktop/Feeds.tsx:155
@@ -9531,7 +9563,7 @@ msgstr "その他のオプション"
 
 #: src/components/ShareDialog/ShareSheet.tsx:190
 msgid "More ways to share"
-msgstr ""
+msgstr "その他の共有方法"
 
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:64
 msgid "Move earlier"
@@ -9733,8 +9765,8 @@ msgstr "次の画面に移動します"
 msgid "Navigates to your profile"
 msgstr "あなたのプロフィールに移動します"
 
-#: src/components/moderation/ReportDialog/index.tsx:426
-#: src/components/moderation/ReportDialog/index.tsx:442
+#: src/components/moderation/ReportDialog/index.tsx:431
+#: src/components/moderation/ReportDialog/index.tsx:447
 msgid "Need to report a copyright violation, legal request, or regulatory compliance issue?"
 msgstr "著作権侵害、法的要求、または規制遵守の問題を報告する必要がありますか？"
 
@@ -9955,29 +9987,25 @@ msgstr "次へ"
 msgid "Next image"
 msgstr "次の画像"
 
-#: src/components/atmosphere/Gallery/GalleryCard.tsx:443
-msgid "Next photo"
-msgstr ""
-
 #. Story background option: a starry night sky
 #. Story background option: a starry night sky
 #: src/features/inviteFriends/components/ThemePicker.tsx:33
-#: src/features/postImage/PostImageScreen.tsx:464
-#: src/features/postImage/PostImageScreen.tsx:470
+#: src/features/postImage/PostImageScreen.tsx:494
+#: src/features/postImage/PostImageScreen.tsx:500
 msgid "Night"
 msgstr "夜"
 
-#: src/components/moderation/ReportDialog/index.tsx:1022
-#: src/components/moderation/ReportDialog/index.tsx:1031
+#: src/components/moderation/ReportDialog/index.tsx:1033
+#: src/components/moderation/ReportDialog/index.tsx:1042
 msgctxt "Answer to a yes/no question"
 msgid "No"
 msgstr "いいえ"
 
-#: src/screens/ModerationInbox/index.tsx:371
+#: src/screens/ModerationInbox/index.tsx:393
 msgid "No actions against you"
 msgstr "あなたに対するアクションはありません"
 
-#: src/screens/ModerationInbox/index.tsx:372
+#: src/screens/ModerationInbox/index.tsx:394
 msgid "No actions match this filter"
 msgstr "このフィルターに一致するアクションはありません"
 
@@ -9991,7 +10019,7 @@ msgstr "アプリパスワードはまだありません"
 
 #: src/screens/Atmosphere/AppsTab.tsx:168
 msgid "No apps in this category yet."
-msgstr ""
+msgstr "このカテゴリにはまだアプリがありません。"
 
 #: src/screens/Search/components/AdvancedSearchDialog/FromDropdown.tsx:22
 #: src/screens/Search/components/AdvancedSearchDialog/FromDropdown.tsx:30
@@ -10100,7 +10128,7 @@ msgstr "延々と流れてくる嫌なものから目が離せなくなるドゥ
 #. Shown only in the rare case where we cannot fully populate the replies feed for a user. "Activity" means posts, replies, reposts, etc. This variant appears after some posts or replies have been shown.
 #: src/components/feeds/RepliesFeedLimited.tsx:15
 msgid "No more posts or replies found in recent activity. Older posts are unavailable at this time."
-msgstr ""
+msgstr "最近のアクティビティにはこれ以上の投稿や返信はありません。現在、古い投稿は利用できません。"
 
 #: src/components/contacts/screens/ViewMatches.tsx:571
 msgid "No name"
@@ -10160,7 +10188,7 @@ msgstr "ここにはまだ投稿はありません。誰かのプロフィール
 #. Shown only in the rare case where we cannot fully populate the replies feed for a user. "Activity" means posts, replies, reposts, etc. This variant appears when no posts or replies could be shown.
 #: src/components/feeds/RepliesFeedLimited.tsx:21
 msgid "No posts or replies found in recent activity. Older posts are unavailable at this time."
-msgstr ""
+msgstr "最近のアクティビティには投稿や返信がありません。現在、古い投稿は利用できません。"
 
 #: src/screens/Profile/Sections/Feed.tsx:84
 #: src/view/screens/Profile.tsx:517
@@ -10184,7 +10212,7 @@ msgstr "まだ表示する返信はありません"
 msgid "No replies yet"
 msgstr "まだ返信がありません"
 
-#: src/screens/ModerationInbox/index.tsx:233
+#: src/screens/ModerationInbox/index.tsx:247
 msgid "No reports match this filter"
 msgstr "このフィルターに一致する報告はありません"
 
@@ -10249,7 +10277,7 @@ msgstr "あ使いのデバイスから翻訳を受け取れませんでした。
 
 #: src/features/trendingWidget/Sync.native.tsx:40
 msgid "No trending topics are available right now."
-msgstr ""
+msgstr "現在、トレンドのトピックはありません。"
 
 #: src/view/screens/Profile.tsx:586
 msgid "No video posts yet"
@@ -10319,7 +10347,7 @@ msgstr "見つかりません"
 msgid "Not ready to hit post? Keep your best ideas in Drafts until the timing is just right."
 msgstr "投稿をポストする準備ができていませんか？ちょうど良いタイミングとなるまで、あなたの最高のアイデアを下書きに保存しておきましょう。"
 
-#: src/view/com/profile/ProfileMenu.tsx:680
+#: src/view/com/profile/ProfileMenu.tsx:681
 msgid "Note about sharing"
 msgstr "共有についての注意事項"
 
@@ -10331,9 +10359,9 @@ msgstr "注記：Blueskyはオープンでパブリックなネットワーク�
 msgid "Note: This post is only visible to logged-in users."
 msgstr "注：この投稿はログイン中のユーザーにのみ表示されます。"
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:344
+#: src/screens/Atmosphere/ActivityTab/index.tsx:320
 msgid "Nothing here yet. Check back soon."
-msgstr ""
+msgstr "まだ何もありません。すぐに戻ってチェックしてください。"
 
 #: src/screens/Bookmarks.tsx:294
 msgid "Nothing saved yet"
@@ -10353,7 +10381,7 @@ msgstr "通知設定"
 
 #: src/screens/Settings/NotificationSettings/index.tsx:128
 msgid "Notification Settings"
-msgstr ""
+msgstr "通知設定"
 
 #: src/screens/Messages/Settings.tsx:305
 #: src/screens/Messages/Settings.tsx:318
@@ -10459,14 +10487,24 @@ msgstr ""
 msgid "On"
 msgstr "有効"
 
-#. The app a livestream is on, e.g. "on Streamplace". The app name includes its icon.
-#. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
-#. placeholder {0}: STREAMPLACE.name
-#. placeholder {0}: provider.name
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:194
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:200
-msgid "on <0>{0}</0>"
+#. The app a publication is on, e.g. on Leaflet. The app name includes its icon.
+#. The app a publication is on, e.g. on Leaflet. The app name includes its icon.
+#: src/components/atmosphere/StandardSite/Document.tsx:399
+#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:160
+msgid "on {appName}"
 msgstr ""
+
+#. The app a photo gallery is on, e.g. "on Grain". The app name includes its icon.
+#. The app a photo gallery is on, e.g. "on Grain". The app name includes its icon.
+#. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
+#. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
+#. placeholder {0}: provider.name
+#: src/components/atmosphere/PhotoCard/index.tsx:186
+#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:103
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:228
+#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:107
+msgid "on <0>{0}</0>"
+msgstr "<0>{0}</0>にて"
 
 #: src/screens/Settings/components/AlgoVisibilityOptOut.tsx:43
 msgid "On Bluesky, this means your posts will only appear in the Discover feed to people who follow you. Other apps can choose to use this preference in their own algorithmic recommendations."
@@ -10486,7 +10524,7 @@ msgstr "1つ"
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:62
 msgid "One account, many apps"
-msgstr ""
+msgstr "一つのアカウントで、たくさんのアプリ"
 
 #: src/components/dms/dialogs/NewChatDialog.tsx:108
 #: src/components/dms/dialogs/ShareViaChatDialog.tsx:124
@@ -10688,11 +10726,13 @@ msgstr "フィードの設定メニューを開く"
 msgid "Open full emoji list"
 msgstr "全絵文字リストを開く"
 
-#. Accessibility label for a link that opens a photo gallery. {title} is the gallery title, written by its author.
+#. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
+#. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
 #. placeholder {0}: view.title
-#: src/components/atmosphere/Gallery/GalleryCard.tsx:132
+#: src/components/atmosphere/PhotoCard/index.tsx:81
+#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:54
 msgid "Open gallery: {0}"
-msgstr ""
+msgstr "ギャラリーを開く：{0}"
 
 #: src/screens/Profile/components/GermButton.tsx:76
 msgid "Open Germ DM"
@@ -10733,9 +10773,10 @@ msgid "Open link"
 msgstr "リンクを開く"
 
 #. placeholder {0}: toNiceDomain(view.uri)
-#: src/components/atmosphere/StandardSite/Document.tsx:81
+#: src/components/atmosphere/StandardSite/Document.tsx:75
+#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:41
 msgid "Open link to {0}"
-msgstr ""
+msgstr "{0}へのリンクを開く"
 
 #: src/components/Post/Embed/ExternalEmbed/index.tsx:90
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:146
@@ -10749,11 +10790,11 @@ msgstr "リストを開く"
 #. placeholder {0}: view.title
 #: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:41
 msgid "Open livestream: {0}"
-msgstr ""
+msgstr "ライブ配信を開く：{0}"
 
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:142
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:167
-msgid "Open livestream: {title}, live"
+#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:169
+#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:195
+msgid "Open livestream: {title}, live on Streamplace"
 msgstr ""
 
 #: src/components/dms/ActionsWrapper.tsx:41
@@ -10772,6 +10813,11 @@ msgstr "ミュートしたワードとタグの設定を開く"
 msgid "Open pack"
 msgstr "パックを開く"
 
+#: src/components/atmosphere/PhotoCard/index.tsx:86
+#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:59
+msgid "Open photo gallery"
+msgstr ""
+
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.tsx:170
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.tsx:174
 #: src/screens/ModerationInbox/components/SubjectPreview.tsx:51
@@ -10788,10 +10834,12 @@ msgid "Open profile"
 msgstr "プロフィールを開く"
 
 #. Accessibility label for a link to the publication an article was published in. {title} is its name, written by its author.
+#. Accessibility label for a link to the publication an article was published in. {title} is its name, written by its author.
 #. placeholder {0}: publication.title
-#: src/components/atmosphere/StandardSite/Document.tsx:293
+#: src/components/atmosphere/StandardSite/Document.tsx:328
+#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:178
 msgid "Open publication: {0}"
-msgstr ""
+msgstr "媒体を開く：{0}"
 
 #: src/features/inviteFriends/components/ActionButtons.tsx:39
 msgid "Open QR code scanner"
@@ -10804,6 +10852,7 @@ msgstr "QRコードスキャナーを開く"
 msgid "Open settings"
 msgstr "設定を開く"
 
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:23
 #: src/components/PostControls/ShareMenu/index.tsx:110
 msgid "Open share menu"
 msgstr "共有メニューを開く"
@@ -10861,7 +10910,7 @@ msgstr "この投稿に誰が反応できるかを選択するダイアログを
 
 #: src/screens/Atmosphere/index.tsx:107
 msgid "Opens a dialog with more information about the Atmosphere"
-msgstr ""
+msgstr "Atmosphereのについての詳細を表示するダイアログを開く"
 
 #: src/features/inviteFriends/components/ThemePicker.tsx:40
 msgid "Opens a list of color themes for the QR card"
@@ -10869,7 +10918,7 @@ msgstr "QRカードのカラーテーマ一覧を開きます"
 
 #: src/components/ShareDialog/ShareSheet.tsx:442
 msgid "Opens a list of people and chats to send it to"
-msgstr ""
+msgstr "送り先のユーザーやチャットのリストを開く"
 
 #: src/screens/Log.tsx:74
 msgid "Opens additional details for a debug entry"
@@ -10971,7 +11020,7 @@ msgstr "この下書きを編集画面で開く"
 msgid "Opens this profile"
 msgstr "プロフィールを開く"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:827
+#: src/screens/StarterPack/StarterPackScreen.tsx:828
 msgid "Opt out"
 msgstr "オプトアウト"
 
@@ -10980,12 +11029,12 @@ msgstr "オプトアウト"
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:363
 #: src/screens/StarterPack/StarterPackScreen.tsx:716
 #: src/screens/StarterPack/StarterPackScreen.tsx:724
-#: src/screens/StarterPack/StarterPackScreen.tsx:815
+#: src/screens/StarterPack/StarterPackScreen.tsx:816
 msgid "Opt out of Starter Pack"
 msgstr "スターターパックからオプトアウト"
 
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:342
-#: src/screens/StarterPack/StarterPackScreen.tsx:791
+#: src/screens/StarterPack/StarterPackScreen.tsx:792
 msgid "Opt out of this Starter Pack?"
 msgstr "このスターターパックからオプトアウトしますか？"
 
@@ -11112,7 +11161,7 @@ msgstr "あなたの報告をモデレーションチームが受け付けまし
 
 #: src/screens/Messages/components/ChatDisabled.tsx:54
 msgid "Our moderators have reviewed reports and decided to disable your access to chats on Bluesky."
-msgstr "モデレーターが報告をレビューし、Blueskyであなたがチャットにアクセスできないようにしました。"
+msgstr "モデレーターが報告を確認し、Blueskyであなたがチャットにアクセスできないようにしました。"
 
 #: src/components/dialogs/StarterPackDialog.tsx:372
 msgid "Owner"
@@ -11153,7 +11202,7 @@ msgstr "パスワードは 8 文字以上である必要があります。"
 
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:143
 msgid "Password successfully reset. Please sign in with your new password."
-msgstr ""
+msgstr "パスワードが正常にリセットされました。新しいパスワードでサインインしてください。"
 
 #: src/screens/Login/index.tsx:206
 msgid "Password updated"
@@ -11224,7 +11273,7 @@ msgstr "フォロー中の人"
 #: src/screens/Notifications/index.tsx:119
 msgctxt "notifications tab"
 msgid "People I follow"
-msgstr ""
+msgstr "フォロー中の人"
 
 #: src/screens/Messages/components/InviteLinkDialog.tsx:161
 msgid "People I follow can join instantly"
@@ -11293,19 +11342,18 @@ msgstr "電話番号を確認しました"
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:10
 msgid "Photo"
+msgstr "写真"
+
+#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:81
+msgid "Photo gallery"
 msgstr ""
 
-#. Accessibility label for a photo that has no description. {position} is its 1-based number in the gallery and {total} is how many photos the gallery has.
-#: src/components/atmosphere/Gallery/GalleryCard.tsx:222
-msgid "Photo {position} of {total}"
-msgstr ""
-
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:165
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:163
 msgid "Photo options"
-msgstr ""
+msgstr "写真オプション"
 
 #: src/lib/interests.ts:69
-#: src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx:81
+#: src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx:96
 msgid "Photography"
 msgstr "写真"
 
@@ -11540,7 +11588,7 @@ msgstr "この報告の理由を選択してください"
 msgid "Please sign in as @{0}"
 msgstr "@{0}としてサインインしてください"
 
-#: src/components/moderation/ReportDialog/index.tsx:973
+#: src/components/moderation/ReportDialog/index.tsx:984
 msgctxt "english-only-resource"
 msgid "Please submit your report through the Report non-consensual intimate imagery (NCII) form."
 msgstr "同意のない親密画像（NCII）フォーム経由で報告を送信してください。"
@@ -11570,20 +11618,20 @@ msgstr "メッセージを以下に記入してください："
 msgid "Politics"
 msgstr "政治"
 
-#. Reason after "Recommended for you": this content is popular across the Atmosphere, the ecosystem of apps built on the AT Protocol.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:93
+#. Recommendation reason: this content is popular across the Atmosphere, the ecosystem of apps built on the AT Protocol.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:110
 msgid "Popular in the Atmosphere"
-msgstr ""
+msgstr "Atmosphereで人気"
 
-#. Reason after "Recommended for you": people with similar tastes to the viewer engaged with this content.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:69
+#. Recommendation reason: people with similar tastes to the viewer engaged with this content.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:86
 msgid "Popular with people who like what you like"
-msgstr ""
+msgstr "あなたが気に入った人に人気"
 
-#. Reason after "Recommended for you": people the viewer interacts with engaged with this content.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:63
+#. Recommendation reason: people the viewer interacts with engaged with this content.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:80
 msgid "Popular with people you interact with"
-msgstr ""
+msgstr "あなたが交流した人たちに人気"
 
 #: src/view/com/composer/labels/LabelsBtn.tsx:158
 msgid "Porn"
@@ -11627,7 +11675,7 @@ msgstr "ビデオを投稿"
 #: src/screens/Notifications/index.tsx:146
 msgctxt "notifications tab"
 msgid "Post alerts"
-msgstr ""
+msgstr "投稿通知"
 
 #: src/view/com/composer/Composer.tsx:1978
 msgctxt "action"
@@ -11660,7 +11708,7 @@ msgstr "@{0}による投稿"
 #. placeholder {0}: postAuthor.handle
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:89
 msgid "Post by @{0} on Bluesky"
-msgstr ""
+msgstr "@{0}がBlueskyで投稿"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:203
 msgctxt "toast"
@@ -11727,9 +11775,9 @@ msgctxt "toast"
 msgid "Post pinned"
 msgstr "投稿を固定しました"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:285
+#: src/components/atmosphere/useAtmosphereShareMenu.tsx:69
 msgid "Post to Bluesky"
-msgstr ""
+msgstr "Blueskyに投稿"
 
 #. Include search results with or without replies
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:392
@@ -11748,7 +11796,7 @@ msgstr "投稿の固定を解除しました"
 #. Name for a feature flag
 #: src/analytics/features/index.ts:132
 msgid "Post view counts"
-msgstr ""
+msgstr "投稿の表示回数"
 
 #. Shown in place of the text of a post that has no text, only images, video, a link or a quoted post
 #: src/screens/Notifications/components/NotificationItem/Item/post.tsx:214
@@ -11765,7 +11813,7 @@ msgstr "{0}に投稿"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPreview.tsx:115
 msgid "Posted {date}"
-msgstr ""
+msgstr "{date}に投稿"
 
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:254
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:266
@@ -11826,15 +11874,15 @@ msgstr "プレビュー"
 
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:39
 msgid "Previous appeal approved"
-msgstr ""
+msgstr "以前の異議申し立ては承認されました"
 
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:41
 msgid "Previous appeal denied"
-msgstr ""
+msgstr "以前の異議申し立ては却下されました"
 
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:42
 msgid "Previous appeal resolved"
-msgstr ""
+msgstr "以前の異議申し立ては解決済み"
 
 #: src/components/Lightbox/Lightbox.web.tsx:203
 msgid "Previous image"
@@ -11963,7 +12011,7 @@ msgstr "禁止品目・サービスの宣伝または販売"
 #: src/screens/Profile/Header/PronounsDialog.tsx:140
 #: src/screens/Profile/Header/PronounsDialog.tsx:170
 msgid "Pronouns"
-msgstr ""
+msgstr "代名詞（呼び方）"
 
 #: src/view/com/composer/threadgate/ThreadgateBtn.tsx:165
 #: src/view/com/composer/threadgate/ThreadgateBtn.tsx:166
@@ -11976,21 +12024,21 @@ msgstr "ユーザーを一括でミュートまたはブロックする、公開
 
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:46
 msgid "Publication"
-msgstr ""
+msgstr "媒体"
 
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:46
 msgid "Publication by {authorName}"
-msgstr ""
+msgstr "{authorName}による媒体"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:179
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:177
 msgid "Publication options"
-msgstr ""
+msgstr "媒体オプション"
 
 #. Accessibility label for a preview of the publication the viewer just subscribed to. {title} is its name, written by its author.
 #. placeholder {0}: subject.view.title
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:225
 msgid "Publication: {0}"
-msgstr ""
+msgstr "媒体：{0}"
 
 #. Accessibility label for button to publish a single post
 #: src/view/com/composer/Composer.tsx:1964
@@ -12144,9 +12192,9 @@ msgstr "さらに返信を読む"
 
 #. Menu item that opens an article on the platform it was published with, e.g. “Read on Leaflet”
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:152
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:150
 msgid "Read on {0}"
-msgstr ""
+msgstr "{0}で読む"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:114
 msgid "Read our blog post"
@@ -12222,28 +12270,38 @@ msgstr ""
 #. Button that recommends (likes) an article
 #: src/components/atmosphere/Likes/LikeButton.tsx:147
 msgid "Recommend"
-msgstr ""
+msgstr "おすすめ"
 
 #. Tooltip shown when hovering the sparkle button on an article. Recommending is like liking a post. Keep it short; it names the action, not its state.
 #: src/components/atmosphere/Likes/LikeButton.tsx:131
 msgctxt "tooltip"
 msgid "Recommend"
-msgstr ""
+msgstr "おすすめ"
 
 #: src/screens/Signup/StepSelectProvider/index.tsx:159
 msgid "Recommended"
 msgstr ""
 
-#. Eyebrow introducing an individual recommendation in the Activity feed, optionally followed by a reason.
-#: src/screens/Atmosphere/ActivityTab/index.tsx:331
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:28
-msgid "Recommended for you"
+#. Eyebrow introducing an individual article recommendation in the Activity feed, optionally followed by a reason.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:36
+msgid "Recommended article"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:43
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:50
-msgid "Recommended publications"
+#. Eyebrow introducing an individual recommendation in the Activity feed, optionally followed by a reason.
+#: src/screens/Atmosphere/ActivityTab/index.tsx:307
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:44
+msgid "Recommended for you"
+msgstr "あなたにおすすめ"
+
+#. Eyebrow introducing an individual photo gallery recommendation in the Activity feed, optionally followed by a reason.
+#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:40
+msgid "Recommended gallery"
 msgstr ""
+
+#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:42
+#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:49
+msgid "Recommended publications"
+msgstr "おすすめの媒体"
 
 #: src/screens/Messages/components/MessageListError.tsx:19
 msgid "Reconnect"
@@ -12466,7 +12524,7 @@ msgstr "プロフィールを削除"
 #: src/screens/Profile/Header/PronounsDialog.tsx:229
 #: src/screens/Profile/Header/PronounsDialog.tsx:234
 msgid "Remove pronouns"
-msgstr ""
+msgstr "代名詞を削除"
 
 #: src/components/PostControls/RepostButton.tsx:189
 #: src/components/PostControls/RepostButton.tsx:199
@@ -12480,7 +12538,7 @@ msgstr "提案を削除"
 
 #: src/screens/SavedFeeds.tsx:755
 msgid "Remove this entry to continue."
-msgstr ""
+msgstr "続けるにはこの項目を削除してください。"
 
 #: src/view/com/posts/PostFeedErrorMessage.tsx:217
 msgid "Remove this feed from your saved feeds"
@@ -12508,22 +12566,22 @@ msgstr "認証を削除"
 #. Accessibility label for a button that unfavorites (unlikes) a photo gallery
 #: src/components/atmosphere/Likes/LikeButton.tsx:120
 msgid "Remove your favorite"
-msgstr ""
+msgstr "お気に入りを解除"
 
 #: src/components/atmosphere/Likes/LikeButton.tsx:146
 msgid "Remove your recommendation"
-msgstr ""
+msgstr "おすすめを撤回"
 
 #: src/components/verification/VerificationRemovePrompt.tsx:46
 msgid "Remove your verification for this account?"
 msgstr "このアカウントの認証を削除しますか？"
 
-#: src/components/Post/Embed/index.tsx:294
-#: src/features/postImage/components/StoryImage.tsx:1172
+#: src/components/Post/Embed/index.tsx:309
+#: src/features/postImage/components/StoryImage.tsx:1195
 msgid "Removed by author"
 msgstr "投稿者が削除しました"
 
-#: src/components/Post/Embed/index.tsx:292
+#: src/components/Post/Embed/index.tsx:307
 msgid "Removed by you"
 msgstr "あなたが削除しました"
 
@@ -12622,7 +12680,7 @@ msgstr "あなたへの返信"
 #. In a notification, someone replied to the viewer’s own post. Followed by a preview of that post
 #: src/screens/Notifications/components/NotificationItem/Item/post.tsx:249
 msgid "replied to you: {previewNode}"
-msgstr ""
+msgstr "あなたへの返信: {previewNode}"
 
 #: src/components/dms/MessageItem.tsx:943
 msgid "Replied-to message from {senderName}, tap to scroll to it"
@@ -12650,7 +12708,7 @@ msgstr "返信"
 #: src/screens/Notifications/index.tsx:128
 msgctxt "notifications tab"
 msgid "Replies"
-msgstr ""
+msgstr "返信"
 
 #: src/components/WhoCanReply.tsx:86
 msgid "Replies disabled"
@@ -12734,9 +12792,9 @@ msgstr "リンクを報告"
 msgid "Report account"
 msgstr "アカウントを報告"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:158
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:156
 msgid "Report article"
-msgstr ""
+msgstr "記事を報告"
 
 #: src/components/dms/ConvoMenu.tsx:295
 #: src/components/dms/ConvoMenu.tsx:299
@@ -12745,8 +12803,8 @@ msgstr ""
 msgid "Report conversation"
 msgstr "会話を報告"
 
-#: src/components/moderation/ReportDialog/index.tsx:149
-#: src/components/moderation/ReportDialog/index.tsx:347
+#: src/components/moderation/ReportDialog/index.tsx:151
+#: src/components/moderation/ReportDialog/index.tsx:352
 msgid "Report dialog"
 msgstr "報告ダイアログ"
 
@@ -12765,26 +12823,26 @@ msgstr "リンクを報告"
 msgid "Report list"
 msgstr "リストを報告"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:188
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:186
 msgid "Report livestream"
-msgstr ""
+msgstr "ライブ配信を報告"
 
 #: src/components/dms/MessageContextMenu.tsx:217
 msgid "Report message"
 msgstr "メッセージを報告"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:173
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:171
 msgid "Report photo"
-msgstr ""
+msgstr "写真を報告"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:786
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:788
 msgid "Report post"
 msgstr "投稿を報告"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:181
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:179
 msgid "Report publication"
-msgstr ""
+msgstr "媒体を報告"
 
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:59
 msgid "Report resolved"
@@ -12803,12 +12861,13 @@ msgstr "スターターパックを報告"
 #: src/components/dms/AfterReportConversationDialog.tsx:214
 #: src/components/dms/AfterReportDialog.tsx:86
 #: src/components/dms/AfterReportDialog.tsx:182
+#: src/components/moderation/ReportDialog/index.tsx:299
 msgid "Report submitted"
 msgstr "報告を送信しました"
 
 #: src/components/moderation/ReportDialog/copy.ts:56
 msgid "Report this article"
-msgstr ""
+msgstr "この記事を報告"
 
 #: src/components/moderation/ReportDialog/copy.ts:94
 #: src/components/moderation/ReportDialog/copy.ts:108
@@ -12821,7 +12880,7 @@ msgstr "このフィードを報告"
 
 #: src/components/moderation/ReportDialog/copy.ts:74
 msgid "Report this gallery"
-msgstr ""
+msgstr "このギャラリーを報告"
 
 #: src/screens/Messages/ConversationSettings/index.tsx:586
 msgid "Report this group chat"
@@ -12846,7 +12905,7 @@ msgstr "このメッセージを報告"
 
 #: src/components/moderation/ReportDialog/copy.ts:62
 msgid "Report this photo"
-msgstr ""
+msgstr "この写真を報告"
 
 #: src/components/moderation/ReportDialog/copy.ts:32
 msgid "Report this post"
@@ -12854,11 +12913,11 @@ msgstr "この投稿を報告"
 
 #: src/components/moderation/ReportDialog/copy.ts:68
 msgid "Report this publication"
-msgstr ""
+msgstr "この媒体を報告"
 
 #: src/components/moderation/ReportDialog/copy.ts:80
 msgid "Report this record"
-msgstr ""
+msgstr "このレコードを報告"
 
 #: src/components/moderation/ReportDialog/copy.ts:86
 msgid "Report this Starter Pack"
@@ -12926,7 +12985,7 @@ msgstr "リポスト"
 
 #: src/components/Pills.tsx:230
 msgid "Reposts Hidden"
-msgstr "非表示のリポスト"
+msgstr "リポスト非表示"
 
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:447
 msgid "Reposts of this post"
@@ -13106,7 +13165,7 @@ msgstr "エラーになった最後のアクションをやり直す"
 #: src/components/contacts/screens/VerifyNumber.tsx:358
 #: src/components/Error.tsx:74
 #: src/components/Lists.tsx:115
-#: src/components/moderation/ReportDialog/index.tsx:381
+#: src/components/moderation/ReportDialog/index.tsx:386
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoFallback.tsx:56
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoFallback.tsx:59
 #: src/components/StarterPack/ProfileStarterPacks.tsx:371
@@ -13133,20 +13192,20 @@ msgstr "再試行"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:254
 msgid "Retry loading drafts"
-msgstr ""
+msgstr "下書きの読み込みを再試行"
 
-#: src/components/moderation/ReportDialog/index.tsx:378
+#: src/components/moderation/ReportDialog/index.tsx:383
 #: src/view/screens/Storybook/Admonitions.tsx:64
 msgid "Retry loading report options"
 msgstr "報告オプションの読み込みを再試行する"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:356
 msgid "Retry refreshing drafts"
-msgstr ""
+msgstr "下書きの更新を再試行"
 
 #: src/components/Error.tsx:116
 #: src/screens/List/ListHiddenScreen.tsx:222
-#: src/screens/StarterPack/StarterPackScreen.tsx:916
+#: src/screens/StarterPack/StarterPackScreen.tsx:917
 msgid "Return to previous page"
 msgstr "前のページに戻る"
 
@@ -13274,9 +13333,9 @@ msgstr "新しいハンドルを保存"
 msgid "Save QR code"
 msgstr "QRコードを保存"
 
-#: src/features/postImage/PostImageScreen.tsx:323
+#: src/features/postImage/PostImageScreen.tsx:332
 msgid "Save the image to your photos"
-msgstr ""
+msgstr "画像を写真に保存"
 
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:651
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:657
@@ -13296,7 +13355,7 @@ msgstr "セッション間でフォロー中フィードの位置を保存しま
 #. Share menu toggle label once the post is in saved posts; tapping again removes it
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:169
 msgid "Saved"
-msgstr ""
+msgstr "保存済"
 
 #: src/view/shell/desktop/LeftNav.tsx:804
 #: src/view/shell/Drawer.tsx:652
@@ -13339,7 +13398,7 @@ msgstr ""
 #: src/view/com/composer/drafts/DraftsButton.tsx:68
 #: src/view/com/composer/drafts/DraftsButton.tsx:77
 msgid "Saving draft…"
-msgstr ""
+msgstr "下書きを保存中…"
 
 #: src/components/Lightbox/pager/ImagePager.tsx:479
 msgid "Saving..."
@@ -13370,9 +13429,9 @@ msgid "Scan QR code"
 msgstr "QRコードをスキャン"
 
 #. placeholder {0}: i18n.date(new Date(enforcement.expiresAt), { dateStyle: 'medium', timeStyle: 'short', })
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:88
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:132
 msgid "Scheduled end: {0}"
-msgstr ""
+msgstr "終了予定：{0}"
 
 #: src/lib/interests.ts:71
 msgid "Science"
@@ -13423,7 +13482,7 @@ msgstr "名前や興味で検索"
 #: src/components/ShareDialog/ShareSheet.tsx:441
 #: src/components/ShareDialog/ShareSheet.tsx:460
 msgid "Search chats"
-msgstr ""
+msgstr "チャットを検索"
 
 #: src/components/contacts/screens/ViewMatches.tsx:364
 msgid "Search contacts"
@@ -13549,7 +13608,7 @@ msgstr "#{tag} の投稿を表示（このユーザーのみ）"
 #. Description of a feature flag (Post view counts)
 #: src/analytics/features/index.ts:138
 msgid "See how often your posts were seen."
-msgstr ""
+msgstr "投稿が何回表示されたかを見る。"
 
 #: src/components/FeedInterstitials.tsx:514
 #: src/components/FeedInterstitials.tsx:573
@@ -13609,7 +13668,7 @@ msgstr "{langName}を選択"
 #: src/screens/Settings/components/BetaFeaturesFeedbackDialog.tsx:126
 #: src/screens/Settings/components/BetaFeaturesFeedbackDialog.tsx:130
 msgid "Select a beta feature"
-msgstr ""
+msgstr "ベータ版の機能を選択"
 
 #: src/screens/Onboarding/StepProfile/AvatarCreatorItems.tsx:67
 msgid "Select a color"
@@ -13619,7 +13678,7 @@ msgstr "色を選択"
 msgid "Select a provider"
 msgstr ""
 
-#: src/components/moderation/ReportDialog/index.tsx:464
+#: src/components/moderation/ReportDialog/index.tsx:469
 msgid "Select a reason"
 msgstr "理由を選択"
 
@@ -13716,7 +13775,7 @@ msgstr "言語を選択…"
 msgid "Select languages"
 msgstr "言語を選択"
 
-#: src/components/moderation/ReportDialog/index.tsx:519
+#: src/components/moderation/ReportDialog/index.tsx:524
 msgid "Select moderation service"
 msgstr "モデレーションサービスを選択"
 
@@ -13819,7 +13878,7 @@ msgstr "投稿を {name} に送る"
 msgid "Send post to..."
 msgstr "投稿を送る…"
 
-#: src/components/moderation/ReportDialog/index.tsx:1075
+#: src/components/moderation/ReportDialog/index.tsx:1086
 msgid "Send report to {title}"
 msgstr "{title}に報告を送信"
 
@@ -13833,8 +13892,8 @@ msgstr "携帯電話からメッセージを送信する"
 msgid "Send verification email"
 msgstr "確認メールを送信"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:291
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:296
+#: src/components/atmosphere/useAtmosphereShareMenu.tsx:75
+#: src/components/atmosphere/useAtmosphereShareMenu.tsx:80
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:176
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:185
 msgid "Send via chat"
@@ -13861,7 +13920,7 @@ msgstr "{createdAt}に設定"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPreview.tsx:117
 msgid "Set {date}"
-msgstr ""
+msgstr "{date}に設定"
 
 #. placeholder {0}: icon.name
 #: src/screens/Settings/AppIconSettings/index.tsx:194
@@ -13974,13 +14033,14 @@ msgstr "性的行為または性的なヌード。"
 msgid "Sexually Suggestive"
 msgstr "性的にきわどい"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:207
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:22
+#: src/components/atmosphere/useAtmosphereShareMenu.tsx:43
 #: src/components/Link.tsx:449
 #: src/components/MediaPreview.tsx:243
 #: src/components/Post/Embed/ImageContextMenu.tsx:74
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:159
 #: src/components/StarterPack/QrCodeDialog.tsx:192
-#: src/features/postImage/PostImageScreen.tsx:500
+#: src/features/postImage/PostImageScreen.tsx:530
 #: src/screens/Hashtag.tsx:132
 #: src/screens/Messages/components/InviteLinkDialog.tsx:413
 #: src/screens/Messages/components/InviteLinkDialog.tsx:424
@@ -13993,15 +14053,15 @@ msgstr "共有"
 msgid "Share age range"
 msgstr "年齢範囲を共有"
 
-#: src/view/com/profile/ProfileMenu.tsx:683
+#: src/view/com/profile/ProfileMenu.tsx:684
 msgid "Share anyway"
 msgstr "とにかく共有"
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:142
-#: src/features/postImage/PostImageScreen.tsx:316
+#: src/features/postImage/PostImageScreen.tsx:325
 #: src/Navigation.tsx:340
 msgid "Share as image"
-msgstr ""
+msgstr "画像として共有"
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:219
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:222
@@ -14063,9 +14123,9 @@ msgstr "プロフィールを共有"
 msgid "Share QR code"
 msgstr "QRコードを共有"
 
-#: src/features/postImage/PostImageScreen.tsx:493
+#: src/features/postImage/PostImageScreen.tsx:523
 msgid "Share the image"
-msgstr ""
+msgstr "画像を共有"
 
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:570
 msgid "Share this feed"
@@ -14086,19 +14146,19 @@ msgstr "このスターターパックを共有して、他のユーザーがBlu
 
 #: src/components/ShareDialog/ShareRow.tsx:309
 msgid "Share to {label}"
-msgstr ""
+msgstr "{label}へ共有"
 
-#: src/features/postImage/PostImageScreen.tsx:487
+#: src/features/postImage/PostImageScreen.tsx:517
 msgid "Share to Instagram"
-msgstr ""
+msgstr "Instagramで共有"
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:126
 msgid "Share to Instagram Story"
-msgstr ""
+msgstr "Instagramのストーリーズでシェア"
 
-#: src/features/postImage/PostImageScreen.tsx:480
+#: src/features/postImage/PostImageScreen.tsx:510
 msgid "Share to your Instagram Story"
-msgstr ""
+msgstr "Instagramのあなたのストーリーズでシェア"
 
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:197
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:203
@@ -14110,7 +14170,7 @@ msgstr "共有…"
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:207
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:210
 msgid "Share via…"
-msgstr ""
+msgstr "共有…"
 
 #: src/components/contacts/screens/GetContacts.tsx:234
 msgid "Share your contacts to find friends"
@@ -14137,7 +14197,7 @@ msgstr "年齢範囲を共有すると、Googleアカウントに関連付けら
 #. Suggested pronouns in Edit Profile. Keep the “subject/object” shape if your language has one: picking several suggestions combines the part before the slash, e.g. “she/they”.
 #: src/screens/Profile/Header/PronounsDialog.tsx:30
 msgid "she/her"
-msgstr ""
+msgstr "she/her"
 
 #: src/features/profileLinks/components/LinkFormDialog.tsx:294
 msgid "Short links can’t be added. Use the full link instead."
@@ -14160,7 +14220,7 @@ msgstr ""
 msgid "Show {labelText} label"
 msgstr ""
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:116
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:160
 msgid "Show account status"
 msgstr "アカウントのステータスを表示"
 
@@ -14212,10 +14272,10 @@ msgstr "グループチャットの更新を表示"
 #. placeholder {0}: index + 1
 #: src/components/Gallery/PageDots.tsx:54
 msgid "Show item {0} of {count}"
-msgstr ""
+msgstr "{count}件中{0}件目の項目を表示"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:322
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:332
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:285
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:295
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:614
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:616
 msgid "Show less like this"
@@ -14243,8 +14303,8 @@ msgstr "選択するユーザーのリストを表示します"
 msgid "Show more"
 msgstr "さらに表示"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:307
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:317
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:270
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:280
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:606
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:608
 msgid "Show more like this"
@@ -14308,7 +14368,7 @@ msgstr "フィードでリポストを表示"
 #: src/screens/Settings/FollowingFeedPreferences.tsx:133
 #: src/screens/Settings/FollowingFeedPreferences.tsx:143
 msgid "Show samples of your saved feeds in your Following feed"
-msgstr "保存されたフィードから一部の投稿をFollowingフィードに表示する"
+msgstr "保存されたフィードから一部の投稿をフォロー中フィードに表示する"
 
 #: src/screens/Settings/ViewTailorSettings/ProfileStatistics.tsx:163
 msgid "Show statistics on other people's profiles"
@@ -14334,7 +14394,7 @@ msgstr "ライブ状態を表示"
 #. placeholder {0}: tab.label
 #: src/screens/Atmosphere/AppsTab.tsx:145
 msgid "Shows {0} apps"
-msgstr ""
+msgstr "{0}個のアプリを表示"
 
 #. placeholder {0}: tab.label
 #: src/screens/Notifications/components/TabPills.tsx:431
@@ -14343,7 +14403,7 @@ msgstr "{0}の通知を表示"
 
 #: src/screens/PostThread/components/PostViewCount.tsx:49
 msgid "Shows how view counts work"
-msgstr ""
+msgstr "表示回数の仕組みを見る"
 
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:711
 msgid "Shows information about when this post was created"
@@ -14526,7 +14586,7 @@ msgstr "小さい"
 #. Share target on Android that opens the phone’s text messaging app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:188
 msgid "SMS"
-msgstr ""
+msgstr "SMS"
 
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:86
 msgid "Snoozes the reminder"
@@ -14538,7 +14598,7 @@ msgstr "下書きがいっぱいだ、どれかひとつ投稿しよう"
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:14
 msgid "Social"
-msgstr ""
+msgstr "ソーシャル"
 
 #. Name for a feature flag
 #: src/analytics/features/index.ts:96
@@ -14549,17 +14609,17 @@ msgstr "投稿に対するソーシャルプルーフ"
 msgid "Software Dev"
 msgstr "ソフトウェア開発"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:109
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:153
 msgid "Some account features may be restricted."
-msgstr ""
+msgstr "一部のアカウントの機能が制限される場合があります。"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:103
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:147
 msgid "Some account features may be restricted. Strikes come off your record over time."
-msgstr ""
+msgstr "一部のアカウント機能が制限される場合があります。違反履歴は時間の経過とともに記録から削除されます。"
 
 #: src/components/WhoCanReply.tsx:88
 msgid "Some can reply"
-msgstr ""
+msgstr "一部のユーザーが返信可能"
 
 #: src/screens/Moderation/index.tsx:535
 msgid "Some moderation services in your list are no longer available."
@@ -14579,7 +14639,7 @@ msgstr "一部の人が返信可能"
 
 #: src/screens/SavedFeeds.tsx:716
 msgid "Some saved feeds are invalid. Remove them before saving your changes."
-msgstr ""
+msgstr "保存されたフィードの一部が無効です。変更を保存する前に削除してください。"
 
 #: src/components/dms/getSystemMessageInfo.ts:91
 msgid "Someone joined"
@@ -14627,7 +14687,7 @@ msgstr "誰かが削除されました"
 msgid "Someone was removed from the group"
 msgstr "誰かがグループから外されました"
 
-#: src/components/moderation/ReportDialog/index.tsx:154
+#: src/components/moderation/ReportDialog/index.tsx:156
 msgid "Something wasn't quite right with the data you're trying to report. Please contact support."
 msgstr "報告しようとしているデータに問題がありました。サポートに連絡してください。"
 
@@ -14638,7 +14698,7 @@ msgid "Something went wrong"
 msgstr "何らかの問題が発生したようです"
 
 #: src/components/ageAssurance/AgeAssuranceInitDialog.tsx:141
-#: src/components/moderation/ReportDialog/index.tsx:373
+#: src/components/moderation/ReportDialog/index.tsx:378
 #: src/screens/Deactivated.tsx:92
 #: src/screens/Settings/components/DeactivateAccountDialog.tsx:60
 #: src/view/screens/Storybook/Admonitions.tsx:59
@@ -14660,7 +14720,7 @@ msgstr "何らかの問題が発生したようです！"
 msgid "Something went wrong. Please try again in a moment."
 msgstr "問題が発生しました。しばらくしてからもう一度お試しください。"
 
-#: src/components/moderation/ReportDialog/index.tsx:321
+#: src/components/moderation/ReportDialog/index.tsx:326
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
 
@@ -14760,7 +14820,7 @@ msgstr "{displayName}とのチャットを開始"
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:74
 msgid "Start exploring here"
-msgstr ""
+msgstr "ここから探索を開始"
 
 #: src/Navigation.tsx:712
 #: src/Navigation.tsx:717
@@ -14774,7 +14834,7 @@ msgstr "スターターパック"
 #. placeholder {0}: sanitizeDisplayName(snapshot.name)
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPreview.tsx:50
 msgid "Starter Pack “{0}”"
-msgstr ""
+msgstr "スターターパック「{0}」"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:64
 msgid "Starter Pack “{name}”"
@@ -14807,7 +14867,7 @@ msgstr "<0/>によるスターターパック"
 msgid "Starter Pack by you"
 msgstr "自分のスターターパック"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:880
+#: src/screens/StarterPack/StarterPackScreen.tsx:881
 msgid "Starter Pack is invalid"
 msgstr "スターターパックが無効です"
 
@@ -14863,7 +14923,7 @@ msgstr "他のユーザーとのマッチングのため、セキュアなコー
 #. Share menu tile with the Instagram logo that shares the post to an Instagram story
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:121
 msgid "Story"
-msgstr ""
+msgstr "ストーリーズ"
 
 #: src/Navigation.tsx:390
 #: src/screens/Settings/Settings.tsx:499
@@ -14876,7 +14936,7 @@ msgstr "Twitchで配信中ですか？Blueskyのライブステータスを設�
 
 #: src/components/Gallery/Storybook.tsx:351
 msgid "Stretching cards"
-msgstr ""
+msgstr "カードの引き延ばし"
 
 #: src/components/ageAssurance/AgeAssuranceAppealDialog.tsx:123
 #: src/components/ageAssurance/AgeAssuranceAppealDialog.tsx:129
@@ -14906,13 +14966,13 @@ msgstr "異議申し立てを送信"
 msgid "Submit feedback"
 msgstr "フィードバックを送信"
 
-#: src/components/moderation/ReportDialog/index.tsx:597
-#: src/components/moderation/ReportDialog/index.tsx:670
-#: src/components/moderation/ReportDialog/index.tsx:677
+#: src/components/moderation/ReportDialog/index.tsx:602
+#: src/components/moderation/ReportDialog/index.tsx:675
+#: src/components/moderation/ReportDialog/index.tsx:682
 msgid "Submit report"
 msgstr "報告を送信"
 
-#: src/components/moderation/ReportDialog/index.tsx:953
+#: src/components/moderation/ReportDialog/index.tsx:964
 msgctxt "english-only-resource"
 msgid "Submit your report through the Report non-consensual intimate imagery (NCII) form"
 msgstr "同意のない親密画像（NCII）フォーム経由で報告を送信"
@@ -14920,8 +14980,8 @@ msgstr "同意のない親密画像（NCII）フォーム経由で報告を送�
 #. Button that subscribes to a publication
 #. Button that subscribes to a publication
 #. Subscribe to this labeler
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:320
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:335
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:358
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:373
 #: src/components/ProfileCard.tsx:704
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:433
 #: src/screens/ProfileList/components/SubscribeMenu.tsx:75
@@ -14940,9 +15000,9 @@ msgid "Subscribe to {publicationTitle} on {0}"
 msgstr "{0}の{publicationTitle}を購読"
 
 #. Menu item on an article. {title} is the name of the publication it was published in.
-#: src/components/atmosphere/StandardSite/Document.tsx:249
+#: src/components/atmosphere/StandardSite/Document.tsx:258
 msgid "Subscribe to {title}"
-msgstr ""
+msgstr "{title}を購読"
 
 #. placeholder {0}: labelerInfo.creator.handle
 #: src/screens/Profile/Sections/Labels.tsx:232
@@ -14957,9 +15017,9 @@ msgstr "アカウントアクティビティを購読する"
 msgid "Subscribe to Labeler"
 msgstr "ラベラーを登録する"
 
-#: src/components/atmosphere/StandardSite/Document.tsx:254
+#: src/components/atmosphere/StandardSite/Document.tsx:263
 msgid "Subscribe to publication"
-msgstr ""
+msgstr "媒体を購読"
 
 #: src/components/ProfileCard.tsx:738
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:399
@@ -14973,11 +15033,11 @@ msgstr "このリストに登録"
 #. Currently subscribed to this labeler, click to unsubscribe
 #. Next to the name of a publication the viewer subscribes to
 #. On a button, once the viewer has subscribed to a publication
-#: src/components/atmosphere/StandardSite/Document.tsx:413
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:331
+#: src/components/atmosphere/StandardSite/Document.tsx:459
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:369
 #: src/components/ProfileCard.tsx:708
 msgid "Subscribed"
-msgstr ""
+msgstr "購読中"
 
 #. placeholder {0}: sanitizeDisplayName(profile.displayName || profile.handle)
 #: src/components/ProfileCard.tsx:690
@@ -15155,7 +15215,7 @@ msgstr "背が高いカード"
 
 #: src/components/dialogs/DeviceLocationRequestDialog.tsx:110
 msgid "Tap below to allow Bluesky to access your approximate location via GPS. We will then use that data to more accurately determine the content and features available in your region."
-msgstr ""
+msgstr "下をタップしてBlueskyがGPSの位置情報にアクセスできるようにしてください。その後、そのデータを使用して、お住まいの地域で利用可能なコンテンツと機能をより正確に決定します。"
 
 #: src/components/dms/MessageItem.tsx:697
 msgid "Tap for details"
@@ -15171,7 +15231,7 @@ msgstr "タップしてさらに詳しく"
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:216
 msgid "Tap here to update your approximate location via GPS."
-msgstr ""
+msgstr "ここをタップしてGPSで位置情報を更新してください。"
 
 #: src/screens/Signup/StepInfo/index.tsx:341
 msgid "Tap here to update your location with GPS."
@@ -15361,15 +15421,6 @@ msgstr "そのスターターパックが見つかりませんでした。"
 msgid "That username is already taken"
 msgstr "そのユーザー名は既に使用されています"
 
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:75
-msgid "That’s all for now"
-msgstr ""
-
-#. Shown after the last livestream in a row of streams that are live now
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:248
-msgid "That’s all for now!"
-msgstr ""
-
 #: src/view/com/post-thread/PostQuotes.tsx:174
 msgid "That's all, folks!"
 msgstr "以上です、皆さん！"
@@ -15381,7 +15432,7 @@ msgstr "これで全部です！"
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:162
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:168
 msgid "That's pretty neat"
-msgstr ""
+msgstr "とても素敵です"
 
 #: src/components/moderation/BlockDialog.tsx:152
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:207
@@ -15413,7 +15464,7 @@ msgstr "異議申し立ての受付期間は終了しました。"
 
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:179
 msgid "The Atmosphere is just getting started 😀"
-msgstr ""
+msgstr "Atmosphereはまだ始まったばかりです😀"
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:148
 #: src/lib/moderation/useModerationCauseDescription.ts:126
@@ -15489,7 +15540,7 @@ msgstr "あなたの地域の法律では、特定の機能にアクセスする
 msgid "The member limit has been reached."
 msgstr "メンバーの上限に達しました。"
 
-#: src/components/moderation/ReportDialog/index.tsx:327
+#: src/components/moderation/ReportDialog/index.tsx:332
 msgid "The moderation service is temporarily unavailable. Please try again later."
 msgstr "モデレーションサービスが一時的に利用できません。後でもう一度お試しください。"
 
@@ -15535,7 +15586,7 @@ msgstr "選択されたビデオはサポートされていない形式です。
 msgid "The server appears to be experiencing issues. Please try again in a few moments."
 msgstr "サーバーで問題が発生しているようです。少し間をおいて再度試してください。"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:890
+#: src/screens/StarterPack/StarterPackScreen.tsx:891
 msgid "The Starter Pack that you are trying to view is invalid. You may delete this Starter Pack instead."
 msgstr "表示しようとしているスターターパックが無効です。代わりにこのスターターパックを削除できます。"
 
@@ -15572,6 +15623,10 @@ msgstr "ビデオをホスティングプロバイダーへアップロードで
 #: src/screens/Settings/AppearanceSettings.tsx:169
 msgid "Theme"
 msgstr "テーマ"
+
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:115
+msgid "There are no restrictions on your account. Repeated or serious violations of our Community Guidelines will lead to suspension."
+msgstr ""
 
 #: src/components/dialogs/BirthDateSettings.tsx:106
 msgid "There is a limit to how often you can change your birthdate. You may need to wait a day or two before updating it again."
@@ -15715,7 +15770,7 @@ msgstr ""
 
 #: src/screens/Settings/FollowingFeedPreferences.tsx:66
 msgid "These settings only apply to the Following feed."
-msgstr "これらの設定はFollowingフィードにのみ適用されます。"
+msgstr "これらの設定はフォロー中フィードにのみ適用されます。"
 
 #. Advanced search filter
 #: src/screens/Search/components/AdvancedSearchDialog/hooks.tsx:58
@@ -15733,7 +15788,7 @@ msgstr "再度招待しないと再び参加することはできません。"
 #. Suggested pronouns in Edit Profile. Keep the “subject/object” shape if your language has one: picking several suggestions combines the part before the slash, e.g. “they/she”.
 #: src/screens/Profile/Header/PronounsDialog.tsx:40
 msgid "they/them"
-msgstr ""
+msgstr "they/them"
 
 #: src/components/moderation/ScreenHider.tsx:117
 msgid "This {screenDescription} has been flagged:"
@@ -15754,7 +15809,7 @@ msgstr "このアカウントは所有者により自動化済みとして設定
 #: src/components/dms/components/GroupChatProfileCard.tsx:34
 #: src/components/dms/InitiateChatFlow.tsx:1178
 msgid "This account has blocked you and can’t be added."
-msgstr ""
+msgstr "このアカウントはあなたをブロックしているため、追加できません。"
 
 #: src/components/verification/VerificationsDialog.tsx:95
 msgid "This account has one or more attempted verifications, but it is not currently verified."
@@ -15772,9 +15827,9 @@ msgstr "このアカウントは1つ、あるいは複数のモデレーショ�
 msgid "This action can be undone at any time."
 msgstr "この操作はいつでも元に戻すことができます。"
 
-#: src/screens/Atmosphere/activity/components/ActivityRow.tsx:97
+#: src/screens/Atmosphere/activity/components/ActivityRow.tsx:108
 msgid "This activity can’t be shown right now."
-msgstr ""
+msgstr "現在このアクティビティは表示できません。"
 
 #. placeholder {0}: currentChannel ?? defaultChannel
 #: src/components/OTAChannelNotice.tsx:87
@@ -15805,11 +15860,11 @@ msgstr "このボタンを他のユーザーがクリックすると、Germ DM�
 
 #: src/screens/Search/components/SearchHistory.tsx:149
 msgid "This can’t be undone, and all of your recent searches will be removed."
-msgstr ""
+msgstr "この操作は元に戻せません。最近の検索履歴がすべて削除されます。"
 
 #: src/components/Gallery/Storybook.tsx:407
 msgid "This card has enough text to wrap over many lines. Its siblings should stretch to match its height without stretching any images or imposing a fixed height. When this text disappears, all of the cards should shrink again."
-msgstr ""
+msgstr "このカードには複数行に折り返されるのに十分な量のテキストがあります。兄弟要素は、画像を引き伸ばしたり固定の高さを課したりすることなく、その高さに合わせて伸縮する必要があります。このテキストが消えると、すべてのカードが再び縮小するはずです。"
 
 #: src/screens/Messages/components/ChatEnded.tsx:55
 msgid "This chat has ended"
@@ -16021,7 +16076,7 @@ msgstr "このユーザーがあなたをブロックしているため、この
 msgid "This message is hidden because you are blocking this user."
 msgstr "このユーザーをブロックしているため、このメッセージは非表示です。"
 
-#: src/components/moderation/ReportDialog/index.tsx:325
+#: src/components/moderation/ReportDialog/index.tsx:330
 msgid "This moderation service does not support that report reason. Please choose a different reason or moderation service."
 msgstr "このモデレーションサービスは、そのような報告の理由をサポートしていません。別の理由、または別のモデレーションサービスを選択してください。"
 
@@ -16033,9 +16088,9 @@ msgstr "このモデレーションのサービスはご利用できません。
 msgid "This person is blocking you"
 msgstr "このユーザーはあなたをブロックしています"
 
-#: src/features/postImage/PostImageScreen.tsx:345
+#: src/features/postImage/PostImageScreen.tsx:354
 msgid "This post can’t be shared as an image."
-msgstr ""
+msgstr "この投稿は画像として共有できません。"
 
 #. placeholder {0}: niceDate(i18n, createdAt)
 #. placeholder {1}: niceDate(i18n, indexedAt)
@@ -16064,15 +16119,15 @@ msgstr "この投稿はフィードとスレッドから非表示になります
 msgid "This post's author has disabled quote posts."
 msgstr "この投稿の投稿者は引用投稿を無効にしています。"
 
-#: src/view/com/profile/ProfileMenu.tsx:673
+#: src/view/com/profile/ProfileMenu.tsx:674
 msgid "This profile is only visible to logged-in users."
-msgstr ""
+msgstr "このプロフィールはログイン中のユーザーにのみ表示されます。"
 
-#: src/view/com/profile/ProfileMenu.tsx:681
+#: src/view/com/profile/ProfileMenu.tsx:682
 msgid "This profile is only visible to logged-in users. It won't be visible to people who aren't signed in."
 msgstr "この投稿はサインインしているユーザーにのみ表示されます。サインインしていないユーザーには表示されません。"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:875
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:876
 msgid "This reply will be sorted into a hidden section at the bottom of your thread and will mute notifications for subsequent replies - both for yourself and others."
 msgstr "この返信はスレッドの一番下にある非表示のセクションに移動され、その後のあなたや他のユーザー宛の返信の通知をミュートします。"
 
@@ -16160,7 +16215,7 @@ msgstr "このビデオはお使いのブラウザではプレビューできま
 
 #: src/screens/PostThread/components/PostViewCount.tsx:22
 msgid "This view count estimates how often your post was seen in Bluesky’s apps. Only you can see this number."
-msgstr ""
+msgstr "この表示回数は、あなたの投稿がBlueskyのアプリでどれくらい見られたかの推定値です。この数値はあなただけが見ることができます。"
 
 #: src/components/dialogs/lists/CreateListFromStarterPackDialog.tsx:155
 msgid "This will create a new list with the same name, description, and members as this Starter Pack."
@@ -16180,7 +16235,7 @@ msgstr "あなたのBlueskyアカウント <0>{currentHandle}</0>と関連する
 msgid "This will remove @{0} from the quick access list."
 msgstr "クイックアクセスのリストから@{0}を削除します。"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:868
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:869
 msgid "This will remove your post from this quote post for all users, and replace it with a placeholder."
 msgstr "これによってあなたの投稿が全員に見える引用投稿からは削除され、プレースホルダーに置き換えられます。"
 
@@ -16222,7 +16277,7 @@ msgstr "残り時間：{0, plural, other {#秒}}"
 
 #: src/screens/ModerationInbox/components/AccountActionTimeline.tsx:24
 msgid "Timeline"
-msgstr ""
+msgstr "タイムライン"
 
 #: src/components/SendErrorReportDialog.tsx:68
 #: src/features/profileLinks/components/LinkFormDialog.tsx:413
@@ -16267,12 +16322,12 @@ msgstr "イントロの切り替え"
 #: src/components/Gallery/Storybook.tsx:360
 #: src/components/Gallery/Storybook.tsx:366
 msgid "Toggle tall content"
-msgstr ""
+msgstr "背の高いコンテンツの切り替え"
 
 #: src/components/Gallery/Storybook.tsx:370
 #: src/components/Gallery/Storybook.tsx:376
 msgid "Toggle tallest card"
-msgstr ""
+msgstr "最も高いカードの切り替え"
 
 #: src/screens/Settings/ViewTailorSettings/TabsVisibility.tsx:98
 msgid "Toggle the visibility of various tabs found on other profiles"
@@ -16366,7 +16421,7 @@ msgstr "人気のGIF"
 
 #: src/features/trendingWidget/Sync.native.tsx:46
 msgid "Trending on Bluesky"
-msgstr ""
+msgstr "Blueskyのトレンド"
 
 #: src/components/interstitials/FeedTrendingTopics.tsx:126
 #: src/screens/Search/modules/ExploreTrendingTopics.tsx:89
@@ -16471,7 +16526,7 @@ msgstr "サービスに接続できません。インターネットの接続を
 msgid "Unable to contact your service. Please check your Internet connection."
 msgstr "あなたのサービスに接続できません。インターネットの接続を確認してください。"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:763
+#: src/screens/StarterPack/StarterPackScreen.tsx:764
 msgid "Unable to delete"
 msgstr "削除できません"
 
@@ -16580,8 +16635,8 @@ msgstr "元に戻す"
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:270
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:362
 #: src/screens/StarterPack/StarterPackScreen.tsx:722
-#: src/screens/StarterPack/StarterPackScreen.tsx:814
-#: src/screens/StarterPack/StarterPackScreen.tsx:825
+#: src/screens/StarterPack/StarterPackScreen.tsx:815
+#: src/screens/StarterPack/StarterPackScreen.tsx:826
 msgid "Undo opt-out"
 msgstr "オプトアウトを取り消す"
 
@@ -16591,7 +16646,7 @@ msgid "Undo opt-out from Starter Pack"
 msgstr "スターターパックからのオプトアウトを取り消す"
 
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:340
-#: src/screens/StarterPack/StarterPackScreen.tsx:789
+#: src/screens/StarterPack/StarterPackScreen.tsx:790
 msgid "Undo opt-out?"
 msgstr "オプトアウトを取り消しますか？"
 
@@ -16621,7 +16676,7 @@ msgstr "アカウントのフォローを解除"
 msgid "Unfollows the user"
 msgstr "ユーザーのフォローを解除"
 
-#: src/components/moderation/ReportDialog/index.tsx:581
+#: src/components/moderation/ReportDialog/index.tsx:586
 msgid "Unfortunately, none of your subscribed labelers supports this report type."
 msgstr "残念ながら、登録しているラベラーはどれもこのタイプの報告をサポートしていません。"
 
@@ -16764,24 +16819,24 @@ msgid "Unsnooze email reminder"
 msgstr "メールのリマインダーのスヌーズを解除"
 
 #. Button that unsubscribes from a publication
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:316
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:354
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:431
 msgid "Unsubscribe"
 msgstr "登録を解除"
 
 #. Menu item on an article. {title} is the name of the publication it was published in.
-#: src/components/atmosphere/StandardSite/Document.tsx:241
+#: src/components/atmosphere/StandardSite/Document.tsx:250
 msgid "Unsubscribe from {title}"
-msgstr ""
+msgstr "{title}の購読を解除"
 
 #: src/screens/List/ListHiddenScreen.tsx:201
 #: src/screens/List/ListHiddenScreen.tsx:211
 msgid "Unsubscribe from list"
 msgstr "リストの登録を解除"
 
-#: src/components/atmosphere/StandardSite/Document.tsx:246
+#: src/components/atmosphere/StandardSite/Document.tsx:255
 msgid "Unsubscribe from publication"
-msgstr ""
+msgstr "媒体の購読を解除"
 
 #: src/components/ProfileCard.tsx:725
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:398
@@ -16855,7 +16910,7 @@ msgstr "位置情報を更新"
 
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:67
 msgid "Updated"
-msgstr ""
+msgstr "更新済み"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:353
 msgctxt "toast"
@@ -16957,7 +17012,7 @@ msgstr "KWSまたはBlueskyがあなたに連絡する必要がある場合に�
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:63
 msgid "Use your Bluesky account to try apps for blogging, photos, livestreams and more. No starting over."
-msgstr ""
+msgstr "あなたのBlueskyアカウントを使って、ブログ、写真、ライブ配信などのアプリを試してみてください。最初からやり直す必要はありません。"
 
 #: src/view/screens/Profile.tsx:468
 msgid "user"
@@ -17029,7 +17084,7 @@ msgstr "ユーザー名はハイフンで始まったり終わったりできま
 
 #: src/screens/Signup/StepHandle/index.tsx:200
 msgid "Username is available"
-msgstr ""
+msgstr "ユーザー名が利用可能です"
 
 #: src/screens/Signup/StepHandle/index.tsx:254
 msgid "Username must only contain letters (a-z), numbers, and hyphens"
@@ -17055,7 +17110,7 @@ msgstr "<0>@{0}</0>をフォローしているユーザー"
 
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:18
 msgid "Utils"
-msgstr ""
+msgstr "ユーティリティ"
 
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:451
 msgid "Value:"
@@ -17244,7 +17299,8 @@ msgstr "表示"
 
 #. placeholder {0}: view.source.title
 #. placeholder {0}: view.title
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:72
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:70
+#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:54
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:354
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:694
 msgid "View {0}"
@@ -17280,20 +17336,19 @@ msgstr "{publicationTitle}を表示"
 
 #: src/screens/Atmosphere/components/AppCard/index.tsx:88
 msgid "View {title} profile"
-msgstr ""
+msgstr "{title}のプロフィールを表示"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/Interstitial.tsx:78
 #: src/screens/Notifications/components/NotificationItem/Item/aggregate.tsx:127
 msgid "View all"
 msgstr "すべて表示"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:183
+#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:186
 msgid "View all activity"
-msgstr ""
+msgstr "すべてのアクティビティを表示"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:57
+#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:240
 msgid "View all apps"
-msgstr ""
+msgstr "すべてのアプリを表示"
 
 #: src/screens/Notifications/components/NotificationItem/kinds/profile.tsx:135
 msgid "View all followers"
@@ -17301,11 +17356,11 @@ msgstr "すべてのフォロワーを表示"
 
 #: src/screens/Notifications/components/NotificationItem/kinds/aggregate.tsx:607
 msgid "View all new posts"
-msgstr ""
+msgstr "すべての新しい投稿を表示"
 
 #: src/screens/Notifications/components/NotificationItem/kinds/aggregate.tsx:608
 msgid "View all new posts from {name}"
-msgstr ""
+msgstr "{name}からのすべての新しい投稿を表示"
 
 #: src/screens/Notifications/components/NotificationItem/kinds/aggregate.tsx:356
 msgid "View all posts {name} liked"
@@ -17327,14 +17382,14 @@ msgstr "{name}がリポストしたすべてのリポストを表示"
 msgid "View all support sites"
 msgstr "すべてのサポートサイトを表示"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:157
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:155
 msgid "View article"
-msgstr ""
+msgstr "記事を表示"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:352
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:359
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:315
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:322
 msgid "View author profile"
-msgstr ""
+msgstr "著者のプロフィールを表示"
 
 #: src/components/ProfileHoverCard/index.web.tsx:512
 msgid "View blocked user's profile"
@@ -17347,7 +17402,7 @@ msgstr "詳細についてのブログの記事を見る"
 #: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:124
 #: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:134
 msgid "View Bluesky profile"
-msgstr ""
+msgstr "Blueskyのプロフィールを表示"
 
 #: src/screens/Log.tsx:72
 msgid "View debug entry"
@@ -17361,7 +17416,7 @@ msgstr "詳細を表示"
 #. placeholder {0}: app.title
 #: src/screens/Atmosphere/components/AppCard/AppCardCompact.tsx:39
 msgid "View details for {0}"
-msgstr ""
+msgstr "{0}の詳細を表示"
 
 #: src/components/PostEditedIndicator.tsx:38
 #: src/components/PostEditedIndicator.tsx:91
@@ -17409,9 +17464,9 @@ msgstr "これらのラベルに関する情報を見る"
 msgid "View likes"
 msgstr ""
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:187
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:185
 msgid "View livestream"
-msgstr ""
+msgstr "ライブ配信を表示"
 
 #: src/components/interstitials/TrendingVideos.tsx:201
 #: src/components/interstitials/TrendingVideos.tsx:223
@@ -17420,19 +17475,23 @@ msgstr ""
 msgid "View more"
 msgstr "もっと表示"
 
+#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:241
+msgid "View more apps"
+msgstr ""
+
 #: src/components/interstitials/TrendingVideos.tsx:229
 msgid "View more trending videos"
 msgstr "話題のビデオをもっと見る"
 
 #. Menu item that opens a photo gallery in the app it was posted with, e.g. “View on Grain”
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:167
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:165
 msgid "View on {0}"
-msgstr ""
+msgstr "{0}で表示"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:172
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:170
 msgid "View photo"
-msgstr ""
+msgstr "写真を表示"
 
 #: src/view/com/composer/Composer.tsx:1306
 msgid "View post"
@@ -17452,14 +17511,19 @@ msgstr "プロフィールを表示"
 msgid "View profile banner"
 msgstr "プロフィールのバナーを見る"
 
-#: src/components/atmosphere/Gallery/GalleryCard.tsx:188
-#: src/components/atmosphere/StandardSite/Document.tsx:351
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:206
+#: src/components/atmosphere/PhotoCard/index.tsx:332
+#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:93
+#: src/components/atmosphere/StandardSite/Document.tsx:313
+#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:140
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:243
+#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:92
+#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:213
 msgid "View profile of {handle}"
-msgstr ""
+msgstr "{handle}のプロフィールを表示"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:180
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:72
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:178
+#: src/components/atmosphere/StandardSite/PublicationCard.tsx:70
+#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:54
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:354
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:470
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:501
@@ -17578,11 +17642,11 @@ msgstr "{0}のサイトを見る"
 #. placeholder {0}: app.title
 #: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:108
 msgid "Visit the {0} website"
-msgstr ""
+msgstr "{0}のウェブサイトを開く"
 
 #: src/screens/Atmosphere/components/AppCard/index.tsx:72
 msgid "Visit the {title} website"
-msgstr ""
+msgstr "{title}のウェブサイトを開く"
 
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx:80
 msgid "Volume"
@@ -17710,7 +17774,7 @@ msgstr "報告を確認しましたが、ルールに違反するものではな
 
 #: src/screens/ModerationInbox/components/ReportActionSummary.tsx:89
 msgid "We reviewed your report and found that this doesn’t break our rules. You can mute or block the account if you’d rather not see the post. Read our <0>Community Guidelines</0>."
-msgstr "報告を書くんしましたが、ルールに違反するものではないと判断しました。その投稿を見たくない場合は、アカウントをミュートまたはブロックをすることができます。<0>コミュニティガイドライン</0>をご覧ください。"
+msgstr "報告を確認しましたが、ルールに違反するものではないと判断しました。その投稿を見たくない場合は、アカウントをミュートまたはブロックをすることができます。<0>コミュニティガイドライン</0>をご覧ください。"
 
 #. placeholder {0}: currentAccount!.email
 #: src/components/dialogs/EmailDialog/screens/Verify.tsx:250
@@ -17861,22 +17925,22 @@ msgstr "2025年9月15日より、利用規約、プライバシーポリシー�
 msgid "We've confirmed your age assurance status. You can now close this dialog."
 msgstr "年齢保証ステータスを確認しました。このダイアログを閉じることができます。"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:76
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:120
 msgid "We’ve taken action on your account for violating our Community Guidelines, and strikes have been added to your record. More violations will lead to stronger enforcement, including suspension."
 msgstr "コミュニティガイドライン違反により、あなたのアカウントに対して措置を講じ、違反履歴に追加しました。さらに違反があった場合、アカウント停止を含む、より厳しい措置が取られます。"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:60
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:99
 msgid "We’ve taken action on your account for violating our Community Guidelines. Your record now carries enough strikes that another violation could lead to permanent suspension."
 msgstr "コミュニティガイドライン違反により、あなたのアカウントに対して措置を講じました。これまでの違反履歴により、これ以上の違反があった場合、アカウントが永久に停止される可能性があります。"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:82
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:126
 msgid "We’ve taken action on your account. See your notices for details."
-msgstr ""
+msgstr "あなたのアカウントについてアクションを実行しまいsた。詳細は通知をご覧ください。"
 
 #: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:116
 #: src/screens/Atmosphere/components/AppCard/index.tsx:80
 msgid "Website"
-msgstr ""
+msgstr "ウェブサイト"
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:578
 #: src/screens/Profile/Header/EditProfileDialog.tsx:584
@@ -17890,11 +17954,11 @@ msgstr "おかえりなさい！"
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:136
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:145
 msgid "Welcome to the Atmosphere!"
-msgstr ""
+msgstr "Atmosphereへようこそ！"
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:97
 msgid "Welcome to the social internet 😀"
-msgstr ""
+msgstr "ソーシャルインターネットへようこそ 😀"
 
 #: src/components/dialogs/NewskieDialog/index.tsx:119
 msgid "Welcome, friend!"
@@ -17911,7 +17975,7 @@ msgstr "あなたのスターターパックを何と呼びたいですか？"
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:34
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:48
 msgid "What is the Atmosphere?"
-msgstr ""
+msgstr "Atmosphereとは？"
 
 #: src/screens/ModerationInbox/Report.tsx:191
 msgid "What you reported"
@@ -17970,60 +18034,60 @@ msgstr "なぜ異議申し立てをするのですか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:57
 msgid "Why should this article be reviewed?"
-msgstr ""
+msgstr "なぜこの記事を確認するべきですか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:95
 #: src/components/moderation/ReportDialog/copy.ts:109
 msgid "Why should this conversation be reviewed?"
-msgstr "なぜこの会話をレビューする必要がありますか？"
+msgstr "なぜこの会話を確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:45
 msgid "Why should this feed be reviewed?"
-msgstr "なぜこのフィードをレビューする必要がありますか？"
+msgstr "なぜこのフィードを確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:75
 msgid "Why should this gallery be reviewed?"
-msgstr ""
+msgstr "なぜこのギャラリーを確認するべきですか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:51
 msgid "Why should this link be reviewed?"
-msgstr "なぜこのリンクをレビューする必要がありますか？"
+msgstr "なぜこのリンクを確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:39
 msgid "Why should this list be reviewed?"
-msgstr "なぜこのリストをレビューする必要がありますか？"
+msgstr "なぜこのリストを確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:27
 msgid "Why should this livestream be reviewed?"
-msgstr "なぜこのライブ配信をレビューする必要がありますか？"
+msgstr "なぜこのライブ配信を確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:101
 msgid "Why should this message be reviewed?"
-msgstr "なぜこのメッセージをレビューする必要がありますか？"
+msgstr "なぜこのメッセージを確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:63
 msgid "Why should this photo be reviewed?"
-msgstr ""
+msgstr "なぜこの写真を確認するべきですか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:33
 msgid "Why should this post be reviewed?"
-msgstr "なぜこの投稿をレビューする必要がありますか？"
+msgstr "なぜこの投稿を確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:69
 msgid "Why should this publication be reviewed?"
-msgstr ""
+msgstr "なぜこの媒体を確認するべきですか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:81
 msgid "Why should this record be reviewed?"
-msgstr ""
+msgstr "なぜこのレコードを確認するべきですか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:87
 msgid "Why should this Starter Pack be reviewed?"
-msgstr "なぜこのスターターパックをレビューする必要がありますか？"
+msgstr "なぜこのスターターパックを確認する必要がありますか？"
 
 #: src/components/moderation/ReportDialog/copy.ts:20
 msgid "Why should this user be reviewed?"
-msgstr "なぜこのユーザーをレビューする必要がありますか？"
+msgstr "なぜこのユーザーを確認する必要がありますか？"
 
 #: src/components/Gallery/Storybook.tsx:326
 msgid "Wide"
@@ -18086,8 +18150,8 @@ msgstr "会話の種類が正しくありません"
 msgid "www.mylivestream.tv"
 msgstr "live.example.jp"
 
-#: src/components/moderation/ReportDialog/index.tsx:1006
-#: src/components/moderation/ReportDialog/index.tsx:1015
+#: src/components/moderation/ReportDialog/index.tsx:1017
+#: src/components/moderation/ReportDialog/index.tsx:1026
 msgctxt "Answer to a yes/no question"
 msgid "Yes"
 msgstr "はい"
@@ -18106,15 +18170,15 @@ msgstr "はい、無効化します"
 msgid "Yes, delete my account"
 msgstr "はい、アカウントを削除します"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:775
+#: src/screens/StarterPack/StarterPackScreen.tsx:776
 msgid "Yes, delete this Starter Pack"
 msgstr "はい、このスターターパックを削除します"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:870
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:871
 msgid "Yes, detach"
 msgstr "はい、切り離します"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:877
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:878
 msgid "Yes, hide"
 msgstr "はい、非表示にします"
 
@@ -18327,7 +18391,7 @@ msgstr "あなたは以前このグループから外されており、このリ
 #: src/components/dms/components/GroupChatProfileCard.tsx:32
 #: src/components/dms/InitiateChatFlow.tsx:1176
 msgid "You have blocked this account and can’t add them."
-msgstr ""
+msgstr "このアカウントをブロックしているため、追加できません。"
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:102
 #: src/lib/moderation/useModerationCauseDescription.ts:55
@@ -18422,7 +18486,7 @@ msgstr "まだカスタムフィードを作成していません。"
 msgid "You haven't muted any words or tags yet"
 msgstr "まだワードやタグをミュートしていません"
 
-#: src/screens/ModerationInbox/index.tsx:232
+#: src/screens/ModerationInbox/index.tsx:246
 msgid "You haven’t reported anything yet"
 msgstr "まだ何も報告していません"
 
@@ -18454,7 +18518,7 @@ msgstr "あなたはBlueskyにスターターパックを使ってたった今�
 
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:148
 msgid "You just interacted with content made outside the Bluesky app, without leaving Bluesky. How neat is that?"
-msgstr ""
+msgstr "Blueskyを離れることなく、Blueskyアプリの外で作られたコンテンツとやりとりできました。これって素敵じゃない？"
 
 #: src/components/moderation/LabelsOnMeDialog.tsx:83
 msgid "You may appeal non-self labels if you feel they were placed in error."
@@ -18546,7 +18610,7 @@ msgid "You requested to join"
 msgstr "参加をリクエストしました"
 
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:347
-#: src/screens/StarterPack/StarterPackScreen.tsx:796
+#: src/screens/StarterPack/StarterPackScreen.tsx:797
 msgid "You will be eligible to appear in this Starter Pack again."
 msgstr "再度このスターターパックに表示される対象になります。"
 
@@ -18556,7 +18620,7 @@ msgid "You will be signed out of all your accounts."
 msgstr "すべてのアカウントからサインアウトします。"
 
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:351
-#: src/screens/StarterPack/StarterPackScreen.tsx:800
+#: src/screens/StarterPack/StarterPackScreen.tsx:801
 msgid "You will no longer appear in this Starter Pack. The creator will be able to see that you've opted out and remove you if they wish."
 msgstr "このスターターパックにはもう表示されなくなります。作成者はあなたがオプトアウトしたことを確認でき、必要に応じて削除することもできます。"
 
@@ -18616,9 +18680,9 @@ msgstr "{0}の通知を受信し始めます！"
 msgid "You'll stay updated with these feeds"
 msgstr "これらのフィードの更新を受け取ります"
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:327
+#: src/screens/Atmosphere/ActivityTab/index.tsx:303
 msgid "You’re all caught up"
-msgstr ""
+msgstr "すべてに追いつきました"
 
 #: src/ageAssurance/useVerificationFlow.ts:133
 msgid "You're all set!"
@@ -18643,7 +18707,7 @@ msgstr "このリンクはすでに追加されています。"
 
 #: src/components/moderation/AppealForm.tsx:85
 msgid "You've already appealed this label and it's being reviewed by our moderation team."
-msgstr "このラベルは既に異議申し立て済みで、モデレーションチームによって審査されています。"
+msgstr "このラベルは既に異議申し立て済みで、モデレーションチームによって確認されています。"
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:137
 #: src/lib/moderation/useModerationCauseDescription.ts:106
@@ -18699,12 +18763,12 @@ msgid "Your ability to submit reports was restricted"
 msgstr "報告を送信する機能が制限されました"
 
 #: src/screens/ModerationInbox/components/util/noticeLabels.ts:97
-#: src/screens/ModerationInbox/index.tsx:117
+#: src/screens/ModerationInbox/index.tsx:128
 #: src/screens/Signup/index.tsx:192
 msgid "Your account"
 msgstr "あなたのアカウント"
 
-#: src/components/moderation/ReportDialog/index.tsx:323
+#: src/components/moderation/ReportDialog/index.tsx:328
 msgid "Your account cannot submit reports while it is suspended."
 msgstr "アカウントが停止されている間は報告を送信できません。"
 
@@ -18716,26 +18780,30 @@ msgstr "あなたのアカウントの認証情報が取り消されました"
 msgid "Your account has been deleted, see ya! ✌️"
 msgstr "あなたのアカウントは削除されました。またね！ ✌️"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:39
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:76
 #: src/screens/Takendown.tsx:143
 msgid "Your account has been suspended"
 msgstr "あなたのアカウントは停止されています"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:48
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:87
 msgid "Your account has moderation actions"
-msgstr ""
+msgstr "あなたのアカウントにはモデレーションアクションがあります"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:47
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:86
 msgid "Your account has strikes against it"
 msgstr "あなたのアカウントには違反記録があります"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:98
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:142
 msgid "Your account has strikes against it. Strikes come off your record over time."
-msgstr ""
+msgstr "あなたのアカウントには違反履歴があります。違反履歴は時間の経過とともに記録から消去されます。"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:43
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:80
 msgid "Your account is at risk of permanent suspension"
 msgstr "あなたのアカウントが永久に停止される危険性があります"
+
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:84
+msgid "Your account is in good standing"
+msgstr ""
 
 #: src/view/com/composer/state/video.ts:533
 msgid "Your account is not yet old enough to upload videos. Please try again later."
@@ -18744,21 +18812,21 @@ msgstr "あなたのアカウントは作成して間もないため動画をア
 #: src/screens/ModerationInbox/components/util/noticeLabels.ts:57
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:23
 msgid "Your account is suspended"
-msgstr ""
+msgstr "あなたのアカウントは停止されました"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:50
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:89
 msgid "Your account is suspended on Bluesky. See your notices for details and available appeal options."
-msgstr ""
+msgstr "あなたのアカウントはBlueskyで停止されています。詳細や可能な異議申し立ての選択肢については通知をご覧ください。"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:41
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:78
 #: src/screens/ModerationInbox/components/util/noticeLabels.ts:59
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:25
 msgid "Your account is temporarily suspended"
-msgstr ""
+msgstr "あなたのアカウントは一時的に停止されています"
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:55
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:94
 msgid "Your account is temporarily suspended on Bluesky. See your notices for details and available appeal options."
-msgstr ""
+msgstr "あなたのアカウントはBlueskyで一時的に停止されています。詳細や可能な異議申し立ての選択肢については通知をご覧ください。"
 
 #: src/components/dms/InitiateChatFlow.tsx:868
 msgid "Your account is too new"
@@ -18768,9 +18836,9 @@ msgstr "あなたのアカウントは新しすぎます"
 msgid "Your account lives on a server. Choose a provider below, or enter your own."
 msgstr ""
 
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:45
+#: src/screens/ModerationInbox/components/AccountStatus.tsx:82
 msgid "Your account may be suspended or at risk of suspension"
-msgstr ""
+msgstr "あなたのアカウントは停止されているか、停止される可能性があります"
 
 #: src/components/dms/InitiateChatFlow.tsx:869
 msgid "Your account must be at least 7 days old to create a new group chat."
@@ -18791,7 +18859,7 @@ msgstr "あなたのアカウントは<0>Bluesky Social利用規約</0>に違反
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:60
 msgid "Your account was restored"
-msgstr ""
+msgstr "アカウントが復元されました"
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:75
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:99
@@ -18842,7 +18910,7 @@ msgstr "あなたのコンテンツは削除されました"
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:57
 msgid "Your content was restored"
-msgstr ""
+msgstr "コンテンツが復元されました"
 
 #. placeholder {0}: sanitizeHandle(currentAccount?.handle || '', '@')
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:531
@@ -18872,7 +18940,7 @@ msgstr "あなたのメールアドレスはまだ確認されていません。
 
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:127
 msgid "Your favorite is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
-msgstr ""
+msgstr "お気に入りはBlueskyではなく、あなたのアカウントに保存されます。他のアプリからもお気に入りを参照でき、すべてのユーザーに素敵な体験を提供するために活用できます。"
 
 #: src/screens/Settings/ViewTailorSettings/FeedLikesSection.tsx:50
 #: src/screens/Settings/ViewTailorSettings/FeedLikesSection.tsx:63
@@ -18956,7 +19024,7 @@ msgstr "投稿が削除されました"
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:56
 msgid "Your post was restored"
-msgstr ""
+msgstr "投稿が復元されました"
 
 #: src/view/com/composer/Composer.tsx:1302
 msgid "Your post was sent"
@@ -18993,11 +19061,11 @@ msgstr "あなたのプロフィール、投稿、フィード、そしてリス
 
 #: src/screens/Profile/Header/PronounsDialog.tsx:129
 msgid "Your pronouns show next to your handle on your profile."
-msgstr ""
+msgstr "あなたの代名詞はプロフィールでハンドルの横に表示されます。"
 
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:124
 msgid "Your recommendation is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
-msgstr ""
+msgstr "おすすめはBlueskyではなく、あなたのアカウントに保存されます。他のアプリからもおすすめを参照でき、すべてのユーザーに素敵な体験を提供するために活用できます。"
 
 #: src/view/com/composer/Composer.tsx:1301
 msgid "Your reply was sent"
@@ -19013,11 +19081,11 @@ msgid "Your report has been resolved. Read our <0>Community Guidelines</0>."
 msgstr "あなたの報告は解決されました。<0>コミュニティガイドライン</0>をお読みください。"
 
 #. placeholder {0}: state.selectedLabeler?.creator.displayName
-#: src/components/moderation/ReportDialog/index.tsx:608
+#: src/components/moderation/ReportDialog/index.tsx:613
 msgid "Your report will be sent to <0>{0}</0>."
 msgstr "報告は <0>{0}</0>に送信されます。"
 
-#: src/screens/ModerationInbox/index.tsx:117
+#: src/screens/ModerationInbox/index.tsx:128
 msgid "Your reports"
 msgstr "あなたの報告"
 
@@ -19032,11 +19100,11 @@ msgstr "「気になること」は興味を引くコンテンツを提供する
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:68
 msgid "Your stuff stays yours"
-msgstr ""
+msgstr "あなたのものはあなたのもののまま"
 
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:130
 msgid "Your subscription is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
-msgstr ""
+msgstr "購読したことはBlueskyではなく、あなたのアカウントに保存されます。他のアプリからも購読情報を参照でき、すべてのユーザーに素敵な体験を提供するために活用できます。"
 
 #: src/view/com/composer/Composer.tsx:1634
 msgid "Your thread has empty posts that will be skipped. The remaining posts will be published as a thread."

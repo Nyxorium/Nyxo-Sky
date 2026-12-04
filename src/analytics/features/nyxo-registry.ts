@@ -15,6 +15,10 @@ export const NYXO_GATE_REGISTRY: Partial<Record<Features, GateRegistryEntry>> =
       label: 'Web List Virtualization Enable',
       description: '',
     },
+    [Features.PostImageEnable]: {
+      label: 'Post image enable',
+      description: '',
+    },
     [Features.PostGalleryEmbedEnable]: {
       label: 'Image carousel',
       description:
