@@ -4,6 +4,7 @@ import {
   useMutation,
   useQueryClient,
 } from '@tanstack/react-query'
+import {nanoid} from 'nanoid/non-secure'
 
 import {until} from '#/lib/async/until'
 import {isNetworkError} from '#/lib/strings/errors'
@@ -14,7 +15,7 @@ import {useAnalytics} from '#/analytics'
 import {getDeviceId} from '#/analytics/identifiers'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {composerStateToDraft, draftViewToSummary} from './api'
+import {composerStateToDraft, draftViewToSummary, extractLocalRefs} from './api'
 import {logger} from './logger'
 import * as storage from './storage'
 
@@ -342,6 +343,108 @@ export function useCleanupPublishedDraftMutation() {
       logger.warn('Failed to clean up published draft', {
         safeMessage: error instanceof Error ? error.message : String(error),
       })
+    },
+  })
+}
+
+/** New localRef key for a copied media file, keeping the video prefix/extension format */
+function remapLocalRefPath(path: string): string {
+  if (path.startsWith('video:')) {
+    const lastColon = path.lastIndexOf(':')
+    const tail = path.slice(lastColon + 1)
+    const dot = tail.lastIndexOf('.')
+    const ext = dot >= 0 ? tail.slice(dot) : ''
+    return `${path.slice(0, lastColon + 1)}${nanoid()}${ext}`
+  }
+  return `image:${nanoid()}`
+}
+
+/**
+ * Hook to duplicate a draft.
+ *
+ * Media is copied to new localRef keys first (the original is untouched, so
+ * this is safe to roll back), then the server draft is created. If the create
+ * fails, the copied media is removed again.
+ */
+export function useDuplicateDraftMutation() {
+  const client = useAppviewClient()
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async ({draft}: {draft: app.bsky.draft.defs.Draft}) => {
+      const refMap = new Map<string, string>()
+      for (const oldRef of extractLocalRefs(draft)) {
+        refMap.set(oldRef, remapLocalRefPath(oldRef))
+      }
+
+      // Media from another device (or already missing) just won't copy;
+      // the duplicate shows the same "missing media" state as the original.
+      const copied: string[] = []
+      for (const [oldRef, newRef] of refMap) {
+        try {
+          await storage.copyMediaLocal(oldRef, newRef)
+          copied.push(newRef)
+        } catch (e) {
+          logger.debug('skipping media copy for duplicate', {oldRef})
+        }
+      }
+
+      const remap = <T extends {path: string}>(ref: T): T => ({
+        ...ref,
+        path: refMap.get(ref.path) ?? ref.path,
+      })
+
+      const copy: app.bsky.draft.defs.Draft = {
+        ...draft,
+        posts: draft.posts.map(post => ({
+          ...post,
+          embedImages: post.embedImages?.map(img => ({
+            ...img,
+            localRef: remap(img.localRef),
+          })),
+          embedGallery: post.embedGallery && {
+            ...post.embedGallery,
+            items: post.embedGallery.items.map(item =>
+              bsky.isType(app.bsky.draft.defs.draftEmbedImage, item)
+                ? {...item, localRef: remap(item.localRef)}
+                : item,
+            ),
+          },
+          embedVideos: post.embedVideos?.map(vid => ({
+            ...vid,
+            localRef: remap(vid.localRef),
+          })),
+        })),
+      }
+
+      try {
+        const data = await client.call(app.bsky.draft.createDraft, {
+          draft: copy,
+        })
+        return {draftId: data.id}
+      } catch (e) {
+        for (const ref of copied) {
+          await storage.deleteMediaFromLocal(ref)
+        }
+        throw e
+      }
+    },
+    onSuccess: async ({draftId}) => {
+      // Same index lag as saves: wait for the new draft to show up in the list
+      await until(
+        5,
+        1e3,
+        data => data?.drafts.some(view => view.id === draftId) ?? false,
+        () => client.call(app.bsky.draft.getDrafts, {limit: 100}),
+      )
+      await queryClient.invalidateQueries({queryKey: DRAFTS_QUERY_KEY})
+    },
+    onError: error => {
+      if (!isNetworkError(error)) {
+        logger.error('Could not duplicate draft', {
+          safeMessage: error.message,
+        })
+      }
     },
   })
 }

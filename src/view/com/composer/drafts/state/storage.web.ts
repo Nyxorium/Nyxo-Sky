@@ -85,6 +85,25 @@ export async function saveMediaToLocal(
 }
 
 /**
+ * Copy an existing draft media record to a new localRefPath key
+ */
+export async function copyMediaLocal(
+  fromRef: string,
+  toRef: string,
+): Promise<void> {
+  const record = await get<MediaRecord>(fromRef, store)
+  if (!record) {
+    throw new Error(`Media file not found: ${fromRef}`)
+  }
+  await set(
+    toRef,
+    {blob: record.blob, createdAt: new Date().toISOString()},
+    store,
+  )
+  mediaExistsCache.set(toRef, true)
+}
+
+/**
  * Track blob URLs created by loadMediaFromLocal for cleanup
  */
 const createdBlobUrls = new Set<string>()
