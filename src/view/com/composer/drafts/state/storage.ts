@@ -65,6 +65,22 @@ export async function saveMediaToLocal(
 }
 
 /**
+ * Copy an existing draft media file to a new localRefPath key
+ */
+export async function copyMediaLocal(
+  fromRef: string,
+  toRef: string,
+): Promise<void> {
+  ensureDirectory()
+  const source = getMediaFile(fromRef)
+  if (!source.exists) {
+    throw new Error(`Media file not found: ${fromRef}`)
+  }
+  await source.copy(getMediaFile(toRef))
+  mediaExistsCache.set(toRef, true)
+}
+
+/**
  * Load a media file path from local storage
  * @returns The file URI for the saved media
  */

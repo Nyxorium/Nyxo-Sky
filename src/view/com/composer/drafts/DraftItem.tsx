@@ -3,6 +3,7 @@ import {View} from 'react-native'
 import * as VideoThumbnails from 'expo-video-thumbnails'
 import {msg, plural} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
+import {useLingui as useLinguiNew} from '@lingui/react/macro'
 
 import * as device from '#/lib/deviceName'
 import {logger} from '#/view/com/composer/drafts/state/logger'
@@ -20,6 +21,7 @@ import * as Prompt from '#/components/Prompt'
 import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
+import {useDevMode} from '#/storage/hooks/dev-mode'
 import {type DraftPostDisplay, type DraftSummary} from './state/schema'
 import * as storage from './state/storage'
 
@@ -27,15 +29,19 @@ export function DraftItem({
   draft,
   onSelect,
   onDelete,
+  onDuplicate,
 }: {
   draft: DraftSummary
   onSelect: (draft: DraftSummary) => void
   onDelete: (draft: DraftSummary) => void
+  onDuplicate: (draft: DraftSummary) => void
 }) {
   const {_} = useLingui()
+  const {t: l} = useLinguiNew()
   const t = useTheme()
   const discardPromptControl = Prompt.usePromptControl()
   const post = draft.posts[0]
+  const [devModeEnabled] = useDevMode()
 
   const mediaExistsOnOtherDevice =
     !draft.meta.isOriginatingDevice && draft.meta.hasMissingMedia
@@ -61,6 +67,10 @@ export function DraftItem({
   const handleDelete = useCallback(() => {
     onDelete(draft)
   }, [onDelete, draft])
+
+  const handleDuplicate = useCallback(() => {
+    onDuplicate(draft)
+  }, [onDuplicate, draft])
 
   return (
     <>
@@ -247,14 +257,31 @@ export function DraftItem({
         </View>
       </View>
 
-      <Prompt.Basic
-        control={discardPromptControl}
-        title={_(msg`Discard draft?`)}
-        description={_(msg`This draft will be permanently deleted.`)}
-        onConfirm={handleDelete}
-        confirmButtonCta={_(msg`Discard`)}
-        confirmButtonColor="negative"
-      />
+      <Prompt.Outer control={discardPromptControl} testID="confirmModal">
+        <Prompt.Content>
+          <Prompt.TitleText>{l`Discard draft?`}</Prompt.TitleText>
+          <Prompt.DescriptionText>
+            {l`This draft will be permanently deleted.`}
+          </Prompt.DescriptionText>
+        </Prompt.Content>
+        <Prompt.Actions>
+          <Prompt.Action
+            cta={l`Discard`}
+            color="negative"
+            onPress={handleDelete}
+            testID="confirmBtn"
+          />
+          <Prompt.Cancel />
+          {devModeEnabled && (
+            <Prompt.Action
+              cta={l`Duplicate`}
+              color="primary_subtle"
+              onPress={handleDuplicate}
+              testID="duplicateBtn"
+            />
+          )}
+        </Prompt.Actions>
+      </Prompt.Outer>
     </>
   )
 }

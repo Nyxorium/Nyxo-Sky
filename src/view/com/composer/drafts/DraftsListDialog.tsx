@@ -3,6 +3,7 @@ import {Keyboard, View} from 'react-native'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {useCallOnce} from '#/lib/once'
+import {matchXrpcError} from '#/lib/xrpc-error'
 import {EmptyState} from '#/view/com/util/EmptyState'
 import {atoms as a, select, useBreakpoints, useTheme, web} from '#/alf'
 import * as Admonition from '#/components/Admonition'
@@ -12,11 +13,17 @@ import {PageX_Stroke2_Corner0_Rounded_Large as PageXIcon} from '#/components/ico
 import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/Warning'
 import {ListFooter} from '#/components/Lists'
 import {Loader} from '#/components/Loader'
+import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
+import {app} from '#/lexicons'
 import {DraftItem} from './DraftItem'
-import {useDeleteDraftMutation, useDraftsQuery} from './state/queries'
+import {
+  useDeleteDraftMutation,
+  useDraftsQuery,
+  useDuplicateDraftMutation,
+} from './state/queries'
 import {type DraftSummary} from './state/schema'
 
 /* Suspected count for how many drafts a user can save */
@@ -48,6 +55,7 @@ export function DraftsListDialog({
     refetch,
   } = useDraftsQuery()
   const {mutate: deleteDraft} = useDeleteDraftMutation()
+  const {mutate: duplicateDraft} = useDuplicateDraftMutation()
 
   const [isLoadingAll, setIsLoadingAll] = useState(false)
   const cancelLoadAll = useRef(false)
@@ -125,6 +133,30 @@ export function DraftsListDialog({
     [deleteDraft, ax],
   )
 
+  const handleDuplicateDraft = useCallback(
+    (draftSummary: DraftSummary) => {
+      duplicateDraft(
+        {draft: draftSummary.draft},
+        {
+          onSuccess: () =>
+            Toast.show(l`Draft duplicated`, {
+              type: 'success',
+              shape: 'compact',
+            }),
+          onError: e =>
+            Toast.show(
+              matchXrpcError(e, app.bsky.draft.createDraft) ===
+                'DraftLimitReached'
+                ? l`You've reached the maximum number of drafts`
+                : l`Failed to duplicate draft`,
+              {type: 'error', shape: 'compact'},
+            ),
+        },
+      )
+    },
+    [duplicateDraft, l],
+  )
+
   const backButton = useCallback(
     () => (
       <Button
@@ -149,6 +181,7 @@ export function DraftsListDialog({
             draft={item}
             onSelect={handleSelectDraft}
             onDelete={handleDeleteDraft}
+            onDuplicate={handleDuplicateDraft}
           />
         </View>
       )
