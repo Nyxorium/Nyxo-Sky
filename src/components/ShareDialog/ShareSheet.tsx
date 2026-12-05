@@ -125,6 +125,7 @@ export function ShareSheetOuter({
     }
     Toast.show(l`Copied to clipboard`, {
       type: 'success',
+      shape: 'compact',
     })
     onShare()
   }
