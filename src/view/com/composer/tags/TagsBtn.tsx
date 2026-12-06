@@ -13,6 +13,10 @@ import {
 } from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
+import {
+  ChevronBottom_Stroke2_Corner0_Rounded as ChevronBottomIcon,
+  ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon,
+} from '#/components/icons/Chevron'
 import {Hashtag_Stroke2_Corner0_Rounded as HashtagIcon} from '#/components/icons/Hashtag'
 import {TinyChevronBottom_Stroke2_Corner0_Rounded as TinyChevronIcon} from '#/components/icons/TinyChevronBottom'
 import {Text} from '#/components/Typography'
@@ -322,15 +326,17 @@ function TagsDialogInner({
               ]}>
               <Trans>Recently used</Trans>
             </Text>
-            <TinyChevronIcon
-              size="2xs"
-              style={[
-                t.atoms.text_contrast_medium,
-                {
-                  transform: [{rotate: recentExpanded ? '0deg' : '-90deg'}],
-                },
-              ]}
-            />
+            {recentExpanded ? (
+              <ChevronBottomIcon
+                size="1xs"
+                style={[t.atoms.text_contrast_medium]}
+              />
+            ) : (
+              <ChevronRightIcon
+                size="1xs"
+                style={[t.atoms.text_contrast_medium]}
+              />
+            )}
           </Pressable>
 
           {recentExpanded && (
