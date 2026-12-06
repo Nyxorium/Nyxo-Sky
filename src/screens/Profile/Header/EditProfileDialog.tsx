@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
@@ -47,6 +47,20 @@ import {
 import {type app} from '#/lexicons'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import {PronounsDialog} from './PronounsDialog'
+
+function withViewIconUrls(
+  links: ProfileLink[] | undefined,
+  views: app.bsky.actor.defs.ProfileLinkView[] | undefined,
+): ProfileLink[] | undefined {
+  if (!links || !views?.length) return links
+  const iconByUri = new Map<string, string>(
+    views.flatMap(view => (view.icon ? [[view.uri, view.icon] as const] : [])),
+  )
+  return links.map(link => {
+    const iconUrl = link.uri ? iconByUri.get(link.uri) : undefined
+    return link.iconUrl || !iconUrl ? link : {...link, iconUrl}
+  })
+}
 
 export function EditProfileDialog({
   profile,
@@ -163,7 +177,11 @@ function DialogInner({
     ImageMeta | undefined | null
   >()
 
-  const {data: storedLinks} = useOwnProfileLinksQuery(profile.did, {})
+  const {data: ownLinks} = useOwnProfileLinksQuery(profile.did, {})
+  const storedLinks = useMemo(
+    () => withViewIconUrls(ownLinks, profile.links),
+    [ownLinks, profile.links],
+  )
   const writeProfileLinks = useWriteProfileLinks()
   const setOwnProfileLinksCache = useSetOwnProfileLinksCache()
   /*

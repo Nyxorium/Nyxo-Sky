@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react'
-import {View} from 'react-native'
+import {Image, Pressable, View} from 'react-native'
 import {KeyboardController} from 'react-native-keyboard-controller'
 import {Trans, useLingui} from '@lingui/react/macro'
 
@@ -9,6 +9,10 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import * as TextField from '#/components/forms/TextField'
 import {ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon} from '#/components/icons/ChainLink'
+import {
+  ChevronBottom_Stroke2_Corner0_Rounded as ChevronBottomIcon,
+  ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon,
+} from '#/components/icons/Chevron'
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/TimesLarge'
 import {createStaticClick, InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
@@ -23,7 +27,7 @@ import {
   validateLinkInput,
 } from '../providers'
 import {checkSafelink} from '../safelink'
-import {useUploadLinkIcon} from '../state'
+import {usePickLinkIcon, useUploadLinkIcon} from '../state'
 import {MAX_TITLE_LENGTH, type ProfileLink} from '../types'
 import {ProviderLogo} from './ProviderLogo'
 import {SupportedSitesDialog} from './SupportedSitesDialog'
@@ -41,6 +45,18 @@ const LABEL_OPTIONS = [
 function sameLabels(a: string[] = [], b: string[] = []) {
   return a.length === b.length && a.every(v => b.includes(v))
 }
+
+/**
+ * Where the icon comes from on save:
+ * - default: keep the saved icon, or fetch the site's for a new destination
+ * - site: fetch the site's icon again, replacing whatever is there
+ * - custom: use the image the person picked
+ */
+type IconChoice = 'default' | 'site' | 'custom'
+
+type PickedIcon = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof usePickLinkIcon>>>
+>
 
 function LabelChip({
   label,
@@ -62,6 +78,31 @@ function LabelChip({
       onPress={onPress}>
       <ButtonText>{label}</ButtonText>
     </Button>
+  )
+}
+
+function IconPreview({uri}: {uri?: string}) {
+  const t = useTheme()
+  return (
+    <View
+      style={[
+        a.align_center,
+        a.justify_center,
+        a.overflow_hidden,
+        a.rounded_sm,
+        t.atoms.bg_contrast_25,
+        {width: 40, height: 40},
+      ]}>
+      {uri ? (
+        <Image
+          source={{uri}}
+          style={{width: 40, height: 40}}
+          accessibilityIgnoresInvertColors
+        />
+      ) : (
+        <ChainLinkIcon size="md" style={t.atoms.text_contrast_medium} />
+      )}
+    </View>
   )
 }
 
@@ -138,6 +179,7 @@ function LinkFormInner({
   const ax = useAnalytics()
   const palette = useSupportPalette()
   const uploadLinkIcon = useUploadLinkIcon()
+  const pickLinkIcon = usePickLinkIcon()
   const supportedSitesControl = Dialog.useDialogControl()
 
   const isEditing = !!link
@@ -150,6 +192,35 @@ function LinkFormInner({
     setLabels(prev =>
       prev.includes(val) ? prev.filter(v => v !== val) : [...prev, val],
     )
+
+  const [iconChoice, setIconChoice] = useState<IconChoice>('default')
+  const [customIcon, setCustomIcon] = useState<PickedIcon | undefined>()
+  const [pickingIcon, setPickingIcon] = useState(false)
+  const [iconError, setIconError] = useState(false)
+  /* Labels and icon are rarely needed so they sit behind a sub-menu */
+  const [optionsOpen, setOptionsOpen] = useState(false)
+
+  const choosePicture = async () => {
+    setIconError(false)
+    setPickingIcon(true)
+    try {
+      const picked = await pickLinkIcon()
+      if (picked) {
+        setCustomIcon(picked)
+        setIconChoice('custom')
+      }
+    } catch {
+      setIconError(true)
+    } finally {
+      setPickingIcon(false)
+    }
+  }
+  const useSiteIcon = () => {
+    setIconError(false)
+    setCustomIcon(undefined)
+    setIconChoice(isEditing ? 'site' : 'default')
+  }
+
   /*
    * Before saving a new destination we ask the link preview service whether
    * the page exists, and fetch the site's icon. Some sites block scrapers, so
@@ -206,17 +277,23 @@ function LinkFormInner({
     }
   }, [targetUrl, provider, validation.isShortener, validation.isInsecure])
 
+  // support links use bundled logos, so an icon choice can't apply to them
+  const usesCustomIcon = iconChoice === 'custom' && !!customIcon && !provider
+  const iconChanged = !provider && iconChoice !== 'default'
+
   const nextTitle = title.trim() || undefined
   const isUnchanged =
     isEditing &&
     targetUrl === link.url &&
     nextTitle === link.title &&
-    sameLabels(labels, link.labels)
+    sameLabels(labels, link.labels) &&
+    !iconChanged
   const canSave =
     !validation.isEmpty &&
     !validation.isInsecure &&
     !isUnchanged &&
-    reachability !== 'checking'
+    reachability !== 'checking' &&
+    !pickingIcon
 
   const save = async () => {
     if (!canSave) return
@@ -244,13 +321,22 @@ function LinkFormInner({
     // a saved link has proven itself; only check new destinations
     const needsCheck = isNewDestination && reachability === 'unchecked'
     /*
-     * Fetch the icon on every save, not just for new links, so editing a link
-     * picks up a favicon the site has changed. If that fails, an edit keeps
-     * the icon it had. Support links use bundled logos instead.
+     * The site's icon is fetched for a new destination, when asked for, or
+     * when the link has none yet. An edit that leaves the destination alone
+     * keeps its icon, so a picked image isn't swapped for the favicon the
+     * next time the link is edited. If a fetch fails, the icon stays as it
+     * was. Support links use bundled logos instead.
      */
-    const needsIcon = !provider
+    const needsIcon =
+      !provider &&
+      !usesCustomIcon &&
+      (isNewDestination || iconChoice === 'site' || !link?.icon)
     let icon = isNewDestination ? undefined : link?.icon
     let iconUrl = isNewDestination ? undefined : link?.iconUrl
+    if (usesCustomIcon && customIcon) {
+      icon = customIcon.icon
+      iconUrl = customIcon.previewUrl
+    }
     if (needsCheck || needsIcon || isNewDestination) {
       setReachability('checking')
       const [meta, uploadedIcon, safelinkAction] = await Promise.all([
@@ -302,6 +388,12 @@ function LinkFormInner({
 
   // the close button sits as far from the top as the content is from the sides
   const closeInset = IS_LIQUID_GLASS ? tokens.space._2xl : tokens.space.xl
+
+  const previewUri = usesCustomIcon
+    ? customIcon?.previewUrl
+    : iconChoice === 'site'
+      ? undefined
+      : link?.iconUrl
 
   const openSupportedSites = async () => {
     await KeyboardController.dismiss()
@@ -435,21 +527,105 @@ function LinkFormInner({
             </TextField.Root>
           </View>
 
-          <View>
-            <TextField.LabelText>
-              <Trans>Content labels (optional)</Trans>
-            </TextField.LabelText>
-            <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
-              {LABEL_OPTIONS.map(o => (
-                <LabelChip
-                  key={o.val}
-                  testID={`profileLinkLabel_${o.val}`}
-                  label={o.name}
-                  selected={labels.includes(o.val)}
-                  onPress={() => toggleLabel(o.val)}
+          <View style={[a.gap_sm]}>
+            <Pressable
+              testID="profileLinkMoreOptionsBtn"
+              accessibilityRole="button"
+              accessibilityLabel={l`Additional options`}
+              accessibilityHint={l`${optionsOpen ? 'Collapse' : 'Expand'} additional options`}
+              onPress={() => setOptionsOpen(open => !open)}
+              style={[a.flex_row, a.align_center, a.gap_xs, a.self_start]}>
+              <Text
+                style={[
+                  a.text_sm,
+                  a.font_semi_bold,
+                  t.atoms.text_contrast_medium,
+                ]}>
+                <Trans>Additional options</Trans>
+              </Text>
+              {optionsOpen ? (
+                <ChevronBottomIcon
+                  size="1xs"
+                  style={[t.atoms.text_contrast_medium]}
                 />
-              ))}
-            </View>
+              ) : (
+                <ChevronRightIcon
+                  size="1xs"
+                  style={[t.atoms.text_contrast_medium]}
+                />
+              )}
+            </Pressable>
+
+            {optionsOpen ? (
+              <View style={[a.gap_lg, a.mt_sm]}>
+                {provider ? null : (
+                  <View>
+                    <TextField.LabelText>
+                      <Trans>Icon</Trans>
+                    </TextField.LabelText>
+                    <View style={[a.flex_row, a.align_center, a.gap_md]}>
+                      <IconPreview uri={previewUri} />
+                      <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
+                        <Button
+                          testID="profileLinkChooseIconBtn"
+                          label={l`Choose image`}
+                          size="small"
+                          color="secondary"
+                          disabled={pickingIcon}
+                          onPress={() => void choosePicture()}>
+                          <ButtonText>
+                            <Trans>Choose image</Trans>
+                          </ButtonText>
+                          {pickingIcon && <ButtonIcon icon={Loader} />}
+                        </Button>
+                        {iconChoice === 'custom' || isEditing ? (
+                          <Button
+                            testID="profileLinkSiteIconBtn"
+                            label={l`Use site icon`}
+                            size="small"
+                            color="secondary"
+                            disabled={iconChoice === 'site'}
+                            onPress={useSiteIcon}>
+                            <ButtonText>
+                              <Trans>Use site icon</Trans>
+                            </ButtonText>
+                          </Button>
+                        ) : null}
+                      </View>
+                    </View>
+                    {iconError ? (
+                      <Text
+                        style={[
+                          a.mt_xs,
+                          a.text_sm,
+                          {color: t.palette.negative_500},
+                        ]}>
+                        <Trans>
+                          We couldn’t use that image. Try a different one.
+                        </Trans>
+                      </Text>
+                    ) : null}
+                  </View>
+                )}
+
+                <View>
+                  <TextField.LabelText>
+                    <Trans>Content labels</Trans>
+                  </TextField.LabelText>
+                  <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
+                    {LABEL_OPTIONS.map(o => (
+                      <LabelChip
+                        key={o.val}
+                        testID={`profileLinkLabel_${o.val}`}
+                        label={o.name}
+                        selected={labels.includes(o.val)}
+                        onPress={() => toggleLabel(o.val)}
+                      />
+                    ))}
+                  </View>
+                </View>
+              </View>
+            ) : null}
           </View>
         </View>
 
