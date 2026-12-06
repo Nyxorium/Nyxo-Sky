@@ -45,7 +45,6 @@ import {
   PILL_VERTICAL,
 } from '#/features/profileLinks/pillSize'
 import {type app} from '#/lexicons'
-import {useDevMode} from '#/storage/hooks/dev-mode'
 import {PronounsDialog} from './PronounsDialog'
 
 function withViewIconUrls(
@@ -133,7 +132,6 @@ function DialogInner({
   const {_, i18n} = useLingui()
   const t = useTheme()
   const ax = useAnalytics()
-  const [devModeEnabled] = useDevMode()
   const control = Dialog.useDialogContext()
   // the dialog's contents mount on every open, so this fires once per open
   useCallOnce(() => {
@@ -590,7 +588,7 @@ function DialogInner({
             }}
           />
         )}
-        {devModeEnabled || profile.website ? (
+        {profile.website ? (
           <View>
             <TextField.LabelText>
               <Trans>Website (deprecated)</Trans>
