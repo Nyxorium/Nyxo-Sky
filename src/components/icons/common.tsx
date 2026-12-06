@@ -14,6 +14,7 @@ export type Props = {
 
 export const sizes = {
   '2xs': 8,
+  '1xs': 10,
   xs: 12,
   sm: 16,
   md: 20,

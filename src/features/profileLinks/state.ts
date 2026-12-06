@@ -241,3 +241,5 @@ export function useUploadLinkIcon() {
     }
   }
 }
+
+export {usePickLinkIcon} from './pickLinkIcon'
