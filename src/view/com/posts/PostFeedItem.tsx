@@ -13,6 +13,7 @@ import {usePalette} from '#/lib/hooks/usePalette'
 import {makeProfileLink} from '#/lib/routes/links'
 import {countLines} from '#/lib/strings/helpers'
 import {
+  getShadowedPostRecord,
   POST_TOMBSTONE,
   type Shadow,
   usePostShadow,
@@ -86,7 +87,7 @@ interface FeedItemProps {
 
 export function PostFeedItem({
   post,
-  record,
+  record: recordProp,
   postNumbering,
   reason,
   feedContext,
@@ -108,6 +109,10 @@ export function PostFeedItem({
   onShowLess?: (interaction: app.bsky.feed.defs.Interaction) => void
 }): React.ReactNode {
   const postShadowed = usePostShadow(post)
+  const record =
+    postShadowed === POST_TOMBSTONE
+      ? recordProp
+      : getShadowedPostRecord(postShadowed, recordProp)
   const richText = useMemo(
     () =>
       new RichTextAPI({
@@ -423,8 +428,10 @@ let FeedItemInner = ({
               author={post.author}
               moderation={moderation}
               timestamp={post.indexedAt}
+              editedAt={post.editedAt}
               record={record}
               postHref={href}
+              postUri={post.uri}
               onOpenAuthor={onOpenAuthor}
             />
             {showReplyTo &&

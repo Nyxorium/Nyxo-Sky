@@ -7,6 +7,7 @@ import {useNavigation} from '@react-navigation/native'
 
 import {type NavigationProp} from '#/lib/routes/types'
 import {shareUrl} from '#/lib/sharing'
+import {useViewTailorPrefs} from '#/state/preferences/view-tailor-prefs'
 import {useSession} from '#/state/session'
 import {atoms as a, tokens, useTheme, utils} from '#/alf'
 import {Button} from '#/components/Button'
@@ -32,14 +33,13 @@ import {RecentChats, useRecentChats} from './RecentChats'
 import {type ShareAction, type ShareAppTile, ShareRow} from './ShareRow'
 import {type ShareSubject} from './types'
 import {useInstalledSharePlatforms} from './useInstalledSharePlatforms'
-import {useViewTailorPrefs} from '#/state/preferences/view-tailor-prefs'
 
 type ShareSheetProps = {
   subject: ShareSubject
   /** Extra actions after "Copy link", e.g. a post's Save toggle. */
   actions?: ShareAction[]
   /**
-   * Brand tiles before the installed apps, e.g. a post's Instagram Story.
+   * Brand tiles among the installed apps, e.g. a post's Instagram Story.
    * Hidden with the apps for logged-in-only subjects.
    */
   appTiles?: ShareAppTile[]

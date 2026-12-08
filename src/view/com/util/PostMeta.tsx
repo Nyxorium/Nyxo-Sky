@@ -15,6 +15,7 @@ import {useProfileShadow} from '#/state/cache/profile-shadow'
 import {unstableCacheProfileView} from '#/state/queries/profile'
 import {atoms as a, useTheme, web} from '#/alf'
 import {WebOnlyInlineLinkText} from '#/components/Link'
+import {EditedIcon} from '#/components/Post/Edited'
 import {PostEditedIndicator} from '#/components/PostEditedIndicator'
 import {ProfileBadges} from '#/components/ProfileBadges'
 import {ProfileHoverCard} from '#/components/ProfileHoverCard'
@@ -29,7 +30,9 @@ interface PostMetaOpts {
   author: app.bsky.actor.defs.ProfileViewBasic
   moderation: ModerationDecision | undefined
   postHref: string
+  postUri: string
   timestamp: string
+  editedAt?: string
   // Pass the record to show an "Edited" badge on edited posts.
   record?: app.bsky.feed.post.Main
   linkDisabled?: boolean
@@ -174,6 +177,12 @@ let PostMeta = (opts: PostMetaOpts): React.ReactNode => {
             </MaybeLinkText>
           )}
         </TimeElapsed>
+        {opts.editedAt && (
+          <EditedIcon
+            post={{author, uri: opts.postUri}}
+            linkDisabled={opts.linkDisabled}
+          />
+        )}
         {opts.record && IS_WEB && <PostEditedIndicator record={opts.record} />}
       </View>
     </View>

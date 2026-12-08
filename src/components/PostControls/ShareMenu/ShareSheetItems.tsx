@@ -36,6 +36,7 @@ import {
 } from '#/features/postImage'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import {usePostBookmark} from '../BookmarkButton'
+import {isPostLoggedInOnly} from '../util'
 import {type ShareMenuItemsProps} from './ShareMenuItems.types'
 
 /**
@@ -75,11 +76,7 @@ export function ShareSheetItems({
 
   const activeHref = switches.shareByDID ? hrefDID : href
 
-  const hideInPWI = useMemo(() => {
-    return !!postAuthor.labels?.find(
-      label => label.val === '!no-unauthenticated',
-    )
-  }, [postAuthor])
+  const hideInPWI = isPostLoggedInOnly(post)
 
   const subject: ShareSubject = {
     type: 'post',
@@ -125,6 +122,7 @@ export function ShareSheetItems({
           }),
           accessibilityLabel: l`Share to Instagram Story`,
           appearance: INSTAGRAM_APPEARANCE,
+          before: 'facebook',
           onPress: () => openPostImage('story'),
         },
       ]
@@ -135,7 +133,7 @@ export function ShareSheetItems({
         {
           id: 'shareAsImage',
           label: l({
-            message: 'Image',
+            message: 'As image',
             comment:
               'Share menu item that turns the post into a picture to share or save',
           }),
