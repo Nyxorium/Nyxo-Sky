@@ -89,6 +89,7 @@ import {
 import {TrendingTopicsWidgetSync} from '#/features/trendingWidget/Sync'
 import * as Geo from '#/geolocation'
 import {Splash} from '#/Splash'
+import {InstallLogger} from './features/appQrCard/InstallLogger'
 
 void identifyDevice(getDeviceId(), setupDeviceId)
 void applyAppviewOverride()
@@ -158,6 +159,7 @@ function InnerApp() {
                   <AnalyticsFeaturesContext>
                     <QueryProvider currentDid={currentAccount?.did}>
                       <BetaUserStorageSync />
+                      <InstallLogger />
                       <PolicyUpdateOverlayProvider>
                         <LiveEventsProvider>
                           <AgeAssuranceV2Provider>
