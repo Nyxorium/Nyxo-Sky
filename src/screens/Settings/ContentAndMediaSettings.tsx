@@ -1,9 +1,8 @@
-import {msg} from '@lingui/core/macro'
-import {useLingui} from '@lingui/react'
-import {Trans} from '@lingui/react/macro'
+import {Trans, useLingui} from '@lingui/react/macro'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
 import {type CommonNavigatorParams} from '#/lib/routes/types'
+import {isNetworkError} from '#/lib/strings/errors'
 import {
   useAutoplayDisabledPref,
   useSetAutoplayDisabledPref,
@@ -20,20 +19,26 @@ import {
   useSetViewTailorPref,
   useViewTailorPrefs,
 } from '#/state/preferences/view-tailor-prefs'
+import {
+  usePreferencesQuery,
+  useSetHidePostViewCountsMutation,
+} from '#/state/queries/preferences'
 import {useTrendingConfig} from '#/state/service-config'
 import * as SettingsList from '#/screens/Settings/components/SettingsList'
 import {atoms as a} from '#/alf'
 import {StepSlider} from '#/components/forms/StepSlider'
 import * as Toggle from '#/components/forms/Toggle'
-import {Bubbles_Stroke2_Corner2_Rounded as BubblesIcon} from '#/components/icons/Bubble'
-import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfo} from '#/components/icons/Circle'
+import {Bubbles_Stroke2_Corner2_Rounded as BubblesIcon} from '#/components/icons/Bubbles'
+import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfoIcon} from '#/components/icons/Circle'
+import {Eye_Stroke2_Corner0_Rounded as EyeIcon} from '#/components/icons/Eye'
 import {Hashtag_Stroke2_Corner0_Rounded as HashtagIcon} from '#/components/icons/Hashtag'
 import {Home_Stroke2_Corner2_Rounded as HomeIcon} from '#/components/icons/Home'
 import {Macintosh_Stroke2_Corner2_Rounded as MacintoshIcon} from '#/components/icons/Macintosh'
 import {Play_Stroke2_Corner2_Rounded as PlayIcon} from '#/components/icons/Play'
-import {Trending2_Stroke2_Corner2_Rounded as Graph} from '#/components/icons/Trending'
+import {Trending2_Stroke2_Corner2_Rounded as GraphIcon} from '#/components/icons/Trending'
 import {Window_Stroke2_Corner2_Rounded as WindowIcon} from '#/components/icons/Window'
 import * as Layout from '#/components/Layout'
+import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
 
@@ -42,8 +47,32 @@ type Props = NativeStackScreenProps<
   'ContentAndMediaSettings'
 >
 export function ContentAndMediaSettingsScreen({}: Props) {
-  const {_} = useLingui()
+  const {t: l} = useLingui()
   const ax = useAnalytics()
+  const postViewCountsEnabled = ax.features.enabled(
+    ax.features.PostViewCountsEnable,
+  )
+  const {data: preferences} = usePreferencesQuery()
+  const {mutate: setHidePostViewCounts, isPending: isSavingViewCounts} =
+    useSetHidePostViewCountsMutation()
+
+  function onHidePostViewCountsChange(show: boolean) {
+    ax.metric(show ? 'postViewCounts:show' : 'postViewCounts:hide', {
+      context: 'settings',
+    })
+    setHidePostViewCounts(!show, {
+      onError: error => {
+        Toast.show(
+          l`There was an issue saving your preference. Please try again.`,
+        )
+        if (!isNetworkError(error)) {
+          ax.logger.error('Failed to save post view count preference', {
+            safeMessage: error,
+          })
+        }
+      },
+    })
+  }
   const {videoAutoplayState, gifAutoplayState} = useAutoplayDisabledPref()
   const {setVideoAutoplayDisabled, setGifAutoplayDisabled} =
     useSetAutoplayDisabledPref()
@@ -62,7 +91,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
         <Layout.Header.BackButton />
         <Layout.Header.Content>
           <Layout.Header.TitleText>
-            <Trans>Content & Media</Trans>
+            <Trans>Content and media</Trans>
           </Layout.Header.TitleText>
         </Layout.Header.Content>
         <Layout.Header.Slot />
@@ -71,7 +100,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
         <SettingsList.Container>
           <SettingsList.LinkItem
             to="/settings/saved-feeds"
-            label={_(msg`Manage saved feeds`)}>
+            label={l`Manage saved feeds`}>
             <SettingsList.ItemIcon icon={HashtagIcon} />
             <SettingsList.ItemText>
               <Trans>Manage saved feeds</Trans>
@@ -79,7 +108,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
           </SettingsList.LinkItem>
           <SettingsList.LinkItem
             to="/settings/threads"
-            label={_(msg`Thread preferences`)}>
+            label={l`Thread preferences`}>
             <SettingsList.ItemIcon icon={BubblesIcon} />
             <SettingsList.ItemText>
               <Trans>Thread preferences</Trans>
@@ -87,7 +116,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
           </SettingsList.LinkItem>
           <SettingsList.LinkItem
             to="/settings/following-feed"
-            label={_(msg`Following feed preferences`)}>
+            label={l`Following feed preferences`}>
             <SettingsList.ItemIcon icon={HomeIcon} />
             <SettingsList.ItemText>
               <Trans>Following feed preferences</Trans>
@@ -95,7 +124,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
           </SettingsList.LinkItem>
           <SettingsList.LinkItem
             to="/settings/external-embeds"
-            label={_(msg`External media`)}>
+            label={l`External media`}>
             <SettingsList.ItemIcon icon={MacintoshIcon} />
             <SettingsList.ItemText>
               <Trans>External media</Trans>
@@ -103,17 +132,37 @@ export function ContentAndMediaSettingsScreen({}: Props) {
           </SettingsList.LinkItem>
           <SettingsList.LinkItem
             to="/settings/interests"
-            label={_(msg`Your interests`)}>
-            <SettingsList.ItemIcon icon={CircleInfo} />
+            label={l`Your interests`}>
+            <SettingsList.ItemIcon icon={CircleInfoIcon} />
             <SettingsList.ItemText>
               <Trans>Your interests</Trans>
             </SettingsList.ItemText>
           </SettingsList.LinkItem>
           <SettingsList.Divider />
+          {postViewCountsEnabled && (
+            <>
+              <Toggle.Item
+                name="show_post_view_counts"
+                testID="showPostViewCountsToggle"
+                label={l`See view counts on your posts`}
+                value={preferences?.bskyAppState.hidePostViewCounts !== true}
+                disabled={!preferences || isSavingViewCounts}
+                onChange={onHidePostViewCountsChange}>
+                <SettingsList.Item>
+                  <SettingsList.ItemIcon icon={EyeIcon} />
+                  <SettingsList.ItemText>
+                    <Trans>See view counts on your posts</Trans>
+                  </SettingsList.ItemText>
+                  <Toggle.Platform />
+                </SettingsList.Item>
+              </Toggle.Item>
+              <SettingsList.Divider />
+            </>
+          )}
           {IS_NATIVE && (
             <Toggle.Item
               name="use_in_app_browser"
-              label={_(msg`Use in-app browser to open links`)}
+              label={l`Use in-app browser to open links`}
               value={inAppBrowserPref ?? false}
               onChange={value => setUseInAppBrowser(value)}>
               <SettingsList.Item>
@@ -127,7 +176,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
           )}
           <Toggle.Item
             name="disable_video_autoplay"
-            label={_(msg`Autoplay videos`)}
+            label={l`Autoplay videos`}
             value={!videoAutoplayState}
             onChange={value => setVideoAutoplayDisabled(!value)}>
             <SettingsList.Item>
@@ -140,7 +189,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
           </Toggle.Item>
           <Toggle.Item
             name="disable_gif_autoplay"
-            label={_(msg`Autoplay GIFs`)}
+            label={l`Autoplay GIFs`}
             value={!gifAutoplayState}
             onChange={value => setGifAutoplayDisabled(!value)}>
             <SettingsList.Item>
@@ -156,7 +205,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
               <SettingsList.Divider />
               <Toggle.Item
                 name="show_trending_topics"
-                label={_(msg`Enable trending topics`)}
+                label={l`Enable trending topics`}
                 value={!trendingDisabled}
                 onChange={value => {
                   const hide = Boolean(!value)
@@ -168,7 +217,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
                   setTrendingDisabled(hide)
                 }}>
                 <SettingsList.Item>
-                  <SettingsList.ItemIcon icon={Graph} />
+                  <SettingsList.ItemIcon icon={GraphIcon} />
                   <SettingsList.ItemText>
                     <Trans>Enable trending topics</Trans>
                   </SettingsList.ItemText>
@@ -177,7 +226,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
               </Toggle.Item>
               <Toggle.Item
                 name="show_trending_videos"
-                label={_(msg`Enable trending videos in your Discover feed`)}
+                label={l`Enable trending videos in your Discover feed`}
                 value={!trendingVideoDisabled}
                 onChange={value => {
                   const hide = Boolean(!value)
@@ -189,7 +238,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
                   setTrendingVideoDisabled(hide)
                 }}>
                 <SettingsList.Item>
-                  <SettingsList.ItemIcon icon={Graph} />
+                  <SettingsList.ItemIcon icon={GraphIcon} />
                   <SettingsList.ItemText>
                     <Trans>Enable trending videos in your Discover feed</Trans>
                   </SettingsList.ItemText>
@@ -198,7 +247,7 @@ export function ContentAndMediaSettingsScreen({}: Props) {
               </Toggle.Item>
               <StepSlider
                 style={[a.px_xl, a.py_md]}
-                label={_(msg`Trending topics to show`)}
+                label={l`Trending topics to show`}
                 min={1}
                 max={25}
                 marks={[5, 10, 15, 20]}

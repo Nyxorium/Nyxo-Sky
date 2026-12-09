@@ -132,6 +132,11 @@ msgstr "(fără text)"
 msgid "(quoted post)"
 msgstr "(postare citată)"
 
+#. placeholder {0}: poll.totalVotes
+#: src/features/polls/PollCard.tsx:152
+msgid "{0, plural, one {{formattedVotes} vote} other {{formattedVotes} votes}}"
+msgstr ""
+
 #. placeholder {0}: labels.length
 #: src/components/moderation/LabelsOnMe.tsx:66
 msgid "{0, plural, one {# account label} other {# account labels}}"
@@ -495,6 +500,12 @@ msgstr "{0}, "
 msgid "{0}, {1} and {memberCount, plural, one {# other} other {# others}} added to chat"
 msgstr "{0}, {1} și {memberCount, plural, one {un alt utilizator} few {alți # utilizatori} other {alți # de utilizatori}} au fost adăugați la conversație"
 
+#. Poll option and its share of the votes, e.g. “Dogs, 42%”
+#. placeholder {0}: option.text
+#: src/features/polls/PollCard.tsx:94
+msgid "{0}, {percentLabel}"
+msgstr ""
+
 #. placeholder {0}: feed.displayName
 #. placeholder {1}: sanitizeHandle(feed.creatorHandle, '@')
 #. placeholder {2}: feed.likeCount || 0
@@ -738,7 +749,7 @@ msgid "{count, plural, one {# unread item} other {# unread items}}"
 msgstr "{count, plural, one {Un element necitit} few {# elemente necitite} other {# de elemente necitite}}"
 
 #. Post view count.
-#: src/screens/PostThread/components/PostViewCount.tsx:45
+#: src/screens/PostThread/components/PostViewCount.tsx:81
 msgid "{count, plural, one {# view} other {# views}}"
 msgstr "{count, plural, one {o vizualizare} few {# vizualizări} other {# de vizualizări}}"
 
@@ -773,6 +784,10 @@ msgstr "{count, plural, one {} few {Peste # cereri de alăturare}other {Peste # 
 #: src/components/dms/DateDivider.tsx:61
 msgid "{date} at {time}"
 msgstr "{date} la {time}"
+
+#: src/features/polls/PollCard.tsx:191
+msgid "{daysLeft, plural, one {# day left} other {# days left}}"
+msgstr ""
 
 #: src/features/editPost/EditPostMenuItem.tsx:66
 msgid "{daysLeft, plural, one {You can edit posts in # day} other {You can edit posts in # days}}"
@@ -858,6 +873,10 @@ msgstr "{hours, plural, one {# oră {minutesString}} few {# ore {minutesString}}
 msgid "{hours, plural, one {# hour} other {# hours}}"
 msgstr "{hours, plural, one {# oră } few {# ore} other {# de ore}}"
 
+#: src/features/polls/PollCard.tsx:194
+msgid "{hoursLeft, plural, one {# hour left} other {# hours left}}"
+msgstr ""
+
 #. Badge indicating post count in a thread, e.g., the 3rd post of 5 total is '3/5'
 #: src/screens/PostThread/components/ThreadItemPostNumber.tsx:145
 msgctxt "post-number-in-thread"
@@ -936,11 +955,11 @@ msgstr "{likeCount, plural, one {O recomandare} few {{count} recomandări} other
 
 #. Accessibility label for a like count on a card.
 #: src/screens/Atmosphere/activity/components/CardStats.tsx:31
-#: src/screens/Post/PostEditHistory.tsx:253
+#: src/screens/Post/PostEditHistory.tsx:292
 msgid "{likeCount, plural, one {# like} other {# likes}}"
 msgstr "{likeCount, plural, one {o apreciere} few {# aprecieri} other {# de aprecieri}}"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:138
+#: src/view/com/composer/videos/SubtitleDialog.tsx:156
 msgid "{MAX_ALT_TEXT, plural, other {Alt text must be less than # characters.}}"
 msgstr "{MAX_ALT_TEXT, plural, one {} few {Textul alternativ trebuie să aibă mai puțin de # caractere.}other {Textul alternativ trebuie să aibă mai puțin de # de caractere.}}"
 
@@ -1160,11 +1179,11 @@ msgstr "{replierDisplayName} a răspuns către {originalName}"
 msgid "{replierDisplayName} replied to you"
 msgstr "{replierDisplayName} v-a răspuns"
 
-#: src/screens/Post/PostEditHistory.tsx:241
+#: src/screens/Post/PostEditHistory.tsx:280
 msgid "{replyCount, plural, one {# reply} other {# replies}}"
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:247
+#: src/screens/Post/PostEditHistory.tsx:286
 msgid "{repostCount, plural, one {# repost} other {# reposts}}"
 msgstr ""
 
@@ -1391,7 +1410,7 @@ msgstr "<0>{0}</0> {1, plural, one {salvare} few {salvări} other {de salvări}}
 
 #. Post view count. The number is bold and may use compact notation, such as 1.8K.
 #. placeholder {0}: formatCount(count)
-#: src/screens/PostThread/components/PostViewCount.tsx:60
+#: src/screens/PostThread/components/PostViewCount.tsx:91
 msgid "<0>{0}</0> {count, plural, one {view} other {views}}"
 msgstr "<0>{0}</0> {count, plural, one {vizualizare} few {vizualizări} other {de vizualizări}}"
 
@@ -1579,7 +1598,7 @@ msgstr "Un destinatar selectat nu este urmărit de expeditor."
 msgid "A small kawaii scene with no ratio on record"
 msgstr "O mică scenă kawaii fără raport înregistrat"
 
-#: src/Navigation.tsx:653
+#: src/Navigation.tsx:654
 #: src/screens/Settings/AboutSettings.tsx:93
 #: src/screens/Settings/Settings.tsx:296
 #: src/screens/Settings/Settings.tsx:299
@@ -1632,11 +1651,11 @@ msgstr "Acces solicitat! Proprietarul grupului va analiza cererea dvs."
 msgid "Accessibility"
 msgstr "Accesibilitate"
 
-#: src/Navigation.tsx:480
+#: src/Navigation.tsx:481
 msgid "Accessibility Settings"
 msgstr "Setări de accesibilitate"
 
-#: src/Navigation.tsx:568
+#: src/Navigation.tsx:569
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:22
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx:74
@@ -1782,7 +1801,7 @@ msgstr "Măsură aplicată"
 msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr "Index activ {0} (din {1}), {2} evenimente de navigare ale utilizatorului"
 
-#: src/Navigation.tsx:217
+#: src/Navigation.tsx:218
 #: src/screens/Atmosphere/ActivityList/index.tsx:55
 #: src/screens/Atmosphere/index.tsx:59
 msgid "Activity"
@@ -1794,7 +1813,7 @@ msgstr "Activitate"
 msgid "Activity from others"
 msgstr "Activitate de la alții"
 
-#: src/Navigation.tsx:629
+#: src/Navigation.tsx:630
 msgid "Activity notifications"
 msgstr "Notificări de activitate"
 
@@ -1838,18 +1857,18 @@ msgstr "Adăugați un utilizator la această listă"
 msgid "Add account"
 msgstr "Adăugați un cont"
 
-#: src/features/editPost/EditPostComposer.tsx:523
-#: src/view/com/composer/GifAltText.tsx:84
-#: src/view/com/composer/GifAltText.tsx:167
-#: src/view/com/composer/GifAltText.tsx:237
+#: src/features/editPost/EditPostComposer.tsx:565
+#: src/view/com/composer/GifAltText.tsx:86
+#: src/view/com/composer/GifAltText.tsx:169
+#: src/view/com/composer/GifAltText.tsx:253
 #: src/view/com/composer/photos/Gallery.tsx:203
 #: src/view/com/composer/photos/Gallery.tsx:238
-#: src/view/com/composer/photos/ImageAltTextDialog.tsx:86
-#: src/view/com/composer/photos/ImageAltTextDialog.tsx:92
+#: src/view/com/composer/photos/ImageAltTextDialog.tsx:87
+#: src/view/com/composer/photos/ImageAltTextDialog.tsx:93
 msgid "Add alt text"
 msgstr "Adăugați text alternativ"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:115
+#: src/view/com/composer/videos/SubtitleDialog.tsx:116
 msgid "Add alt text (optional)"
 msgstr "Adăugați text alternativ (opțional)"
 
@@ -2191,7 +2210,7 @@ msgstr "Toate fluxurile pe care le-ați salvat, într-un singur loc."
 msgid "Allow access to your direct messages"
 msgstr "Permiteți accesul la mesajele dvs. directe"
 
-#: src/features/postImage/PostImageScreen.tsx:282
+#: src/features/postImage/PostImageScreen.tsx:274
 msgid "Allow access to your photos to save the image"
 msgstr "Permiteți accesul la fotografii pentru a salva imaginea"
 
@@ -2259,19 +2278,19 @@ msgstr "Deja conectat ca @{0}"
 #: src/components/images/AutoSizedImage.tsx:218
 #: src/components/images/Gallery/index.tsx:443
 #: src/components/images/ImageLayoutGridItem.tsx:138
-#: src/features/editPost/EditPostComposer.tsx:533
-#: src/view/com/composer/GifAltText.tsx:108
+#: src/features/editPost/EditPostComposer.tsx:575
+#: src/view/com/composer/GifAltText.tsx:110
 #: src/view/com/composer/photos/Gallery.tsx:213
 msgid "ALT"
 msgstr "ALT"
 
 #: src/screens/Settings/AccessibilitySettings.tsx:55
-#: src/view/com/composer/GifAltText.tsx:177
-#: src/view/com/composer/photos/ImageAltTextDialog.tsx:117
-#: src/view/com/composer/videos/SubtitleDialog.tsx:41
-#: src/view/com/composer/videos/SubtitleDialog.tsx:59
-#: src/view/com/composer/videos/SubtitleDialog.tsx:110
-#: src/view/com/composer/videos/SubtitleDialog.tsx:114
+#: src/view/com/composer/GifAltText.tsx:179
+#: src/view/com/composer/photos/ImageAltTextDialog.tsx:118
+#: src/view/com/composer/videos/SubtitleDialog.tsx:42
+#: src/view/com/composer/videos/SubtitleDialog.tsx:60
+#: src/view/com/composer/videos/SubtitleDialog.tsx:111
+#: src/view/com/composer/videos/SubtitleDialog.tsx:115
 msgid "Alt text"
 msgstr "Text alternativ"
 
@@ -2279,18 +2298,18 @@ msgstr "Text alternativ"
 msgid "Alt Text"
 msgstr "Text alternativ"
 
-#: src/view/com/composer/GifAltText.tsx:113
+#: src/view/com/composer/GifAltText.tsx:115
 #: src/view/com/composer/photos/Gallery.tsx:130
 msgid "Alt text describes images for blind and low-vision users, and helps give context to everyone."
 msgstr "Textul alternativ descrie imaginile pentru utilizatorii cu deficiențe de vedere și oferă context pentru toată lumea."
 
-#: src/screens/Post/PostEditHistory.tsx:184
+#: src/screens/Post/PostEditHistory.tsx:223
 msgid "ALT text edited"
 msgstr ""
 
 #. placeholder {0}: i18n.number(MAX_ALT_TEXT)
-#: src/view/com/composer/GifAltText.tsx:205
-#: src/view/com/composer/photos/ImageAltTextDialog.tsx:139
+#: src/view/com/composer/GifAltText.tsx:221
+#: src/view/com/composer/photos/ImageAltTextDialog.tsx:157
 msgid "Alt text will be truncated. {MAX_ALT_TEXT, plural, other {Limit: {0} characters.}}"
 msgstr "Textul alternativ va fi trunchiat. {MAX_ALT_TEXT, plural, other {Limită: {0} caractere.}}"
 
@@ -2382,6 +2401,10 @@ msgstr "A apărut o eroare la încărcarea videoclipului. Vă rugăm să vă ver
 #: src/components/contacts/screens/VerifyNumber.tsx:188
 msgid "An error occurred. {0}"
 msgstr "A apărut o eroare. {0}"
+
+#: src/screens/PostThread/components/PostViewCount.tsx:108
+msgid "An estimate of how many times people saw your post on Bluesky. No one else can see this number."
+msgstr ""
 
 #: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:79
 msgid "An illustration depicting user avatars flowing from a contact book into the Bluesky app"
@@ -2507,7 +2530,7 @@ msgstr "Oricine mă urmărește"
 msgid "Anyone who has it will no longer be able to join or request to join. You can always create a new one."
 msgstr "Oricine îl are nu va mai putea să se alăture sau să solicite să se alăture. Puteți oricând să creați unul nou."
 
-#: src/Navigation.tsx:661
+#: src/Navigation.tsx:662
 #: src/screens/Settings/AppIconSettings/index.tsx:65
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:19
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:24
@@ -2545,7 +2568,7 @@ msgstr "Numele parolelor de aplicație trebuie să aibă cel puțin 4 caractere"
 msgid "App passwords"
 msgstr "Parole de aplicații"
 
-#: src/Navigation.tsx:448
+#: src/Navigation.tsx:449
 #: src/screens/Settings/AppPasswords.tsx:52
 msgid "App Passwords"
 msgstr "Parole de aplicație"
@@ -2559,7 +2582,7 @@ msgstr ""
 msgid "App Server"
 msgstr ""
 
-#: src/Navigation.tsx:560
+#: src/Navigation.tsx:561
 #: src/screens/Settings/AppearanceSettings.tsx:86
 #: src/screens/Settings/AppearanceSettings.tsx:89
 #: src/screens/Settings/AppThemeSettings.tsx:40
@@ -2653,7 +2676,7 @@ msgstr "Contestați această etichetă"
 msgid "Appeal under review"
 msgstr "Contestație în curs de examinare"
 
-#: src/Navigation.tsx:552
+#: src/Navigation.tsx:553
 #: src/screens/Settings/AppearanceSettings.tsx:77
 #: src/screens/Settings/Settings.tsx:260
 #: src/screens/Settings/Settings.tsx:263
@@ -2811,8 +2834,8 @@ msgstr "Solicitați aplicațiilor și site-urilor să nu arate contul meu utiliz
 msgid "Ask apps to hide my posts from algorithmic recommendations"
 msgstr "Solicitați aplicațiilor să ascundă postările mele din recomandările algoritmice"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:648
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:650
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:658
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:660
 msgid "Assign topic for algo"
 msgstr "Atribuiți subiectul pentru algoritm"
 
@@ -2824,7 +2847,7 @@ msgstr "Cel puțin 8 caractere"
 msgid "AT Protocol FAQ"
 msgstr "Întrebări frecvente despre Protocolul AT"
 
-#: src/Navigation.tsx:212
+#: src/Navigation.tsx:213
 #: src/screens/Atmosphere/index.tsx:87
 #: src/view/shell/desktop/LeftNav.tsx:774
 #: src/view/shell/Drawer.tsx:585
@@ -2868,18 +2891,18 @@ msgstr "Automat"
 msgid "Automation label"
 msgstr "Etichetă cont automatizat"
 
-#: src/Navigation.tsx:584
+#: src/Navigation.tsx:585
 #: src/screens/Settings/AutomationLabelSettings.tsx:104
 msgid "Automation Label"
 msgstr "Etichetă cont automatizat"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:143
-#: src/screens/Settings/ContentAndMediaSettings.tsx:149
+#: src/screens/Settings/ContentAndMediaSettings.tsx:192
+#: src/screens/Settings/ContentAndMediaSettings.tsx:198
 msgid "Autoplay GIFs"
 msgstr ""
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:130
-#: src/screens/Settings/ContentAndMediaSettings.tsx:136
+#: src/screens/Settings/ContentAndMediaSettings.tsx:179
+#: src/screens/Settings/ContentAndMediaSettings.tsx:185
 msgid "Autoplay videos"
 msgstr ""
 
@@ -2940,7 +2963,7 @@ msgstr "Înapoi"
 msgid "Back to Chats"
 msgstr "Înapoi la conversații"
 
-#: src/features/postImage/PostImageScreen.tsx:474
+#: src/features/postImage/PostImageScreen.tsx:449
 msgid "Background"
 msgstr "Fundal"
 
@@ -3045,7 +3068,8 @@ msgstr "Beta"
 msgid "Beta Feature"
 msgstr "Caracteristică beta"
 
-#: src/Navigation.tsx:576
+#: src/Navigation.tsx:577
+#: src/screens/Post/PostEditHistory.tsx:69
 #: src/screens/Settings/BetaFeaturesSettings.tsx:118
 #: src/screens/Settings/Settings.tsx:290
 #: src/screens/Settings/Settings.tsx:293
@@ -3095,8 +3119,8 @@ msgstr "Blocați pe {displayName}"
 
 #: src/components/dms/ConvoMenu.tsx:284
 #: src/components/dms/ConvoMenu.tsx:288
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:797
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:799
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:807
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:809
 #: src/screens/Messages/components/RequestButtons.tsx:154
 #: src/screens/Messages/components/RequestButtons.tsx:156
 #: src/view/com/profile/ProfileMenu.tsx:536
@@ -3166,7 +3190,7 @@ msgstr "Blocat"
 msgid "Blocked accounts"
 msgstr "Conturi blocate"
 
-#: src/Navigation.tsx:262
+#: src/Navigation.tsx:263
 #: src/view/screens/ModerationBlockedAccounts.tsx:94
 msgid "Blocked Accounts"
 msgstr "Conturi blocate"
@@ -3510,8 +3534,8 @@ msgstr "Este necesar accesul la cameră"
 #: src/components/Prompt.tsx:154
 #: src/components/SendErrorReportDialog.tsx:98
 #: src/components/SendErrorReportDialog.tsx:102
-#: src/features/editPost/EditPostComposer.tsx:247
-#: src/features/editPost/EditPostComposer.tsx:258
+#: src/features/editPost/EditPostComposer.tsx:286
+#: src/features/editPost/EditPostComposer.tsx:297
 #: src/features/liveNow/components/GoLiveDialog.tsx:279
 #: src/features/liveNow/components/GoLiveDialog.tsx:285
 #: src/features/profileLinks/components/LinkFormDialog.tsx:408
@@ -3577,17 +3601,17 @@ msgstr "Anulează conectarea pentru a putea verifica numele de utilizator"
 #: src/components/PostControls/index.tsx:165
 #: src/components/PostControls/index.tsx:193
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:69
-#: src/state/shell/composer/index.tsx:139
+#: src/state/shell/composer/index.tsx:145
 #: src/view/com/composer/Composer.tsx:414
 msgid "Cannot interact with a blocked user"
 msgstr "Nu se poate interacționa cu un utilizator blocat"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:156
+#: src/view/com/composer/videos/SubtitleDialog.tsx:174
 msgid "Captions (.vtt)"
 msgstr "Subtitrări (.vtt)"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:41
-#: src/view/com/composer/videos/SubtitleDialog.tsx:57
+#: src/view/com/composer/videos/SubtitleDialog.tsx:42
+#: src/view/com/composer/videos/SubtitleDialog.tsx:58
 msgid "Captions & alt text"
 msgstr "Subtitrări și text alternativ"
 
@@ -3629,7 +3653,7 @@ msgstr "Carduri care se schimbă"
 msgid "carousel"
 msgstr "carusel"
 
-#: src/components/RichTextTag.tsx:53
+#: src/components/RichTextTag.tsx:57
 msgid "Cashtag {tag}"
 msgstr "Cashtag {tag}"
 
@@ -3735,7 +3759,7 @@ msgid "Channel"
 msgstr "Canal"
 
 #: src/lib/hooks/useNotificationHandler.ts:191
-#: src/Navigation.tsx:679
+#: src/Navigation.tsx:680
 #: src/view/shell/bottom-bar/BottomBar.tsx:246
 #: src/view/shell/desktop/LeftNav.tsx:761
 #: src/view/shell/Drawer.tsx:529
@@ -3795,7 +3819,7 @@ msgstr "Proprietarii conversațiilor nu pot părăsi o conversație de grup."
 msgid "Chat recipient is not followed by the sender."
 msgstr "Destinatarul conversației nu este urmărit de expeditor."
 
-#: src/Navigation.tsx:699
+#: src/Navigation.tsx:700
 msgid "Chat request inbox"
 msgstr "Inbox cerere de conversație"
 
@@ -3805,7 +3829,7 @@ msgid "Chat requests"
 msgstr "Cereri de conversație"
 
 #: src/components/dms/ConvoMenu.tsx:88
-#: src/Navigation.tsx:694
+#: src/Navigation.tsx:695
 #: src/screens/Messages/ChatList.tsx:97
 #: src/screens/Messages/ChatList.tsx:101
 #: src/screens/Messages/ChatList.tsx:671
@@ -4050,7 +4074,7 @@ msgid "Click here to view the invite link for this group chat"
 msgstr "Faceți clic aici pentru a vizualiza linkul de invitație pentru această discuție de grup"
 
 #. placeholder {0}: isCashtag ? tag : `#${tag}`
-#: src/components/RichTextTag.tsx:56
+#: src/components/RichTextTag.tsx:60
 msgid "Click to open tag menu for {0}"
 msgstr "Faceți clic pentru a deschide meniul de etichete pentru {0}"
 
@@ -4077,6 +4101,7 @@ msgstr "Faceți clic pentru a reîncerca mesajul eșuat"
 #: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:165
 #: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:173
 #: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:140
+#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:78
 #: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:179
 #: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:188
 #: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:192
@@ -4163,6 +4188,16 @@ msgstr "Închideți vizualizatorul de imagini"
 msgid "Close menu"
 msgstr "Închideți meniul"
 
+#: src/features/polls/PollCard.tsx:162
+#: src/features/polls/PollCard.tsx:169
+#: src/features/polls/PollCard.tsx:179
+msgid "Close poll"
+msgstr ""
+
+#: src/features/polls/PollCard.tsx:177
+msgid "Close poll?"
+msgstr ""
+
 #: src/features/inviteFriends/InviteScannerScreen.tsx:171
 msgid "Close scanner"
 msgstr "Închidere scaner"
@@ -4187,7 +4222,7 @@ msgstr "Închideți alerta pentru actualizarea parolei"
 msgid "Closes post composer and discards post draft"
 msgstr "Închide compozitorul de postări și elimină ciorna"
 
-#: src/features/editPost/EditPostComposer.tsx:256
+#: src/features/editPost/EditPostComposer.tsx:295
 msgid "Closes the editor and discards your changes"
 msgstr ""
 
@@ -4226,7 +4261,7 @@ msgid "Communication sent"
 msgstr "Comunicare trimisă"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:47
-#: src/Navigation.tsx:438
+#: src/Navigation.tsx:439
 #: src/view/screens/CommunityGuidelines.tsx:28
 msgid "Community Guidelines"
 msgstr "Regulile Comunității"
@@ -4342,16 +4377,14 @@ msgstr "Contacte eliminate"
 msgid "Content"
 msgstr "Conținut"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:65
-msgid "Content & Media"
-msgstr "Conținut & media"
-
+#: src/screens/PostThread/components/PostViewCount.tsx:118
+#: src/screens/Settings/ContentAndMediaSettings.tsx:94
 #: src/screens/Settings/Settings.tsx:232
 #: src/screens/Settings/Settings.tsx:235
 msgid "Content and media"
 msgstr "Conținut și media"
 
-#: src/Navigation.tsx:637
+#: src/Navigation.tsx:638
 msgid "Content and Media"
 msgstr "Conținut și media"
 
@@ -4513,6 +4546,7 @@ msgstr "Link copiat în clipboard"
 #: src/components/dms/MessageContextMenu.tsx:96
 #: src/components/PostControls/DiscoverDebug.tsx:36
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:288
+#: src/components/RichTextTag.tsx:175
 #: src/components/ShareDialog/ShareSheet.tsx:126
 #: src/lib/sharing.ts:42
 #: src/lib/sharing.ts:74
@@ -4537,6 +4571,10 @@ msgstr "Copiază URL-ul canonic al profilului în clipboard"
 #: src/features/inviteFriends/InviteFriendsDialogInner.tsx:297
 msgid "Copy"
 msgstr "Copiere"
+
+#: src/components/RichTextTag.tsx:62
+msgid "Copy {display}"
+msgstr ""
 
 #: src/screens/Settings/components/AddAppPasswordDialog.tsx:197
 msgid "Copy App Password"
@@ -4627,8 +4665,8 @@ msgstr "Copiere mesaj text"
 msgid "Copy post at:// URI"
 msgstr "Copiere at:// URI postare"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:603
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:605
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:613
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:615
 msgid "Copy post text"
 msgstr "Copiere text postare"
 
@@ -4646,7 +4684,7 @@ msgstr "Copiați valoarea înregistrării TXT"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:42
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:109
-#: src/Navigation.tsx:443
+#: src/Navigation.tsx:444
 #: src/view/screens/CopyrightPolicy.tsx:25
 msgid "Copyright Policy"
 msgstr "Politica Privind Drepturile de Autor"
@@ -4781,7 +4819,7 @@ msgstr "Nu s-au putut încărca mai multe postări. Încercați din nou"
 msgid "Couldn’t load the post to quote"
 msgstr "Nu s-a putut încărca postarea pentru a o cita"
 
-#: src/features/postImage/PostImageScreen.tsx:94
+#: src/features/postImage/PostImageScreen.tsx:93
 msgid "Couldn’t load this post."
 msgstr "Nu s-a putut încărca această postare."
 
@@ -4789,15 +4827,15 @@ msgstr "Nu s-a putut încărca această postare."
 msgid "Couldn’t open {label}"
 msgstr "Nu s-a putut deschide {label}"
 
-#: src/features/postImage/PostImageScreen.tsx:259
+#: src/features/postImage/PostImageScreen.tsx:251
 msgid "Couldn’t open Instagram"
 msgstr "Nu s-a putut deschide Instagram"
 
-#: src/features/postImage/PostImageScreen.tsx:297
+#: src/features/postImage/PostImageScreen.tsx:289
 msgid "Couldn’t save the image"
 msgstr "Nu s-a putut salva imaginea"
 
-#: src/features/postImage/PostImageScreen.tsx:272
+#: src/features/postImage/PostImageScreen.tsx:264
 msgid "Couldn’t share the image"
 msgstr "Nu s-a putut partaja imaginea"
 
@@ -4857,7 +4895,7 @@ msgstr "Creați un cod QR pentru un pachet de pornire"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:206
 #: src/components/StarterPack/ProfileStarterPacks.tsx:315
-#: src/Navigation.tsx:730
+#: src/Navigation.tsx:731
 #: src/view/screens/Profile.tsx:650
 #: src/view/screens/Profile.tsx:651
 msgid "Create a Starter Pack"
@@ -5058,8 +5096,8 @@ msgstr "Răsărit"
 #. Story background option: a daytime blue sky
 #. Story background option: a daytime blue sky
 #: src/features/inviteFriends/components/ThemePicker.tsx:30
-#: src/features/postImage/PostImageScreen.tsx:481
-#: src/features/postImage/PostImageScreen.tsx:487
+#: src/features/postImage/PostImageScreen.tsx:456
+#: src/features/postImage/PostImageScreen.tsx:462
 msgid "Day"
 msgstr "Zi"
 
@@ -5094,7 +5132,7 @@ msgid "Default icons"
 msgstr "Pictograme implicite"
 
 #: src/components/dms/MessageOverlays.tsx:184
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:853
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:863
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:333
 #: src/screens/Settings/AppPasswords.tsx:214
 #: src/screens/StarterPack/StarterPackScreen.tsx:664
@@ -5164,8 +5202,8 @@ msgstr "Ștergere mesaj pentru mine"
 msgid "Delete my account"
 msgstr "Șterge-mi contul"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:837
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:839
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:847
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:849
 #: src/view/com/composer/Composer.tsx:1800
 msgid "Delete post"
 msgstr "Ștergere postare"
@@ -5183,7 +5221,7 @@ msgstr "Ștergeți pachetul de pornire?"
 msgid "Delete this list?"
 msgstr "Ștergeți această listă?"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:850
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:860
 msgid "Delete this post?"
 msgstr "Ștergeți această postare?"
 
@@ -5230,17 +5268,17 @@ msgstr "Descriere: „{0}”"
 msgid "Description: “{description}”"
 msgstr "Descriere: „{description}”"
 
-#: src/view/com/composer/GifAltText.tsx:173
-#: src/view/com/composer/photos/ImageAltTextDialog.tsx:113
+#: src/view/com/composer/GifAltText.tsx:175
+#: src/view/com/composer/photos/ImageAltTextDialog.tsx:114
 msgid "Descriptive alt text"
 msgstr "Text alternativ descriptiv"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:741
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:751
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:761
 msgid "Detach quote"
 msgstr "Detașare citat"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:888
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:898
 msgid "Detach quote post?"
 msgstr "Detașați postarea citat?"
 
@@ -5360,7 +5398,7 @@ msgid "Disabled"
 msgstr "Dezactivat"
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:102
-#: src/features/editPost/EditPostComposer.tsx:403
+#: src/features/editPost/EditPostComposer.tsx:445
 #: src/screens/Profile/Header/EditProfileDialog.tsx:114
 #: src/view/com/composer/Composer.tsx:1578
 #: src/view/com/composer/Composer.tsx:1623
@@ -5371,7 +5409,7 @@ msgid "Discard"
 msgstr "Renunțare"
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:99
-#: src/features/editPost/EditPostComposer.tsx:401
+#: src/features/editPost/EditPostComposer.tsx:443
 #: src/screens/Profile/Header/EditProfileDialog.tsx:111
 msgid "Discard changes?"
 msgstr "Renunțați la modificări?"
@@ -5417,6 +5455,7 @@ msgid "Discover New Feeds"
 msgstr "Descoperiți fluxuri noi"
 
 #: src/components/Dialog/index.tsx:606
+#: src/features/appQrCard/index.tsx:243
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:88
 msgid "Dismiss"
 msgstr "Închidere"
@@ -5541,8 +5580,8 @@ msgstr "Nu vă faceți griji! Toate mesajele existente și setările sunt salvat
 #: src/view/com/composer/labels/LabelsBtn.tsx:253
 #: src/view/com/composer/tags/TagsBtn.tsx:365
 #: src/view/com/composer/tags/TagsBtn.tsx:372
-#: src/view/com/composer/videos/SubtitleDialog.tsx:192
-#: src/view/com/composer/videos/SubtitleDialog.tsx:203
+#: src/view/com/composer/videos/SubtitleDialog.tsx:210
+#: src/view/com/composer/videos/SubtitleDialog.tsx:221
 msgid "Done"
 msgstr "Finalizare"
 
@@ -5710,7 +5749,7 @@ msgstr "Editare"
 msgid "Edit {0}"
 msgstr "Editare {0}"
 
-#: src/features/editPost/EditPostComposer.tsx:523
+#: src/features/editPost/EditPostComposer.tsx:565
 msgid "Edit alt text"
 msgstr ""
 
@@ -5730,7 +5769,7 @@ msgstr "Editare nume grup"
 
 #: src/components/PostEditedIndicator.tsx:133
 #: src/components/PostEditedIndicator.tsx:136
-#: src/screens/Post/PostEditHistory.tsx:55
+#: src/screens/Post/PostEditHistory.tsx:64
 msgid "Edit history"
 msgstr ""
 
@@ -5744,8 +5783,8 @@ msgstr ""
 msgid "Edit image"
 msgstr "Editare imagine"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:818
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:831
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:828
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:841
 msgid "Edit interaction settings"
 msgstr "Editare setări de interacțiune"
 
@@ -5786,7 +5825,7 @@ msgstr "Editare stare în direct"
 msgid "Edit moderation list"
 msgstr "Editare listă de moderare"
 
-#: src/Navigation.tsx:453
+#: src/Navigation.tsx:454
 #: src/view/screens/Feeds.tsx:515
 msgid "Edit My Feeds"
 msgstr "Editați fluxurile mele"
@@ -5810,7 +5849,7 @@ msgstr "Editare persoane"
 msgid "Edit post"
 msgstr ""
 
-#: src/features/editPost/EditPostComposer.tsx:290
+#: src/features/editPost/EditPostComposer.tsx:332
 msgctxt "action"
 msgid "Edit post"
 msgstr ""
@@ -5820,7 +5859,7 @@ msgstr ""
 msgid "Edit post interaction settings"
 msgstr "Editați setările de interacțiune ale postărilor"
 
-#: src/features/editPost/EditPostComposer.tsx:330
+#: src/features/editPost/EditPostComposer.tsx:372
 msgid "Edit post text"
 msgstr ""
 
@@ -5832,6 +5871,10 @@ msgstr ""
 #. Name for a feature flag
 #: src/analytics/features/index.ts:164
 msgid "Edit posts"
+msgstr ""
+
+#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:68
+msgid "Edit Posts"
 msgstr ""
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:384
@@ -5872,19 +5915,21 @@ msgstr "Editare listă de utilizatori"
 msgid "Edit who can reply"
 msgstr "Editați cine poate răspunde"
 
-#: src/Navigation.tsx:735
+#: src/Navigation.tsx:736
 msgid "Edit your Starter Pack"
 msgstr "Editați-vă pachetul de pornire"
 
-#: src/components/Post/Edited.tsx:36
-#: src/components/Post/Edited.tsx:100
+#: src/components/Post/Edited.tsx:38
+#: src/components/Post/Edited.tsx:41
+#: src/components/Post/Edited.tsx:56
+#: src/components/Post/Edited.tsx:102
 #: src/components/PostEditedIndicator.tsx:71
-#: src/screens/Post/PostEditHistory.tsx:79
+#: src/screens/Post/PostEditHistory.tsx:98
 msgid "Edited"
 msgstr ""
 
-#: src/components/Post/Edited.tsx:47
-#: src/components/Post/Edited.tsx:76
+#: src/components/Post/Edited.tsx:51
+#: src/components/Post/Edited.tsx:78
 msgid "Edited, view edit history"
 msgstr ""
 
@@ -6018,13 +6063,13 @@ msgstr "Activați postările citat ale acestei postări"
 msgid "Enable this source only"
 msgstr "Activați doar această sursă"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:159
-#: src/screens/Settings/ContentAndMediaSettings.tsx:173
+#: src/screens/Settings/ContentAndMediaSettings.tsx:208
+#: src/screens/Settings/ContentAndMediaSettings.tsx:222
 msgid "Enable trending topics"
 msgstr "Activare subiecte în tendințe"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:180
-#: src/screens/Settings/ContentAndMediaSettings.tsx:194
+#: src/screens/Settings/ContentAndMediaSettings.tsx:229
+#: src/screens/Settings/ContentAndMediaSettings.tsx:243
 msgid "Enable trending videos in your Discover feed"
 msgstr "Activare videoclipuri în tendințe în fluxul dvs. Descoperă"
 
@@ -6049,7 +6094,11 @@ msgstr "Sfârșitul fluxului"
 msgid "ENDED"
 msgstr "S-A ÎNCHEIAT"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:182
+#: src/features/polls/PollCard.tsx:163
+msgid "Ends voting now and shows the final results"
+msgstr ""
+
+#: src/view/com/composer/videos/SubtitleDialog.tsx:200
 msgid "Ensure you have selected a language for each caption file."
 msgstr "Asigurați-vă că ați selectat o limbă pentru fiecare fișier de subtitrare."
 
@@ -6293,7 +6342,7 @@ msgstr "Conținut media explicit sau potențial deranjant."
 msgid "Explicit sexual images."
 msgstr "Imagini sexuale explicite."
 
-#: src/Navigation.tsx:1054
+#: src/Navigation.tsx:1055
 #: src/screens/Search/Shell.tsx:573
 #: src/view/shell/desktop/LeftNav.tsx:741
 #: src/view/shell/Drawer.tsx:477
@@ -6320,8 +6369,8 @@ msgstr "Exportați datele mele"
 msgid "Export my profile data"
 msgstr "Exportați datele profilului meu"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:98
-#: src/screens/Settings/ContentAndMediaSettings.tsx:101
+#: src/screens/Settings/ContentAndMediaSettings.tsx:127
+#: src/screens/Settings/ContentAndMediaSettings.tsx:130
 msgid "External media"
 msgstr "Conținut media extern"
 
@@ -6335,7 +6384,7 @@ msgstr "Conținut media extern"
 msgid "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
 msgstr "Conținut media extern poate permite website-urilor să colecteze informații despre dvs. și dispozitivul dvs. Nicio informație nu este trimisă sau solicitată până nu apăsați butonul „redare”."
 
-#: src/Navigation.tsx:472
+#: src/Navigation.tsx:473
 #: src/screens/Settings/ExternalMediaPreferences.tsx:35
 msgid "External Media Preferences"
 msgstr "Preferințe conținut media extern"
@@ -6718,7 +6767,7 @@ msgctxt "tooltip"
 msgid "Favorite"
 msgstr "Apreciere"
 
-#: src/Navigation.tsx:504
+#: src/Navigation.tsx:505
 msgid "Feature Gate Settings"
 msgstr ""
 
@@ -6733,7 +6782,7 @@ msgstr ""
 msgid "Featured apps"
 msgstr "Aplicații recomandate"
 
-#: src/Navigation.tsx:383
+#: src/Navigation.tsx:384
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:51
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:86
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:52
@@ -6802,7 +6851,7 @@ msgctxt "toast"
 msgid "Feedback sent to feed operator"
 msgstr "Feedback trimis operatorului fluxului"
 
-#: src/Navigation.tsx:715
+#: src/Navigation.tsx:716
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:13
 #: src/screens/SavedFeeds.tsx:116
 #: src/screens/SavedFeeds.tsx:314
@@ -6884,9 +6933,18 @@ msgctxt "search"
 msgid "Filters"
 msgstr "Filtre"
 
+#: src/features/polls/PollCard.tsx:157
+msgid "Final results"
+msgstr ""
+
 #: src/screens/Onboarding/StepFinished/index.tsx:341
 msgid "Finalizing"
 msgstr "Se finalizează"
+
+#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:83
+msgctxt "edit posts announcement"
+msgid "Finally"
+msgstr ""
 
 #: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:146
 msgid "Finally!"
@@ -6916,8 +6974,8 @@ msgstr "Găsiți conturi de urmărit"
 msgid "Find and invite friends"
 msgstr "Găsire și invitare prieteni"
 
-#: src/Navigation.tsx:616
-#: src/Navigation.tsx:757
+#: src/Navigation.tsx:617
+#: src/Navigation.tsx:758
 msgid "Find Contacts"
 msgstr "Găsire contacte"
 
@@ -7112,7 +7170,7 @@ msgid "Followers can join"
 msgstr "Urmăritorii se pot alătura"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:315
+#: src/Navigation.tsx:316
 msgid "Followers of @{0} that you know"
 msgstr "Urmăritori ai lui @{0} pe care îi știți"
 
@@ -7159,12 +7217,12 @@ msgstr "Urmăriți pe {handle}"
 msgid "Following {name}"
 msgstr "Urmăresc pe {name}"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:90
-#: src/screens/Settings/ContentAndMediaSettings.tsx:93
+#: src/screens/Settings/ContentAndMediaSettings.tsx:119
+#: src/screens/Settings/ContentAndMediaSettings.tsx:122
 msgid "Following feed preferences"
 msgstr "Preferințe flux Urmăriți"
 
-#: src/Navigation.tsx:459
+#: src/Navigation.tsx:460
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
 msgstr "Preferințe flux urmăriți"
@@ -7447,6 +7505,10 @@ msgstr "Primiți notificări când cineva postează"
 msgid "Get started"
 msgstr "Începeți"
 
+#: src/features/appQrCard/index.tsx:203
+msgid "Get the Bluesky app"
+msgstr ""
+
 #: src/components/MediaPreview.tsx:188
 #: src/components/Post/Embed/VideoEmbed/GifPresentationControls.tsx:93
 #: src/features/postImage/components/StoryImage.tsx:904
@@ -7470,7 +7532,7 @@ msgstr "Glorificarea violenței"
 #: src/components/Layout/Header/index.tsx:146
 #: src/components/moderation/ScreenHider.tsx:158
 #: src/components/moderation/ScreenHider.tsx:169
-#: src/features/postImage/PostImageScreen.tsx:306
+#: src/features/postImage/PostImageScreen.tsx:298
 #: src/screens/Login/components/AuthLayout/Header/index.tsx:113
 #: src/screens/Login/components/ConfirmHostingProviderDialog.tsx:160
 #: src/screens/Login/components/ConfirmHostingProviderDialog.tsx:163
@@ -7587,6 +7649,8 @@ msgstr "Intrarea în direct este momentan dezactivată pentru contul dvs."
 
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:80
 #: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:86
+#: src/screens/PostThread/components/PostViewCount.tsx:144
+#: src/screens/PostThread/components/PostViewCount.tsx:149
 #: src/screens/Profile/components/GermButton.tsx:292
 #: src/screens/Profile/components/GermButton.tsx:297
 msgid "Got it"
@@ -7637,7 +7701,7 @@ msgctxt "toast"
 msgid "Group chat name updated"
 msgstr "Numele conversației de grup a fost actualizat"
 
-#: src/Navigation.tsx:684
+#: src/Navigation.tsx:685
 #: src/screens/Messages/ConversationSettings/index.tsx:111
 msgid "Group chat settings"
 msgstr "Setări conversație în grup"
@@ -7735,11 +7799,11 @@ msgstr "Activități dăunătoare sau cu risc ridicat"
 msgid "Harming or endangering minors"
 msgstr "Exploatarea minorilor sau punerea lor în pericol"
 
-#: src/Navigation.tsx:668
+#: src/Navigation.tsx:669
 msgid "Hashtag"
 msgstr "Hashtag"
 
-#: src/components/RichTextTag.tsx:53
+#: src/components/RichTextTag.tsx:57
 msgid "Hashtag {tag}"
 msgstr "Hashtag {tag}"
 
@@ -7812,7 +7876,7 @@ msgstr "Postare ascunsă"
 #: src/components/moderation/ContentHider.tsx:319
 #: src/components/moderation/LabelPreference.tsx:143
 #: src/components/moderation/PostHider.tsx:137
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:861
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:871
 #: src/lib/moderation/useLabelBehaviorDescription.ts:18
 #: src/lib/moderation/useLabelBehaviorDescription.ts:23
 #: src/lib/moderation/useLabelBehaviorDescription.ts:28
@@ -7836,18 +7900,18 @@ msgstr "Ascundere liste"
 msgid "Hide password"
 msgstr "Ascundere parolă"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:701
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:704
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:711
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:714
 msgid "Hide post for me"
 msgstr "Ascundere postare pentru mine"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:715
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:725
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:735
 msgid "Hide reply for everyone"
 msgstr "Ascundere răspuns pentru toată lumea"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:701
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:704
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:711
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:714
 msgid "Hide reply for me"
 msgstr "Ascundere răspuns pentru mine"
 
@@ -7860,19 +7924,19 @@ msgstr "Ascundeți repostările în fluxuri"
 msgid "Hide this card"
 msgstr "Ascundeți acest card"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:858
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:868
 msgid "Hide this post?"
 msgstr "Ascundeți această postare?"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:858
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:895
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:868
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:905
 msgid "Hide this reply?"
 msgstr "Ascundeți acest răspuns?"
 
 #: src/components/Post/Translated/index.tsx:213
 #: src/components/Post/Translated/index.tsx:347
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:578
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:580
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:588
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:590
 msgid "Hide translation"
 msgstr "Ascundere traducere"
 
@@ -7942,8 +8006,8 @@ msgstr "Hmmmm, nu am putut încărca acest serviciu de moderare."
 msgid "Hold up! We’re gradually giving access to video, and you’re still waiting in line. Check back soon!"
 msgstr "Stați așa! Oferim acces la videoclipuri treptat și încă sunteți pe lista de așteptare. Verificați din nou în curând!"
 
-#: src/Navigation.tsx:1049
-#: src/Navigation.tsx:1070
+#: src/Navigation.tsx:1050
+#: src/Navigation.tsx:1071
 #: src/view/shell/bottom-bar/BottomBar.tsx:200
 #: src/view/shell/desktop/LeftNav.tsx:729
 #: src/view/shell/Drawer.tsx:503
@@ -8042,11 +8106,15 @@ msgstr "Dacă ștergeți această listă, nu o veți putea recupera."
 msgid "If you have your own domain, you can use that as your handle. This lets you self-verify your identity. <0>Learn more here.</0>"
 msgstr "Dacă aveți propriul domeniu, îl puteți folosi ca identificator. Acest lucru vă permite să vă verificați identitatea automat. <0>Aflați mai multe aici.</0>"
 
+#: src/screens/PostThread/components/PostViewCount.tsx:113
+msgid "If you like, you can disable view counts below. You can re-enable them at any time from your <0>Content and media</0> settings."
+msgstr ""
+
 #: src/components/dialogs/EmailDialog/screens/Verify.tsx:282
 msgid "If you need to update your email, <0>click here</0>."
 msgstr "Dacă trebuie să vă actualizați adresa de e-mail, <0>faceți clic aici</0>."
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:851
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:861
 msgid "If you remove this post, you won't be able to recover it."
 msgstr "Dacă eliminați această postare, nu o veți putea recupera."
 
@@ -8133,7 +8201,7 @@ msgstr "Opțiuni imagine"
 msgid "Image saved"
 msgstr "Imagine salvată"
 
-#: src/features/postImage/PostImageScreen.tsx:294
+#: src/features/postImage/PostImageScreen.tsx:286
 msgid "Image saved to your photos"
 msgstr "Imagine salvată în fotografiile dvs."
 
@@ -8289,12 +8357,12 @@ msgstr "Incrementare contor"
 msgid "Input new password"
 msgstr "Introduceți parola nouă"
 
-#: src/features/postImage/PostImageScreen.tsx:245
+#: src/features/postImage/PostImageScreen.tsx:237
 msgid "Instagram isn’t installed"
 msgstr "Instagram nu este instalat"
 
 #. Title of the screen that shares a post to Instagram Stories
-#: src/features/postImage/PostImageScreen.tsx:320
+#: src/features/postImage/PostImageScreen.tsx:312
 msgid "Instagram Story"
 msgstr "Poveste Instagram"
 
@@ -8334,6 +8402,10 @@ msgstr "Vă prezentăm schițe"
 #: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:56
 msgid "Introducing finding friends via contacts"
 msgstr "Vă prezentăm găsirea prietenilor prin intermediul contactelor"
+
+#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:45
+msgid "Introducing post editing"
+msgstr ""
 
 #: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:38
 msgid "Introducing saved posts AKA bookmarks"
@@ -8555,8 +8627,8 @@ msgstr "Etichetă aplicată"
 msgid "Label removed"
 msgstr "Etichetă eliminată"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:656
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:658
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:666
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:668
 msgid "Label reply for algo"
 msgstr "Etichetare răspuns pentru algoritm"
 
@@ -8617,11 +8689,11 @@ msgstr "Cadru peisaj"
 msgid "Language"
 msgstr "Limbă"
 
-#: src/screens/Post/PostEditHistory.tsx:191
+#: src/screens/Post/PostEditHistory.tsx:230
 msgid "Language changed"
 msgstr ""
 
-#: src/Navigation.tsx:288
+#: src/Navigation.tsx:289
 msgid "Language Settings"
 msgstr "Setări limbă"
 
@@ -8800,6 +8872,10 @@ msgstr "Ați părăsit conversația de grup."
 msgid "left to go."
 msgstr "rămas de făcut."
 
+#: src/features/polls/PollCard.tsx:196
+msgid "Less than an hour left"
+msgstr ""
+
 #: src/components/StarterPack/ProfileStarterPacks.tsx:352
 msgid "Let me choose"
 msgstr "Doresc să aleg"
@@ -8866,8 +8942,8 @@ msgstr "Apreciați acest flux"
 msgid "Like this labeler"
 msgstr "Apreciați acest etichetator"
 
-#: src/Navigation.tsx:388
-#: src/Navigation.tsx:393
+#: src/Navigation.tsx:389
+#: src/Navigation.tsx:394
 msgid "Liked by"
 msgstr "Apreciat de"
 
@@ -8972,7 +9048,7 @@ msgstr "Linkurile apar sub formă de butoane sub biografia dvs. Linkurile către
 msgid "Links to these sites show as a green support button."
 msgstr "Link-urile către aceste site-uri apar ca un buton verde de susținere."
 
-#: src/Navigation.tsx:321
+#: src/Navigation.tsx:322
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:50
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:91
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:50
@@ -9076,7 +9152,7 @@ msgctxt "toast"
 msgid "List unmuted"
 msgstr "Listă dezamuțită"
 
-#: src/Navigation.tsx:222
+#: src/Navigation.tsx:223
 #: src/view/screens/Lists.tsx:60
 #: src/view/screens/Profile.tsx:287
 #: src/view/screens/Profile.tsx:295
@@ -9265,7 +9341,7 @@ msgstr "Blocați această conversație de grup"
 msgid "Locked"
 msgstr "Blocat"
 
-#: src/Navigation.tsx:418
+#: src/Navigation.tsx:419
 msgid "Log"
 msgstr "Jurnal"
 
@@ -9273,17 +9349,17 @@ msgstr "Jurnal"
 msgid "Logged out"
 msgstr "Deconectat"
 
-#: src/view/shell/desktop/RightNav.tsx:131
+#: src/view/shell/desktop/RightNav.tsx:151
 msgid "Logo by @sawaratsuki.bsky.social"
 msgstr "Logo de @sawaratsuki.bsky.social"
 
-#: src/view/shell/desktop/RightNav.tsx:128
+#: src/view/shell/desktop/RightNav.tsx:148
 #: src/view/shell/Drawer.tsx:831
 msgid "Logo by <0>@sawaratsuki.bsky.social</0>"
 msgstr "Logo de <0>@sawaratsuki.bsky.social</0>"
 
 #. placeholder {0}: isCashtag ? tag : `#${tag}`
-#: src/components/RichTextTag.tsx:55
+#: src/components/RichTextTag.tsx:59
 msgid "Long press to open tag menu for {0}"
 msgstr "Apăsați lung pentru a deschide meniul de etichete pentru {0}"
 
@@ -9340,8 +9416,8 @@ msgstr "Faceți panoul mai lat"
 msgid "Make wide"
 msgstr "Faceți mai lat"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:74
-#: src/screens/Settings/ContentAndMediaSettings.tsx:77
+#: src/screens/Settings/ContentAndMediaSettings.tsx:103
+#: src/screens/Settings/ContentAndMediaSettings.tsx:106
 msgid "Manage saved feeds"
 msgstr "Gestionați fluxurile salvate"
 
@@ -9551,7 +9627,7 @@ msgstr "Opțiuni mesaj"
 
 #. Share target that opens the iPhone’s Messages app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:185
-#: src/Navigation.tsx:1064
+#: src/Navigation.tsx:1065
 msgid "Messages"
 msgstr "Mesaje"
 
@@ -9573,7 +9649,7 @@ msgstr "Hărțuire minoră sau bullying"
 msgid "Miscellaneous"
 msgstr ""
 
-#: src/Navigation.tsx:488
+#: src/Navigation.tsx:489
 msgid "Miscellaneous Settings"
 msgstr ""
 
@@ -9589,11 +9665,11 @@ msgstr "Conținut media lipsă"
 msgid "Mixed content and sizes"
 msgstr "Conținut și dimensiuni mixte"
 
-#: src/Navigation.tsx:237
+#: src/Navigation.tsx:238
 msgid "Mod inbox settings"
 msgstr "Setări inbox moderare"
 
-#: src/Navigation.tsx:227
+#: src/Navigation.tsx:228
 #: src/screens/Moderation/index.tsx:102
 msgid "Moderation"
 msgstr "Moderare"
@@ -9602,7 +9678,7 @@ msgstr "Moderare"
 msgid "Moderation details"
 msgstr "Detalii moderare"
 
-#: src/Navigation.tsx:232
+#: src/Navigation.tsx:233
 #: src/screens/Moderation/index.tsx:299
 #: src/screens/ModerationInbox/index.tsx:109
 msgid "Moderation inbox"
@@ -9643,7 +9719,7 @@ msgstr "Listă de moderare actualizată"
 msgid "Moderation lists"
 msgstr "Liste de moderare"
 
-#: src/Navigation.tsx:252
+#: src/Navigation.tsx:253
 #: src/view/screens/ModerationModlists.tsx:60
 msgid "Moderation Lists"
 msgstr "Liste de moderare"
@@ -9657,7 +9733,7 @@ msgstr "Notificare de moderare"
 msgid "moderation settings"
 msgstr "setări de moderare"
 
-#: src/Navigation.tsx:403
+#: src/Navigation.tsx:404
 msgid "Moderation states"
 msgstr "Stări moderare"
 
@@ -9737,13 +9813,13 @@ msgid "Mute"
 msgstr "Dezactivare sunet"
 
 #. placeholder {0}: isCashtag ? tag : `#${tag}`
-#: src/components/RichTextTag.tsx:154
-#: src/components/RichTextTag.tsx:170
+#: src/components/RichTextTag.tsx:188
+#: src/components/RichTextTag.tsx:204
 msgid "Mute {0}"
 msgstr "Amuțiți {0}"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:780
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:786
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:790
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:796
 #: src/view/com/profile/ProfileMenu.tsx:512
 #: src/view/com/profile/ProfileMenu.tsx:519
 msgid "Mute account"
@@ -9799,13 +9875,13 @@ msgstr "Amuțiți acest cuvânt doar în etichete"
 msgid "Mute this word until you unmute it"
 msgstr "Amuțiți acest cuvânt până îl dezamuțiți"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:671
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:674
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:681
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:684
 msgid "Mute thread"
 msgstr "Amuțire fir"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:684
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:686
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:694
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:696
 msgid "Mute words & tags"
 msgstr "Amuțire cuvinte & etichete"
 
@@ -9817,7 +9893,7 @@ msgstr "Amuțită"
 msgid "Muted accounts"
 msgstr "Conturi amuțite"
 
-#: src/Navigation.tsx:257
+#: src/Navigation.tsx:258
 #: src/view/screens/ModerationMutedAccounts.tsx:107
 msgid "Muted Accounts"
 msgstr "Conturi Amuțite"
@@ -9871,7 +9947,7 @@ msgstr "Nume"
 msgid "Native tailors"
 msgstr ""
 
-#: src/Navigation.tsx:536
+#: src/Navigation.tsx:537
 #: src/screens/Settings/ViewTailorSettings/index.tsx:131
 #: src/screens/Settings/ViewTailorSettings/NativeExclusives.tsx:29
 msgid "Native Tailors"
@@ -10127,8 +10203,8 @@ msgstr "Imaginea următoare"
 #. Story background option: a starry night sky
 #. Story background option: a starry night sky
 #: src/features/inviteFriends/components/ThemePicker.tsx:33
-#: src/features/postImage/PostImageScreen.tsx:494
-#: src/features/postImage/PostImageScreen.tsx:500
+#: src/features/postImage/PostImageScreen.tsx:469
+#: src/features/postImage/PostImageScreen.tsx:475
 msgid "Night"
 msgstr "Noapte"
 
@@ -10305,6 +10381,10 @@ msgstr "Nimeni în afară de autor nu poate cita această postare."
 msgid "No one can send messages"
 msgstr "Nimeni nu poate trimite mesaje"
 
+#: src/features/polls/PollCard.tsx:178
+msgid "No one will be able to vote once it’s closed. Everyone will be able to see the final results."
+msgstr ""
+
 #: src/screens/Search/components/AdvancedSearchDialog/RepliesDropdown.tsx:22
 #: src/screens/Search/components/AdvancedSearchDialog/RepliesDropdown.tsx:27
 msgid "No post filter"
@@ -10475,7 +10555,7 @@ msgstr "Indisponibil pe această platformă."
 msgid "Not followed by anyone you’re following"
 msgstr "Nu este urmărit de cineva pe care urmăriți"
 
-#: src/Navigation.tsx:207
+#: src/Navigation.tsx:208
 #: src/view/screens/Profile.tsx:158
 msgid "Not Found"
 msgstr "Nu a fost găsit"
@@ -10504,14 +10584,14 @@ msgstr "Nimic aici încă. Reveniți în curând."
 msgid "Nothing saved yet"
 msgstr "Nimic salvat încă"
 
-#: src/Navigation.tsx:247
+#: src/Navigation.tsx:248
 #: src/screens/ModerationInbox/Notice.tsx:130
 msgid "Notice"
 msgstr "Observație"
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:72
-#: src/Navigation.tsx:623
-#: src/Navigation.tsx:710
+#: src/Navigation.tsx:624
+#: src/Navigation.tsx:711
 #: src/screens/Notifications/index.tsx:666
 msgid "Notification settings"
 msgstr "Setări pentru notificări"
@@ -10525,8 +10605,8 @@ msgstr "Setări pentru notificări"
 msgid "Notification sounds"
 msgstr "Sunete notificare"
 
-#: src/Navigation.tsx:705
-#: src/Navigation.tsx:1059
+#: src/Navigation.tsx:706
+#: src/Navigation.tsx:1060
 #: src/screens/Messages/Settings.tsx:255
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:660
@@ -10547,7 +10627,7 @@ msgstr "acum"
 msgid "NSFW Account Labels"
 msgstr ""
 
-#: src/Navigation.tsx:544
+#: src/Navigation.tsx:545
 msgid "NSFW Label Settings"
 msgstr ""
 
@@ -10601,7 +10681,7 @@ msgstr "OK"
 #: src/components/dms/MessageItem.tsx:758
 #: src/components/PetAccountAlert.tsx:52
 #: src/components/PetAccountAlert.tsx:57
-#: src/features/editPost/EditPostComposer.tsx:425
+#: src/features/editPost/EditPostComposer.tsx:467
 #: src/screens/Login/PasswordUpdatedForm.tsx:35
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:784
 msgid "Okay"
@@ -10900,8 +10980,8 @@ msgstr ""
 msgid "Open in Bluesky button"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:588
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:594
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:598
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:604
 msgid "Open in Google Translate"
 msgstr "Deschidere în Google Translate"
 
@@ -11067,7 +11147,7 @@ msgstr "Deschide o listă de persoane și conversații cărora să le fie trimis
 msgid "Opens additional details for a debug entry"
 msgstr "Deschide detalii suplimentare pentru o intrare de depanare"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:45
+#: src/view/com/composer/videos/SubtitleDialog.tsx:46
 msgid "Opens alt text dialog"
 msgstr "Deschide dialogul de text alternativ"
 
@@ -11075,7 +11155,7 @@ msgstr "Deschide dialogul de text alternativ"
 msgid "Opens camera on device"
 msgstr "Deschide camera pe dispozitiv"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:44
+#: src/view/com/composer/videos/SubtitleDialog.tsx:45
 msgid "Opens captions and alt text dialog"
 msgstr "Deschide dialogul pentru subtitrări și text alternativ"
 
@@ -11163,6 +11243,10 @@ msgstr "Deschideți această schiță în compozitor"
 msgid "Opens this profile"
 msgstr "Deschide acest profil"
 
+#: src/screens/Post/PostEditHistory.tsx:70
+msgid "Opens your beta features settings"
+msgstr ""
+
 #: src/screens/StarterPack/StarterPackScreen.tsx:828
 msgid "Opt out"
 msgstr "Excludeți-mă"
@@ -11211,7 +11295,7 @@ msgstr "Sau, continuați cu un alt cont."
 msgid "Or, sign in to one of your other accounts."
 msgstr "Sau, conectați-vă la unul dintre celelalte conturi ale dvs."
 
-#: src/screens/Post/PostEditHistory.tsx:77
+#: src/screens/Post/PostEditHistory.tsx:96
 #: src/screens/Settings/MiscellaneousSettings.tsx:118
 msgid "Original"
 msgstr ""
@@ -11384,12 +11468,12 @@ msgid "People {ownerName} follows can request to join"
 msgstr "Persoanele urmărite de {ownerName} pot solicita să se alăture"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:308
+#: src/Navigation.tsx:309
 msgid "People followed by @{0}"
 msgstr "Persoane urmărite de @{0}"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:301
+#: src/Navigation.tsx:302
 msgid "People following @{0}"
 msgstr "Persoane care urmăresc @{0}"
 
@@ -11458,7 +11542,7 @@ msgstr ""
 msgid "Pet label"
 msgstr ""
 
-#: src/Navigation.tsx:592
+#: src/Navigation.tsx:593
 #: src/screens/Settings/PetLabelSettings.tsx:96
 msgid "Pet Label"
 msgstr ""
@@ -11525,8 +11609,8 @@ msgstr "Fixare la acasă"
 msgid "Pin to Home"
 msgstr "Fixare la Acasă"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:547
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:552
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:557
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:562
 msgid "Pin to your profile"
 msgstr "Fixați la profilul dvs."
 
@@ -11762,6 +11846,10 @@ msgstr "Vă rugăm să vă scrieți mesajul mai jos:"
 msgid "Politics"
 msgstr "Politică"
 
+#: src/features/polls/PollCard.tsx:75
+msgid "Poll options"
+msgstr ""
+
 #. Recommendation reason: this content is popular across the Atmosphere, the ecosystem of apps built on the AT Protocol.
 #: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:110
 msgid "Popular in the Atmosphere"
@@ -11841,11 +11929,11 @@ msgstr "Postare de {authorName}"
 #. placeholder {0}: author.handle
 #. placeholder {0}: route.params.name
 #: src/lib/hooks/useSetPostTitle.ts:15
-#: src/Navigation.tsx:334
-#: src/Navigation.tsx:356
-#: src/Navigation.tsx:363
-#: src/Navigation.tsx:370
-#: src/Navigation.tsx:377
+#: src/Navigation.tsx:335
+#: src/Navigation.tsx:357
+#: src/Navigation.tsx:364
+#: src/Navigation.tsx:371
+#: src/Navigation.tsx:378
 msgid "Post by @{0}"
 msgstr "Postare de @{0}"
 
@@ -11885,7 +11973,7 @@ msgstr "Postare ascunsă de dvs."
 msgid "Post impressions"
 msgstr ""
 
-#: src/Navigation.tsx:520
+#: src/Navigation.tsx:521
 #: src/screens/Settings/ViewTailorSettings/index.tsx:112
 #: src/screens/Settings/ViewTailorSettings/PostImpressions.tsx:135
 msgid "Post Impressions"
@@ -11895,7 +11983,7 @@ msgstr ""
 msgid "Post interaction settings"
 msgstr "Setări interacțiune postare"
 
-#: src/Navigation.tsx:268
+#: src/Navigation.tsx:269
 #: src/screens/ModerationInteractionSettings/index.tsx:36
 msgid "Post Interaction Settings"
 msgstr "Setări de interacțiune postare"
@@ -11910,7 +11998,7 @@ msgstr "Selectare limbă postare"
 msgid "Post link"
 msgstr "Postați linkul"
 
-#: src/screens/Post/PostEditHistory.tsx:65
+#: src/screens/Post/PostEditHistory.tsx:84
 #: src/screens/PostThread/components/ThreadError.tsx:33
 #: src/screens/PostThread/components/ThreadItemPostTombstone.tsx:25
 msgid "Post not found"
@@ -11939,6 +12027,10 @@ msgctxt "toast"
 msgid "Post unpinned"
 msgstr "Fixarea postării a fost anulată"
 
+#: src/screens/PostThread/components/PostViewCount.tsx:105
+msgid "Post view count"
+msgstr ""
+
 #. Name for a feature flag
 #: src/analytics/features/index.ts:148
 msgid "Post view counts"
@@ -11946,6 +12038,10 @@ msgstr "Număr de vizualizări ale postării"
 
 #: src/components/Post/Embed/index.tsx:442
 msgid "Post was edited after being quoted"
+msgstr ""
+
+#: src/components/RichTextTag.tsx:61
+msgid "Post with {display}"
 msgstr ""
 
 #. Shown in place of the text of a post that has no text, only images, video, a link or a quoted post
@@ -12034,7 +12130,7 @@ msgstr "Contestație anterioară respinsă"
 msgid "Previous appeal resolved"
 msgstr "Contestație anterioară soluționată"
 
-#: src/screens/Post/PostEditHistory.tsx:81
+#: src/screens/Post/PostEditHistory.tsx:100
 msgid "Previous edit"
 msgstr ""
 
@@ -12047,8 +12143,8 @@ msgstr "Imaginea anterioară"
 msgid "Primary language"
 msgstr "Limba principală"
 
-#: src/view/shell/desktop/RightNav.tsx:109
-#: src/view/shell/desktop/RightNav.tsx:110
+#: src/view/shell/desktop/RightNav.tsx:129
+#: src/view/shell/desktop/RightNav.tsx:130
 msgid "Privacy"
 msgstr "Confidențialitate"
 
@@ -12057,8 +12153,8 @@ msgstr "Confidențialitate"
 msgid "Privacy and security"
 msgstr "Confidențialitate și securitate"
 
-#: src/Navigation.tsx:600
-#: src/Navigation.tsx:608
+#: src/Navigation.tsx:601
+#: src/Navigation.tsx:609
 #: src/screens/Settings/ActivityPrivacySettings.tsx:41
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:47
 msgid "Privacy and Security"
@@ -12071,7 +12167,7 @@ msgstr "Setări de confidențialitate și securitate"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:37
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:104
-#: src/Navigation.tsx:428
+#: src/Navigation.tsx:429
 #: src/screens/Settings/AboutSettings.tsx:126
 #: src/screens/Settings/AboutSettings.tsx:129
 #: src/view/screens/PrivacyPolicy.tsx:26
@@ -12146,7 +12242,7 @@ msgstr "Profilul nu a fost găsit"
 msgid "Profile statistics"
 msgstr ""
 
-#: src/Navigation.tsx:528
+#: src/Navigation.tsx:529
 #: src/screens/Settings/ViewTailorSettings/index.tsx:121
 #: src/screens/Settings/ViewTailorSettings/ProfileStatistics.tsx:134
 msgid "Profile Statistics"
@@ -12238,6 +12334,10 @@ msgstr "Cod QR copiat în clipboard!"
 msgid "QR code has been downloaded!"
 msgstr "Codul QR a fost descărcat!"
 
+#: src/features/appQrCard/index.tsx:209
+msgid "QR code linking to this page in the Bluesky app"
+msgstr ""
+
 #: src/components/StarterPack/QrCodeDialog.tsx:116
 #: src/features/inviteFriends/InviteFriendsDialogInner.tsx:112
 msgid "QR code saved to your camera roll!"
@@ -12287,8 +12387,8 @@ msgstr "Limita ratei a fost depășită – ați încercat să vă modificați i
 msgid "Rate limit exceeded. Please try again later."
 msgstr "Limită de solicitări depășită. Vă rugăm încercați din nou mai târziu."
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:740
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:750
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:760
 msgid "Re-attach quote"
 msgstr "Reatașați citatul"
 
@@ -12571,7 +12671,7 @@ msgstr "Eliminare avatar"
 msgid "Remove Banner"
 msgstr "Eliminare banner"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:286
+#: src/view/com/composer/videos/SubtitleDialog.tsx:304
 msgid "Remove caption file"
 msgstr "Eliminare fișier subtitrare"
 
@@ -12989,8 +13089,8 @@ msgstr "Raportare mesaj"
 msgid "Report photo"
 msgstr "Raportați fotografia"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:806
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:808
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:816
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:818
 msgid "Report post"
 msgstr "Raportare postare"
 
@@ -13192,7 +13292,7 @@ msgstr "Solicitat"
 msgid "Requests"
 msgstr "Cereri"
 
-#: src/Navigation.tsx:689
+#: src/Navigation.tsx:690
 #: src/screens/Messages/JoinRequests.tsx:57
 #: src/screens/Messages/JoinRequests.tsx:429
 msgid "Requests to join"
@@ -13424,12 +13524,12 @@ msgstr "GIF-uri triste"
 #: src/screens/SavedFeeds.tsx:130
 #: src/screens/SavedFeeds.tsx:328
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:269
-#: src/view/com/composer/GifAltText.tsx:219
-#: src/view/com/composer/GifAltText.tsx:228
+#: src/view/com/composer/GifAltText.tsx:235
+#: src/view/com/composer/GifAltText.tsx:244
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:63
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:76
-#: src/view/com/composer/photos/ImageAltTextDialog.tsx:153
-#: src/view/com/composer/photos/ImageAltTextDialog.tsx:163
+#: src/view/com/composer/photos/ImageAltTextDialog.tsx:171
+#: src/view/com/composer/photos/ImageAltTextDialog.tsx:181
 msgid "Save"
 msgstr "Salvare"
 
@@ -13470,7 +13570,7 @@ msgstr "Salvare schiță"
 msgid "Save draft?"
 msgstr "Salvați schița?"
 
-#: src/features/editPost/EditPostComposer.tsx:284
+#: src/features/editPost/EditPostComposer.tsx:326
 msgid "Save edited post"
 msgstr ""
 
@@ -13491,7 +13591,7 @@ msgstr "Salvați noul identificator"
 msgid "Save QR code"
 msgstr "Salvați codul QR"
 
-#: src/features/postImage/PostImageScreen.tsx:332
+#: src/features/postImage/PostImageScreen.tsx:324
 msgid "Save the image to your photos"
 msgstr "Salvați imaginea în fotografiile dvs."
 
@@ -13538,7 +13638,7 @@ msgid "Saved Feeds"
 msgstr "Fluxuri salvate"
 
 #: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:145
-#: src/Navigation.tsx:749
+#: src/Navigation.tsx:750
 #: src/screens/Bookmarks.tsx:61
 msgid "Saved Posts"
 msgstr "Postări salvate"
@@ -13582,9 +13682,13 @@ msgstr "Scanare"
 
 #: src/features/inviteFriends/InviteScannerScreen.tsx:86
 #: src/features/inviteFriends/InviteScannerScreen.web.tsx:23
-#: src/Navigation.tsx:408
+#: src/Navigation.tsx:409
 msgid "Scan QR code"
 msgstr "Scanare cod QR"
+
+#: src/features/appQrCard/index.tsx:210
+msgid "Scan with your phone camera to open this page on your phone"
+msgstr ""
 
 #. placeholder {0}: i18n.date(new Date(enforcement.expiresAt), { dateStyle: 'medium', timeStyle: 'short', })
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:132
@@ -13628,7 +13732,7 @@ msgstr "Căutare"
 
 #. placeholder {0}: profile.handle
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:327
+#: src/Navigation.tsx:328
 #: src/screens/Profile/ProfileSearch.tsx:37
 msgid "Search @{0}'s posts"
 msgstr "Căutați în postările lui @{0}"
@@ -13738,28 +13842,28 @@ msgid "Security step required"
 msgstr "Pas de securitate necesar"
 
 #. placeholder {0}: isCashtag ? tag : `#${tag}`
-#: src/components/RichTextTag.tsx:114
+#: src/components/RichTextTag.tsx:120
 msgid "See {0} posts"
 msgstr "Vedeți {0} postări"
 
 #. placeholder {0}: isCashtag ? tag : `#${tag}`
-#: src/components/RichTextTag.tsx:131
+#: src/components/RichTextTag.tsx:137
 msgid "See {0} posts by user"
 msgstr "Vedeți {0} postări de la utilizator"
 
-#: src/components/RichTextTag.tsx:122
+#: src/components/RichTextTag.tsx:128
 msgid "See {tag} posts"
 msgstr "Vedeți postările {tag}"
 
-#: src/components/RichTextTag.tsx:140
+#: src/components/RichTextTag.tsx:146
 msgid "See {tag} posts by user"
 msgstr "Vedeți postările {tag} de la utilizator"
 
-#: src/components/RichTextTag.tsx:124
+#: src/components/RichTextTag.tsx:130
 msgid "See #{tag} posts"
 msgstr "Vedeți postările #{tag}"
 
-#: src/components/RichTextTag.tsx:142
+#: src/components/RichTextTag.tsx:148
 msgid "See #{tag} posts by user"
 msgstr "Vedeți postările #{tag} de la utilizator"
 
@@ -13794,6 +13898,13 @@ msgstr "Vedeți conturile sugerate"
 #: src/screens/SavedFeeds.tsx:420
 msgid "See this guide"
 msgstr "Vedeți acest ghid"
+
+#: src/screens/PostThread/components/PostViewCount.tsx:130
+#: src/screens/PostThread/components/PostViewCount.tsx:136
+#: src/screens/Settings/ContentAndMediaSettings.tsx:147
+#: src/screens/Settings/ContentAndMediaSettings.tsx:154
+msgid "See view counts on your posts"
+msgstr ""
 
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/Scrubber.tsx:196
 msgid "Seek slider. Use the arrow keys to seek forwards and backwards, and space to play/pause"
@@ -13925,7 +14036,7 @@ msgstr "Selectați pentru cât timp amuțiți acest cuvânt."
 msgid "Select language"
 msgstr "Selectați limba"
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:273
+#: src/view/com/composer/videos/SubtitleDialog.tsx:291
 msgid "Select language..."
 msgstr "Selectare limbă..."
 
@@ -14117,7 +14228,7 @@ msgstr "Setați manual furnizorul de găzduire"
 msgid "Sets email for password reset"
 msgstr "Setează e-mailul pentru resetarea parolei"
 
-#: src/Navigation.tsx:283
+#: src/Navigation.tsx:284
 #: src/screens/Settings/Settings.tsx:116
 #: src/view/shell/desktop/LeftNav.tsx:820
 #: src/view/shell/Drawer.tsx:703
@@ -14198,7 +14309,7 @@ msgstr "Sugestiv Sexual"
 #: src/components/Post/Embed/ImageContextMenu.tsx:74
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:159
 #: src/components/StarterPack/QrCodeDialog.tsx:192
-#: src/features/postImage/PostImageScreen.tsx:530
+#: src/features/postImage/PostImageScreen.tsx:505
 #: src/screens/Hashtag.tsx:132
 #: src/screens/Messages/components/InviteLinkDialog.tsx:413
 #: src/screens/Messages/components/InviteLinkDialog.tsx:424
@@ -14216,8 +14327,8 @@ msgid "Share anyway"
 msgstr "Partajați oricum"
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:140
-#: src/features/postImage/PostImageScreen.tsx:325
-#: src/Navigation.tsx:341
+#: src/features/postImage/PostImageScreen.tsx:317
+#: src/Navigation.tsx:342
 msgid "Share as image"
 msgstr "Partajare ca imagine"
 
@@ -14285,7 +14396,7 @@ msgstr "Partajare profil"
 msgid "Share QR code"
 msgstr "Partajați codul QR"
 
-#: src/features/postImage/PostImageScreen.tsx:523
+#: src/features/postImage/PostImageScreen.tsx:498
 msgid "Share the image"
 msgstr "Partajați imaginea"
 
@@ -14310,7 +14421,7 @@ msgstr "Partajați acest pachet de pornire și ajutați oamenii să se alăture 
 msgid "Share to {label}"
 msgstr "Partajați către {label}"
 
-#: src/features/postImage/PostImageScreen.tsx:517
+#: src/features/postImage/PostImageScreen.tsx:492
 msgid "Share to Instagram"
 msgstr "Partajați pe Instagram"
 
@@ -14318,7 +14429,7 @@ msgstr "Partajați pe Instagram"
 msgid "Share to Instagram Story"
 msgstr "Partajați ca Poveste Instagram"
 
-#: src/features/postImage/PostImageScreen.tsx:510
+#: src/features/postImage/PostImageScreen.tsx:485
 msgid "Share to your Instagram Story"
 msgstr "Partajați în Povestea dvs. de pe Instagram"
 
@@ -14342,7 +14453,7 @@ msgstr "Partajați-vă contactele pentru a găsi prieteni"
 msgid "Share your thoughts…"
 msgstr "Împărtășiți-vă gândurile…"
 
-#: src/Navigation.tsx:413
+#: src/Navigation.tsx:414
 msgid "Shared Preferences Tester"
 msgstr "Tester Preferințe Partajate"
 
@@ -14438,8 +14549,8 @@ msgstr "Afișare elementul {0} din {count}"
 
 #: src/components/atmosphere/AtmosphereCardMenu.tsx:285
 #: src/components/atmosphere/AtmosphereCardMenu.tsx:295
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:634
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:636
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:644
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:646
 msgid "Show less like this"
 msgstr "Afișați mai puține asemănătoare"
 
@@ -14467,8 +14578,8 @@ msgstr "Afișați mai multe"
 
 #: src/components/atmosphere/AtmosphereCardMenu.tsx:270
 #: src/components/atmosphere/AtmosphereCardMenu.tsx:280
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:626
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:628
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:636
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:638
 msgid "Show more like this"
 msgstr "Afișați mai multe asemănătoare"
 
@@ -14512,8 +14623,8 @@ msgstr "Afișați răspunsurile"
 msgid "Show replies as"
 msgstr "Afișați răspunsurile ca"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:714
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:724
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:734
 msgid "Show reply for everyone"
 msgstr "Afișați răspunsul pentru toată lumea"
 
@@ -14563,7 +14674,7 @@ msgstr "Afișează {0} aplicații"
 msgid "Shows {0} notifications"
 msgstr "Afișează {0} notificări"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:49
+#: src/screens/PostThread/components/PostViewCount.tsx:85
 msgid "Shows how view counts work"
 msgstr "Arată cum funcționează contorizarea vizualizărilor"
 
@@ -14639,8 +14750,8 @@ msgstr "Conectați-vă la Bluesky sau creați un cont nou"
 msgid "Sign in to request access to this group chat."
 msgstr "Conectați-vă pentru a solicita acces la această conversație de grup."
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:612
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:614
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:622
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:624
 msgid "Sign in to view post"
 msgstr "Conectați-vă pentru a vizualiza postarea"
 
@@ -14883,7 +14994,7 @@ msgid "Something went wrong. Please try again in a moment."
 msgstr "Ceva nu a mers bine, vă rugăm încercați din nou."
 
 #: src/components/moderation/ReportDialog/index.tsx:326
-#: src/features/editPost/EditPostComposer.tsx:203
+#: src/features/editPost/EditPostComposer.tsx:242
 msgid "Something went wrong. Please try again."
 msgstr "Ceva n-a mers bine. Vă rugăm să încercați din nou."
 
@@ -14985,8 +15096,8 @@ msgstr "Începeți conversația cu {displayName}"
 msgid "Start exploring here"
 msgstr "Începeți să explorați aici"
 
-#: src/Navigation.tsx:720
-#: src/Navigation.tsx:725
+#: src/Navigation.tsx:721
+#: src/Navigation.tsx:726
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:64
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:122
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:56
@@ -15088,7 +15199,7 @@ msgstr "Stocat ca parte a unui cod securizat pentru a se potrivi cu alții"
 msgid "Story"
 msgstr "Poveste"
 
-#: src/Navigation.tsx:398
+#: src/Navigation.tsx:399
 #: src/screens/Settings/Settings.tsx:499
 msgid "Storybook"
 msgstr "Storybook"
@@ -15249,7 +15360,7 @@ msgstr "Sugestiv"
 msgid "Sunlight"
 msgstr "Lumină solară"
 
-#: src/Navigation.tsx:423
+#: src/Navigation.tsx:424
 #: src/view/screens/Support.tsx:25
 #: src/view/screens/Support.tsx:28
 msgid "Support"
@@ -15331,7 +15442,7 @@ msgstr "Jurnal de sistem"
 msgid "Tab visibility"
 msgstr ""
 
-#: src/Navigation.tsx:496
+#: src/Navigation.tsx:497
 msgid "Tab Visibility Settings"
 msgstr ""
 
@@ -15498,15 +15609,15 @@ msgstr "Spuneți-ne de ce credeți că această decizie a fost o greșeală. Vă
 msgid "Temporarily deactivate your account"
 msgstr "Dezactivați temporar contul dvs."
 
-#: src/view/shell/desktop/RightNav.tsx:116
-#: src/view/shell/desktop/RightNav.tsx:117
+#: src/view/shell/desktop/RightNav.tsx:136
+#: src/view/shell/desktop/RightNav.tsx:137
 msgid "Terms"
 msgstr "Termeni"
 
 #: src/components/dialogs/BirthDateSettings.tsx:181
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:31
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:99
-#: src/Navigation.tsx:433
+#: src/Navigation.tsx:434
 #: src/screens/Settings/AboutSettings.tsx:118
 #: src/screens/Settings/AboutSettings.tsx:121
 #: src/view/screens/TermsOfService.tsx:25
@@ -15707,7 +15818,7 @@ msgstr "Limita de membri a fost atinsă."
 msgid "The moderation service is temporarily unavailable. Please try again later."
 msgstr "Serviciul de moderare este temporar indisponibil. Vă rugăm să încercați din nou mai târziu."
 
-#: src/screens/Post/PostEditHistory.tsx:66
+#: src/screens/Post/PostEditHistory.tsx:85
 msgid "The post may have been deleted."
 msgstr ""
 
@@ -15769,7 +15880,7 @@ msgstr "Formularul de suport a fost mutat. Dacă aveți nevoie de ajutor, vă ru
 msgid "The Terms of Service have been moved to"
 msgstr "Termenii de Serviciului au fost mutați la"
 
-#: src/features/editPost/EditPostComposer.tsx:421
+#: src/features/editPost/EditPostComposer.tsx:463
 msgid "The time for making edits has ended."
 msgstr ""
 
@@ -15866,6 +15977,11 @@ msgstr "A apărut o problemă la preluarea informațiilor dvs. de serviciu"
 #: src/view/com/posts/PostFeedErrorMessage.tsx:151
 msgid "There was an issue removing this feed. Please check your internet connection and try again."
 msgstr "A apărut o problemă la eliminarea acestui flux. Vă rugăm să vă verificați conexiunea la internet și să încercați din nou."
+
+#: src/screens/PostThread/components/PostViewCount.tsx:47
+#: src/screens/Settings/ContentAndMediaSettings.tsx:66
+msgid "There was an issue saving your preference. Please try again."
+msgstr ""
 
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:149
 #: src/view/com/posts/FeedShutdownMsg.tsx:53
@@ -16259,11 +16375,11 @@ msgstr "Acest serviciu de moderare nu este disponibil. Consultați mai jos pentr
 msgid "This person is blocking you"
 msgstr "Această persoană vă blochează"
 
-#: src/features/postImage/PostImageScreen.tsx:354
+#: src/features/postImage/PostImageScreen.tsx:346
 msgid "This post can’t be shared as an image."
 msgstr "Această postare nu poate fi partajată ca imagine."
 
-#: src/features/editPost/EditPostComposer.tsx:193
+#: src/features/editPost/EditPostComposer.tsx:232
 msgid "This post changed since you started editing it. Close the editor and try again."
 msgstr ""
 
@@ -16285,7 +16401,7 @@ msgstr "Această postare este vizibilă numai pentru utilizatorii conectați."
 msgid "This post was deleted by its author"
 msgstr "Această postare a fost ștearsă de autorul său"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:859
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:869
 msgid "This post will be hidden from feeds and threads. This cannot be undone."
 msgstr "Această postare va fi ascunsă de fluxuri și fire. Acest lucru nu poate fi anulat."
 
@@ -16302,7 +16418,7 @@ msgstr "Acest profil este vizibil numai pentru utilizatorii conectați."
 msgid "This profile is only visible to logged-in users. It won't be visible to people who aren't signed in."
 msgstr "Acest profil este vizibil numai pentru utilizatorii conectați. Nu va fi vizibil pentru persoanele care nu sunt conectate."
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:896
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:906
 msgid "This reply will be sorted into a hidden section at the bottom of your thread and will mute notifications for subsequent replies - both for yourself and others."
 msgstr "Acest răspuns va fi sortat într-o secțiune ascunsă în partea de jos a firului dvs. și va amuții notificările pentru răspunsurile ulterioare - atât pentru dvs., cât și pentru ceilalți."
 
@@ -16388,10 +16504,6 @@ msgstr "Acest videoclip nu poate fi redat pe dispozitivul dvs. Este posibil ca b
 msgid "This video can’t be previewed in your browser. It will still be uploaded."
 msgstr "Acest videoclip nu poate fi previzualizat în browser-ul dvs. Va fi încărcat în continuare."
 
-#: src/screens/PostThread/components/PostViewCount.tsx:22
-msgid "This view count estimates how often your post was seen in Bluesky’s apps. Only you can see this number."
-msgstr "Acest număr de vizualizări estimează cât de des a fost văzută postarea dvs. în aplicațiile Bluesky. Doar dvs. puteți vedea acest număr."
-
 #: src/components/dialogs/lists/CreateListFromStarterPackDialog.tsx:155
 msgid "This will create a new list with the same name, description, and members as this Starter Pack."
 msgstr "Acest lucru va crea o listă nouă cu același nume, descriere, și membri ca acest pachet de pornire."
@@ -16410,7 +16522,7 @@ msgstr "Această acțiune va șterge ireversibil contul dvs. Bluesky <0>{current
 msgid "This will remove @{0} from the quick access list."
 msgstr "Aceasta va elimina @{0} din lista de acces rapid."
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:889
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:899
 msgid "This will remove your post from this quote post for all users, and replace it with a placeholder."
 msgstr "Aceasta va elimina postarea dvs. din această postare citat pentru toți utilizatorii și o va înlocui cu un substituent."
 
@@ -16419,8 +16531,8 @@ msgstr "Aceasta va elimina postarea dvs. din această postare citat pentru toți
 msgid "Thread options"
 msgstr "Opțiuni fire"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:82
-#: src/screens/Settings/ContentAndMediaSettings.tsx:85
+#: src/screens/Settings/ContentAndMediaSettings.tsx:111
+#: src/screens/Settings/ContentAndMediaSettings.tsx:114
 msgid "Thread preferences"
 msgstr "Preferințe fir"
 
@@ -16433,7 +16545,7 @@ msgstr "Preferințe fir"
 msgid "Threaded"
 msgstr "Fire"
 
-#: src/Navigation.tsx:466
+#: src/Navigation.tsx:467
 msgid "Threads Preferences"
 msgstr "Preferințe fire"
 
@@ -16446,7 +16558,7 @@ msgid "Three"
 msgstr "Trei"
 
 #. placeholder {0}: formatTimeRemaining( timeRemaining, )
-#: src/features/editPost/EditPostComposer.tsx:271
+#: src/features/editPost/EditPostComposer.tsx:313
 msgid "Time left to edit: {0}"
 msgstr ""
 
@@ -16551,7 +16663,7 @@ msgstr "Sus"
 msgid "Top replies first"
 msgstr "Răspunsurile de top primele"
 
-#: src/Navigation.tsx:673
+#: src/Navigation.tsx:674
 msgid "Topic"
 msgstr "Subiect"
 
@@ -16559,8 +16671,8 @@ msgstr "Subiect"
 #: src/components/dms/MessageContextMenu.tsx:194
 #: src/components/Post/Translated/index.tsx:147
 #: src/components/Post/Translated/index.tsx:154
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:589
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:595
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:599
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:605
 msgid "Translate"
 msgstr "Traducere"
 
@@ -16572,8 +16684,8 @@ msgstr "Tradus"
 msgid "Translating"
 msgstr "Se traduce"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:570
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:572
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:580
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:582
 msgid "Translating…"
 msgstr "Se traduce…"
 
@@ -16617,7 +16729,7 @@ msgstr "Subiecte în tendințe"
 msgid "Trending topics are based on what people are talking about on the network. Topic titles and descriptions are generated with AI."
 msgstr "Subiectele în tendințe se bazează pe ceea ce discută oamenii în rețea. Titlurile și descrierile subiectelor sunt generate cu ajutorul inteligenței artificiale."
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:201
+#: src/screens/Settings/ContentAndMediaSettings.tsx:250
 msgid "Trending topics to show"
 msgstr ""
 
@@ -16672,6 +16784,10 @@ msgstr "Crepuscul"
 msgid "Two"
 msgstr "Două"
 
+#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:60
+msgid "Two hands holding a printed post. One hand crosses out a line of the post with a red pencil and writes a new line below it."
+msgstr ""
+
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:67
 msgid "Two-factor authentication (2FA)"
 msgstr "Autentificare cu doi factori (A2F)"
@@ -16683,6 +16799,10 @@ msgstr ""
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:445
 msgid "Type:"
 msgstr "Tip:"
+
+#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:71
+msgid "Typo? Second thoughts? Fix it without deleting and starting over."
+msgstr ""
 
 #: src/components/dialogs/DeviceLocationRequestDialog.tsx:87
 msgid "Unable to access location. You'll need to visit your system settings to enable location services for Bluesky."
@@ -16914,13 +17034,13 @@ msgid "Unmute"
 msgstr "Dezamuțire"
 
 #. placeholder {0}: isCashtag ? tag : `#${tag}`
-#: src/components/RichTextTag.tsx:153
-#: src/components/RichTextTag.tsx:169
+#: src/components/RichTextTag.tsx:187
+#: src/components/RichTextTag.tsx:203
 msgid "Unmute {0}"
 msgstr "Dezamuțiți {0}"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:779
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:785
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:789
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:795
 #: src/view/com/profile/ProfileMenu.tsx:511
 #: src/view/com/profile/ProfileMenu.tsx:517
 msgid "Unmute account"
@@ -16939,8 +17059,8 @@ msgstr "Dezamuțire listă"
 msgid "Unmute this group chat"
 msgstr "Dezamuțiți această conversație de grup"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:671
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:674
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:681
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:684
 msgid "Unmute thread"
 msgstr "Dezamuțire fir"
 
@@ -16965,8 +17085,8 @@ msgstr "Anulați fixarea fluxului"
 msgid "Unpin from home"
 msgstr "Anulați fixarea de la acasă"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:547
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:552
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:557
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:562
 msgid "Unpin from profile"
 msgstr "Anulați fixarea de la profil"
 
@@ -17160,8 +17280,8 @@ msgstr "Utilizați furnizorul implicit"
 msgid "Use in-app browser"
 msgstr "Utilizați browser-ul din aplicație"
 
-#: src/screens/Settings/ContentAndMediaSettings.tsx:116
-#: src/screens/Settings/ContentAndMediaSettings.tsx:122
+#: src/screens/Settings/ContentAndMediaSettings.tsx:165
+#: src/screens/Settings/ContentAndMediaSettings.tsx:171
 msgid "Use in-app browser to open links"
 msgstr "Utilizați browser-ul din aplicație pentru a deschide link-uri"
 
@@ -17309,7 +17429,7 @@ msgstr "Verificare eșuată, încercați din nou."
 msgid "Verification settings"
 msgstr "Setări de verificare"
 
-#: src/Navigation.tsx:276
+#: src/Navigation.tsx:277
 #: src/screens/Moderation/VerificationSettings.tsx:34
 msgid "Verification Settings"
 msgstr "Setări de verificare"
@@ -17423,7 +17543,7 @@ msgstr "Videoclip"
 msgid "Video failed to process"
 msgstr "Procesarea videoclipului a eșuat"
 
-#: src/Navigation.tsx:741
+#: src/Navigation.tsx:742
 msgid "Video Feed"
 msgstr "Flux video"
 
@@ -17454,7 +17574,7 @@ msgstr "Videoclipul se redă"
 msgid "Video not found."
 msgstr "Videoclipul nu a fost găsit."
 
-#: src/view/com/composer/videos/SubtitleDialog.tsx:107
+#: src/view/com/composer/videos/SubtitleDialog.tsx:108
 msgid "Video settings"
 msgstr "Setări videoclip"
 
@@ -17724,7 +17844,7 @@ msgstr "Vizualizați detaliile raportului: {subject}"
 msgid "View tailor"
 msgstr ""
 
-#: src/Navigation.tsx:512
+#: src/Navigation.tsx:513
 #: src/screens/Settings/Settings.tsx:243
 #: src/screens/Settings/ViewTailorSettings/index.tsx:91
 msgid "View Tailor"
@@ -17837,6 +17957,11 @@ msgstr "Vizitați site-ul {title}"
 msgid "Volume"
 msgstr "Volum"
 
+#. placeholder {0}: option.text
+#: src/features/polls/PollCard.tsx:93
+msgid "Vote for {0}"
+msgstr ""
+
 #: src/components/moderation/LabelPreference.tsx:144
 #: src/lib/moderation/useLabelBehaviorDescription.ts:20
 #: src/lib/moderation/useLabelBehaviorDescription.ts:25
@@ -17868,7 +17993,7 @@ msgstr "Nu ne-am putut conecta la serviciul care oferă acest flux personalizat.
 msgid "We could not find this list. It was probably deleted."
 msgstr "Nu am putut găsi această listă. Probabil că a fost ștearsă."
 
-#: src/features/editPost/EditPostComposer.tsx:198
+#: src/features/editPost/EditPostComposer.tsx:237
 msgid "We couldn’t confirm your edit went through. Refresh in a moment to check whether it saved."
 msgstr ""
 
@@ -18179,7 +18304,7 @@ msgstr "Ce ați raportat"
 msgid "what’s up"
 msgstr "care-i treaba"
 
-#: src/features/editPost/EditPostComposer.tsx:318
+#: src/features/editPost/EditPostComposer.tsx:360
 #: src/view/com/auth/SplashScreen.web.tsx:98
 #: src/view/com/composer/Composer.tsx:1689
 #: src/view/com/feeds/ComposerPrompt.tsx:206
@@ -18368,11 +18493,11 @@ msgstr "Da, ștergeți-mi contul"
 msgid "Yes, delete this Starter Pack"
 msgstr "Da, ștergeți acest pachet de pornire"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:891
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:901
 msgid "Yes, detach"
 msgstr "Da, detașare"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:898
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:908
 msgid "Yes, hide"
 msgstr "Da, ascundere"
 
@@ -19173,10 +19298,10 @@ msgstr "Furnizorul dvs. de găzduire nu acceptă videoclipuri atât de mari. Vă
 msgid "Your hosting provider is detected automatically from the username you enter."
 msgstr "Furnizorul dvs. de găzduire este detectat automat din numele de utilizator pe care îl introduceți."
 
-#: src/Navigation.tsx:645
+#: src/Navigation.tsx:646
 #: src/screens/Search/modules/ExploreInterestsCard.tsx:62
-#: src/screens/Settings/ContentAndMediaSettings.tsx:106
-#: src/screens/Settings/ContentAndMediaSettings.tsx:109
+#: src/screens/Settings/ContentAndMediaSettings.tsx:135
+#: src/screens/Settings/ContentAndMediaSettings.tsx:138
 #: src/screens/Settings/InterestsSettings.tsx:51
 msgid "Your interests"
 msgstr "Interesele dvs."
@@ -19214,7 +19339,7 @@ msgstr "Parola dvs. trebuie să aibă cel puțin 8 caractere."
 msgid "Your post"
 msgstr "Postarea dvs."
 
-#: src/features/editPost/EditPostComposer.tsx:187
+#: src/features/editPost/EditPostComposer.tsx:217
 msgid "Your post was edited"
 msgstr ""
 
@@ -19231,7 +19356,7 @@ msgstr "Postarea dvs. a fost restaurată"
 msgid "Your post was sent"
 msgstr "Postarea dvs. a fost trimisă"
 
-#: src/features/editPost/EditPostComposer.tsx:402
+#: src/features/editPost/EditPostComposer.tsx:444
 msgid "Your post will stay as it was."
 msgstr ""
 
@@ -19280,7 +19405,7 @@ msgstr ""
 msgid "Your reply was sent"
 msgstr "Răspunsul dvs. a fost trimis"
 
-#: src/Navigation.tsx:242
+#: src/Navigation.tsx:243
 #: src/screens/ModerationInbox/Report.tsx:113
 msgid "Your report"
 msgstr "Raportul dvs."

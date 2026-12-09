@@ -536,7 +536,17 @@ let PostMenuItems = ({
                   testID="postDropdownEditBtn"
                   label={editPostLabel}
                   disabled={editPostState.status !== 'available'}
-                  onPress={() => openComposer({editPost: post})}>
+                  onPress={() => {
+                    ax.metric('post:edit:open', {
+                      uri: postUri,
+                      logContext,
+                      timeRemainingMs:
+                        editPostState.status === 'available'
+                          ? editPostState.timeRemaining
+                          : 0,
+                    })
+                    openComposer({editPost: post})
+                  }}>
                   <EditPostMenuItemText state={editPostState} />
                   <Menu.ItemIcon icon={EditPostIcon} position="right" />
                 </Menu.Item>

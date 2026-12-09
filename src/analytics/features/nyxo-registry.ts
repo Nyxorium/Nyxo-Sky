@@ -15,6 +15,10 @@ export const NYXO_GATE_REGISTRY: Partial<Record<Features, GateRegistryEntry>> =
       label: 'Post View Counts Enable',
       description: '',
     },
+    [Features.WebAppQrCardEnable]: {
+      label: 'Web App QR Card Enable',
+      description: '',
+    },
     [Features.WebListVirtualizationEnable]: {
       label: 'Web List Virtualization Enable',
       description: '',
