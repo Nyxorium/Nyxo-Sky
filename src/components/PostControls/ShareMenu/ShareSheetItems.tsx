@@ -12,6 +12,7 @@ import {toShareUrl} from '#/lib/strings/url-helpers'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
 import {useSwitchboardPrefs} from '#/state/preferences/switchboard-prefs'
 import {useViewTailorPrefs} from '#/state/preferences/view-tailor-prefs'
+import {usePublicBookmark} from '#/state/queries/bookmarks/usePublicBookmark'
 import {precachePost} from '#/state/queries/post'
 import {useSession} from '#/state/session'
 import {
@@ -63,6 +64,10 @@ export function ShareSheetItems({
     post,
     logContext,
     entryPoint: 'ShareMenu',
+  })
+  const {isPubliclyBookmarked, togglePublicBookmark} = usePublicBookmark({
+    post,
+    enabled: devModeEnabled,
   })
 
   const {href, hrefDID, bskyUrl} = useMemo(() => {
@@ -159,32 +164,66 @@ export function ShareSheetItems({
       ]
     : []
 
-  const saveActions: ShareAction[] = hasSession
-    ? [
-        {
-          id: 'save',
-          label: isBookmarked
-            ? l({
-                message: 'Saved',
-                comment:
-                  'Share menu toggle label once the post is in saved posts; tapping again removes it',
-              })
-            : l({
-                message: 'Save',
-                comment: 'Share menu toggle that adds the post to saved posts',
-              }),
-          accessibilityLabel: isBookmarked
-            ? l`Remove from saved posts`
-            : l`Add to saved posts`,
-          icon: isBookmarked ? BookmarkFilledIcon : BookmarkIcon,
-          active: isBookmarked,
-          stayOpen: true,
-          onPress: () => void toggleBookmark(),
-        },
-      ]
-    : []
+  const saveActions: ShareAction[] =
+    hasSession && !devModeEnabled
+      ? [
+          {
+            id: 'save',
+            label: isBookmarked
+              ? l({
+                  message: 'Saved',
+                  comment:
+                    'Share menu toggle label once the post is in saved posts; tapping again removes it',
+                })
+              : l({
+                  message: 'Save',
+                  comment:
+                    'Share menu toggle that adds the post to saved posts',
+                }),
+            accessibilityLabel: isBookmarked
+              ? l`Remove from saved posts`
+              : l`Add to saved posts`,
+            icon: isBookmarked ? BookmarkFilledIcon : BookmarkIcon,
+            active: isBookmarked,
+            stayOpen: true,
+            onPress: () => void toggleBookmark(),
+          },
+        ]
+      : []
 
-  const actions = [...saveActions, ...openInBskyActions, ...imageActions]
+  const publicSaveActions: ShareAction[] =
+    hasSession && devModeEnabled
+      ? [
+          {
+            id: 'save',
+            label: isPubliclyBookmarked
+              ? l({
+                  message: 'Saved publicly',
+                  comment:
+                    'Share menu toggle label once the post is in saved posts; tapping again removes it',
+                })
+              : l({
+                  message: 'Save publicly',
+                  comment:
+                    'Share menu toggle that adds the post to saved posts',
+                }),
+            accessibilityLabel: isPubliclyBookmarked
+              ? l`Remove from saved posts`
+              : l`Add to saved posts`,
+            icon: isPubliclyBookmarked ? BookmarkFilledIcon : BookmarkIcon,
+            active: isPubliclyBookmarked,
+            stayOpen: true,
+            onPress: () => void togglePublicBookmark(),
+          },
+        ]
+      : []
+
+  const actions = [
+    ...saveActions,
+    ...publicSaveActions,
+    ...openInBskyActions,
+    ...imageActions,
+  ]
 
   const onShareATURI = () => {
     void simpleShareText(postUri)

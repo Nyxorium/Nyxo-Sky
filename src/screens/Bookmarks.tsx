@@ -1,5 +1,6 @@
-import {useCallback, useMemo, useState} from 'react'
+import {useCallback, useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
+import {type FlatList} from 'react-native'
 import {type $Typed} from '@atproto/lex'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
@@ -9,6 +10,7 @@ import {
   useFocusEffect,
   useNavigation,
 } from '@react-navigation/native'
+import {useQueryClient} from '@tanstack/react-query'
 
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {usePostViewTracking} from '#/lib/hooks/usePostViewTracking'
@@ -20,10 +22,15 @@ import {
 import {cleanError} from '#/lib/strings/errors'
 import {useBookmarkMutation} from '#/state/queries/bookmarks/useBookmarkMutation'
 import {useBookmarksQuery} from '#/state/queries/bookmarks/useBookmarksQuery'
+import {RQKEY_ROOT} from '#/state/queries/post-feed'
+import {useSession} from '#/state/session'
+import {Pager} from '#/view/com/pager/Pager'
+import {TabBar} from '#/view/com/pager/TabBar'
 import {Post} from '#/view/com/post/Post'
 import {EmptyState} from '#/view/com/util/EmptyState'
 import {List} from '#/view/com/util/List'
-import {atoms as a, useTheme} from '#/alf'
+import {ProfileFeedSection} from '#/screens/Profile/Sections/Feed'
+import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {
   Bookmark_Filled_Corner0_Rounded as BookmarkFilled,
@@ -39,18 +46,28 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_IOS} from '#/env'
 import {app} from '#/lexicons'
+import {useDevMode} from '#/storage/hooks/dev-mode'
 import * as bsky from '#/types/bsky'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'Bookmarks'>
 
 export function BookmarksScreen({}: Props) {
   const ax = useAnalytics()
+  const [devModeEnabled] = useDevMode()
 
   useFocusEffect(
     useCallback(() => {
       ax.metric('bookmarks:view', {})
     }, [ax]),
   )
+
+  if (devModeEnabled) {
+    return (
+      <Layout.Screen testID="bookmarksScreen">
+        <TabbedBookmarks />
+      </Layout.Screen>
+    )
+  }
 
   return (
     <Layout.Screen testID="bookmarksScreen">
@@ -65,6 +82,46 @@ export function BookmarksScreen({}: Props) {
       </Layout.Header.Outer>
       <BookmarksInner />
     </Layout.Screen>
+  )
+}
+
+function TabbedBookmarks() {
+  const {_} = useLingui()
+  const [activeTab, setActiveTab] = useState(0)
+
+  const sections = useMemo(
+    () => [
+      {title: _(msg`Private`), component: <BookmarksInner />},
+      {
+        title: _(msg`Public`),
+        component: <PublicBookmarks active={activeTab === 1} />,
+      },
+    ],
+    [_, activeTab],
+  )
+
+  return (
+    <Pager
+      onPageSelected={setActiveTab}
+      renderTabBar={props => (
+        <Layout.Center style={[a.z_10, web([a.sticky, {top: 0}])]}>
+          <Layout.Header.Outer noBottomBorder={true}>
+            <Layout.Header.BackButton />
+            <Layout.Header.Content>
+              <Layout.Header.TitleText>
+                <Trans>Saved Posts</Trans>
+              </Layout.Header.TitleText>
+            </Layout.Header.Content>
+            <Layout.Header.Slot />
+          </Layout.Header.Outer>
+          <TabBar items={sections.map(section => section.title)} {...props} />
+        </Layout.Center>
+      )}
+      initialPage={0}>
+      {sections.map((section, i) => (
+        <View key={i}>{section.component}</View>
+      ))}
+    </Pager>
   )
 }
 
@@ -113,7 +170,7 @@ function BookmarksInner() {
     } finally {
       setIsPTRing(false)
     }
-  }, [refetch, setIsPTRing])
+  }, [setIsPTRing])
 
   const onEndReached = useCallback(async () => {
     if (isFetchingNextPage || !hasNextPage || error) return
@@ -192,6 +249,49 @@ function BookmarksInner() {
       maxToRenderPerBatch={IS_IOS ? 5 : 1}
       updateCellsBatchingPeriod={40}
       sideBorders={false}
+    />
+  )
+}
+
+function PublicBookmarks({active}: {active: boolean}) {
+  const [hasBeenActive, setHasBeenActive] = useState(active)
+  if (active && !hasBeenActive) setHasBeenActive(true)
+
+  if (!hasBeenActive) return null
+
+  return <PublicBookmarksInner />
+}
+
+function PublicBookmarksInner() {
+  const {_} = useLingui()
+  const {currentAccount} = useSession()
+  const scrollElRef = useRef<FlatList>(null)
+  const queryClient = useQueryClient()
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!currentAccount) return
+      void queryClient.refetchQueries(
+        {
+          queryKey: [RQKEY_ROOT, `bookmarks|${currentAccount.did}`],
+          predicate: query => query.state.isInvalidated,
+        },
+        {cancelRefetch: false},
+      )
+    }, [queryClient, currentAccount]),
+  )
+
+  if (!currentAccount) return null
+
+  return (
+    <ProfileFeedSection
+      feed={`bookmarks|${currentAccount.did}`}
+      headerHeight={0}
+      isFocused
+      scrollElRef={scrollElRef}
+      ignoreFilterFor={currentAccount.did}
+      setScrollViewTag={() => {}}
+      emptyStateMessage={_(msg`No public saved posts yet`)}
     />
   )
 }

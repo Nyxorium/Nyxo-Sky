@@ -15,6 +15,7 @@ import {
 } from '@tanstack/react-query'
 
 import {AuthorFeedAPI} from '#/lib/api/feed/author'
+import {BookmarksFeedAPI} from '#/lib/api/feed/bookmarks'
 import {CustomFeedAPI} from '#/lib/api/feed/custom'
 import {DemoFeedAPI} from '#/lib/api/feed/demo'
 import {FollowingFeedAPI} from '#/lib/api/feed/following'
@@ -69,6 +70,7 @@ export type FeedDescriptor =
   | `author|${ActorDid}|${AuthorFilter}`
   | `feedgen|${FeedUri}`
   | `likes|${ActorDid}`
+  | `bookmarks|${ActorDid}`
   | `list|${ListUri}`
   | `posts|${PostsUriList}`
   | 'demo'
@@ -465,6 +467,12 @@ function createApi({
   } else if (feedDesc.startsWith('likes')) {
     const [__, actor] = feedDesc.split('|')
     return new LikesFeedAPI({
+      client,
+      feedParams: {actor: actor as AtIdentifierString},
+    })
+  } else if (feedDesc.startsWith('bookmarks')) {
+    const [__, actor] = feedDesc.split('|')
+    return new BookmarksFeedAPI({
       client,
       feedParams: {actor: actor as AtIdentifierString},
     })
