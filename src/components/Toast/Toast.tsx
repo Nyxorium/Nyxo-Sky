@@ -17,6 +17,7 @@ import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons
 import {dismiss} from '#/components/Toast/sonner'
 import {type ToastType} from '#/components/Toast/types'
 import {Text as BaseText} from '#/components/Typography'
+import {IS_WEB} from '#/env'
 
 export const ICONS = {
   default: CircleCheck,
@@ -120,6 +121,8 @@ export function CompactOuter({children}: {children: React.ReactNode}) {
   const {type} = useContext(ToastConfigContext)
   const styles = useToastStyles({type})
 
+  if (IS_WEB) return <Outer>{children}</Outer>
+
   return (
     <View
       style={[
@@ -145,6 +148,9 @@ export function CompactOuter({children}: {children: React.ReactNode}) {
 export function CompactText({children}: {children: React.ReactNode}) {
   const {type} = useContext(ToastConfigContext)
   const {textColor} = useToastStyles({type})
+
+  if (IS_WEB) return <Text>{children}</Text>
+
   return (
     <BaseText
       selectable={false}
