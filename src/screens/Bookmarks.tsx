@@ -1,5 +1,4 @@
-import {useCallback, useMemo, useState} from 'react'
-import {useRef} from 'react'
+import {useCallback, useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {type FlatList} from 'react-native'
 import {type $Typed} from '@atproto/lex'
@@ -11,6 +10,7 @@ import {
   useFocusEffect,
   useNavigation,
 } from '@react-navigation/native'
+import {useQueryClient} from '@tanstack/react-query'
 
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {usePostViewTracking} from '#/lib/hooks/usePostViewTracking'
@@ -22,6 +22,7 @@ import {
 import {cleanError} from '#/lib/strings/errors'
 import {useBookmarkMutation} from '#/state/queries/bookmarks/useBookmarkMutation'
 import {useBookmarksQuery} from '#/state/queries/bookmarks/useBookmarksQuery'
+import {RQKEY_ROOT} from '#/state/queries/post-feed'
 import {useSession} from '#/state/session'
 import {Pager} from '#/view/com/pager/Pager'
 import {TabBar} from '#/view/com/pager/TabBar'
@@ -169,7 +170,7 @@ function BookmarksInner() {
     } finally {
       setIsPTRing(false)
     }
-  }, [refetch, setIsPTRing])
+  }, [setIsPTRing])
 
   const onEndReached = useCallback(async () => {
     if (isFetchingNextPage || !hasNextPage || error) return
@@ -265,6 +266,20 @@ function PublicBookmarksInner() {
   const {_} = useLingui()
   const {currentAccount} = useSession()
   const scrollElRef = useRef<FlatList>(null)
+  const queryClient = useQueryClient()
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!currentAccount) return
+      void queryClient.refetchQueries(
+        {
+          queryKey: [RQKEY_ROOT, `bookmarks|${currentAccount.did}`],
+          predicate: query => query.state.isInvalidated,
+        },
+        {cancelRefetch: false},
+      )
+    }, [queryClient, currentAccount]),
+  )
 
   if (!currentAccount) return null
 

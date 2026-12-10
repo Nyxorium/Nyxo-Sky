@@ -1,3 +1,8 @@
+import {type Client} from '@atproto/lex'
+import {type AtIdentifierString} from '@atproto/syntax'
+
+import {com} from '#/lexicons'
+
 const COLLECTION = 'community.lexicon.bookmarks.bookmark'
 const pdsCache = new Map<string, Promise<string>>()
 
@@ -49,4 +54,55 @@ export async function listBookmarkRecords(
   const res = await fetch(`${pds}/xrpc/com.atproto.repo.listRecords?${qs}`)
   if (!res.ok) throw new Error(`listRecords failed: ${res.status}`)
   return res.json()
+}
+
+export function rkeyFromUri(uri: string): string {
+  return uri.slice(uri.lastIndexOf('/') + 1)
+}
+
+export async function listBookmarkIndex(
+  did: string,
+): Promise<Map<string, string>> {
+  const index = new Map<string, string>()
+  let cursor: string | undefined
+  do {
+    const res = await listBookmarkRecords(did, {limit: 100, cursor})
+    for (const record of res.records) {
+      const subject = record.value.subject
+      if (typeof subject === 'string') {
+        index.set(subject, rkeyFromUri(record.uri))
+      }
+    }
+    cursor = res.cursor
+  } while (cursor)
+  return index
+}
+
+export async function createBookmarkRecord(
+  client: Client,
+  did: string,
+  subject: string,
+): Promise<string> {
+  const res = await client.call(com.atproto.repo.createRecord, {
+    repo: did as AtIdentifierString,
+    collection: COLLECTION,
+    record: {
+      $type: COLLECTION,
+      subject,
+      createdAt: new Date().toISOString(),
+    },
+  })
+  return res.uri
+}
+
+export async function deleteBookmarkRecord(
+  client: Client,
+  did: string,
+  rkey: string,
+): Promise<void> {
+  await client.call(com.atproto.repo.deleteRecord, {
+    repo: did as AtIdentifierString,
+    collection: COLLECTION,
+    rkey,
+  })
 }
