@@ -153,7 +153,7 @@ export function ShareSheetItems({
     ? [
         {
           id: 'openInBluesky',
-          label: l`Open in Bluesky`,
+          label: l`Bluesky`,
           accessibilityLabel: l`Open in Bluesky`,
           icon: BlueskyIcon,
           onPress: () => {
