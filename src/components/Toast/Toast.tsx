@@ -129,7 +129,7 @@ export function CompactOuter({children}: {children: React.ReactNode}) {
         {
           alignSelf: 'center',
           alignItems: 'center',
-          gap: 8,
+          gap: 12,
           paddingVertical: 10,
           paddingHorizontal: 16,
           borderRadius: 999,
@@ -148,8 +148,8 @@ export function CompactText({children}: {children: React.ReactNode}) {
   return (
     <BaseText
       selectable={false}
-      numberOfLines={1}
       style={[
+        a.flex_shrink,
         a.text_md,
         a.font_medium,
         a.leading_snug,

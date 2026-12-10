@@ -143,15 +143,15 @@ export function usePostBookmark({
       sendUnspecced({type: 'unsave'})
 
       toast.show(
-        <toast.Outer>
+        <toast.CompactOuter>
           <toast.Icon icon={TrashIcon} />
-          <toast.Text>
+          <toast.CompactText>
             <Trans>Removed from saved posts</Trans>
-          </toast.Text>
+          </toast.CompactText>
           <toast.Action label={undoLabel} onPress={() => save()}>
             {undoLabel}
           </toast.Action>
-        </toast.Outer>,
+        </toast.CompactOuter>,
       )
     } catch (e: any) {
       const {raw, clean} = cleanError(e)

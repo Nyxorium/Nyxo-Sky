@@ -212,6 +212,7 @@ function BookmarkNotFound({
       await bookmark({action: 'delete', uri: post.uri})
       toast.show(_(msg`Removed from saved posts`), {
         type: 'info',
+        shape: 'compact',
       })
     } catch (err) {
       toast.show(cleanError(err), {

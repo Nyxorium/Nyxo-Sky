@@ -1292,15 +1292,15 @@ export const ComposePost = ({
     onClose()
     setTimeout(() => {
       Toast.show(
-        <Toast.Outer>
+        <Toast.CompactOuter>
           <Toast.Icon />
-          <Toast.Text>
+          <Toast.CompactText>
             {filteredThread.posts.length > 1
               ? l`Your posts were sent`
               : replyTo
                 ? l`Your reply was sent`
                 : l`Your post was sent`}
-          </Toast.Text>
+          </Toast.CompactText>
           {postUri && (
             <Toast.Action
               label={l`View post`}
@@ -1313,7 +1313,7 @@ export const ComposePost = ({
               </Trans>
             </Toast.Action>
           )}
-        </Toast.Outer>,
+        </Toast.CompactOuter>,
         {type: 'success'},
       )
     }, 500)

@@ -432,7 +432,9 @@ let PostMenuItems = ({
     try {
       await queueBlock()
       feedItem.sendUnspecced({type: 'blockAuthor'})
-      Toast.show(l({message: 'Account blocked', context: 'toast'}))
+      Toast.show(l({message: 'Account blocked', context: 'toast'}), {
+        shape: 'compact',
+      })
     } catch (err) {
       const e = err as Error
       if (e?.name !== 'AbortError') {
