@@ -32,6 +32,7 @@ import {useViewTailorPrefs} from '#/state/preferences/view-tailor-prefs'
 import {useLabelerInfoQuery} from '#/state/queries/labeler'
 import {resetProfilePostsQueries} from '#/state/queries/post-feed'
 import {useProfileQuery} from '#/state/queries/profile'
+import {useHasBookmarksQuery} from '#/state/queries/profile-bookmarks'
 import {useResolveDidQuery} from '#/state/queries/resolve-uri'
 import {useAppviewClient, useSession} from '#/state/session'
 import {ProfileFeedgens} from '#/view/com/feeds/ProfileFeedgens'
@@ -58,6 +59,7 @@ import {ScreenHider} from '#/components/moderation/ScreenHider'
 import {ProfileStarterPacks} from '#/components/StarterPack/ProfileStarterPacks'
 import {type app} from '#/lexicons'
 import {navigate} from '#/Navigation'
+import {useDevMode} from '#/storage/hooks/dev-mode'
 
 interface SectionRef {
   scrollToTop: () => void
@@ -232,6 +234,7 @@ function ProfileScreenLoaded({
   const mediaSectionRef = useRef<SectionRef>(null)
   const videosSectionRef = useRef<SectionRef>(null)
   const likesSectionRef = useRef<SectionRef>(null)
+  const bookmarksSectionRef = useRef<SectionRef>(null)
   const feedsSectionRef = useRef<SectionRef>(null)
   const listsSectionRef = useRef<SectionRef>(null)
   const starterPacksSectionRef = useRef<SectionRef>(null)
@@ -261,6 +264,8 @@ function ProfileScreenLoaded({
 
   const {ownTabs, otherTabs} = useProfileTabVisibilityPrefs()
   const tabPrefs = isMe ? ownTabs : otherTabs
+  const {data: hasBookmarks} = useHasBookmarksQuery(profile.did)
+  const [devModeEnabled] = useDevMode()
 
   const showFiltersTab = hasLabeler
   const showPostsTab = tabPrefs.posts !== true
@@ -270,6 +275,7 @@ function ProfileScreenLoaded({
   const showMediaTab = !hasLabeler && tabPrefs.media !== true
   const showVideosTab = !hasLabeler && tabPrefs.videos !== true
   const showLikesTab = isMe && ownTabs.likes !== true
+  const showBookmarksTab = hasBookmarks === true && devModeEnabled && !isMe
   const feedGenCount = profile.associated?.feedgens || 0
   const showFeedsTab = (isMe || feedGenCount > 0) && tabPrefs.feeds !== true
   const starterPackCount = profile.associated?.starterPacks || 0
@@ -290,6 +296,7 @@ function ProfileScreenLoaded({
     showMediaTab ? _(msg`Media`) : undefined,
     showVideosTab ? _(msg`Videos`) : undefined,
     showLikesTab ? _(msg`Likes`) : undefined,
+    showBookmarksTab ? _(msg`Bookmarks`) : undefined,
     showFeedsTab ? _(msg`Feeds`) : undefined,
     showStarterPacksTab ? _(msg`Starter Packs`) : undefined,
     showListsTab && !hasLabeler ? _(msg`Lists`) : undefined,
@@ -302,6 +309,7 @@ function ProfileScreenLoaded({
   let mediaIndex: number | null = null
   let videosIndex: number | null = null
   let likesIndex: number | null = null
+  let bookmarksIndex: number | null = null
   let feedsIndex: number | null = null
   let starterPacksIndex: number | null = null
   let listsIndex: number | null = null
@@ -325,6 +333,9 @@ function ProfileScreenLoaded({
   }
   if (showLikesTab) {
     likesIndex = nextIndex++
+  }
+  if (showBookmarksTab) {
+    bookmarksIndex = nextIndex++
   }
   if (showFeedsTab) {
     feedsIndex = nextIndex++
@@ -365,6 +376,8 @@ function ProfileScreenLoaded({
         videosSectionRef.current?.scrollToTop()
       } else if (index === likesIndex) {
         likesSectionRef.current?.scrollToTop()
+      } else if (index === bookmarksIndex) {
+        bookmarksSectionRef.current?.scrollToTop()
       } else if (index === feedsIndex) {
         feedsSectionRef.current?.scrollToTop()
       } else if (index === starterPacksIndex) {
@@ -612,6 +625,19 @@ function ProfileScreenLoaded({
                 setScrollViewTag={setScrollViewTag}
                 emptyStateMessage={_(msg`No likes yet`)}
                 emptyStateIcon={HeartIcon}
+              />
+            )
+          : null}
+        {showBookmarksTab
+          ? ({headerHeight, isFocused, scrollElRef}) => (
+              <ProfileFeedSection
+                ref={bookmarksSectionRef}
+                feed={`bookmarks|${profile.did}`}
+                headerHeight={headerHeight}
+                isFocused={isFocused}
+                scrollElRef={scrollElRef as ListRef}
+                ignoreFilterFor={profile.did}
+                setScrollViewTag={setScrollViewTag}
               />
             )
           : null}
