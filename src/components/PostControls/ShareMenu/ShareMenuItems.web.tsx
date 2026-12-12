@@ -11,12 +11,17 @@ import {toShareUrl} from '#/lib/strings/url-helpers'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
 import {useSwitchboardPrefs} from '#/state/preferences/switchboard-prefs'
 import {useViewTailorPrefs} from '#/state/preferences/view-tailor-prefs'
+import {usePublicBookmark} from '#/state/queries/bookmarks/usePublicBookmark'
 import {useSession} from '#/state/session'
 import {useBreakpoints} from '#/alf'
 import {useDialogControl} from '#/components/Dialog'
 import {EmbedDialog} from '#/components/dialogs/Embed'
 import {SendViaChatDialog} from '#/components/dms/dialogs/ShareViaChatDialog'
 import {ArrowOutOfBoxModified_Stroke2_Corner2_Rounded as ArrowOutOfBoxIcon} from '#/components/icons/Arrow'
+import {
+  Bookmark_Filled_Corner0_Rounded as BookmarkFilledIcon,
+  Bookmark_Stroke2_Corner0_Rounded as BookmarkIcon,
+} from '#/components/icons/Bookmark'
 import {Mark as BlueskyIcon} from '#/components/icons/brands/Mark'
 import {ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon} from '#/components/icons/ChainLink'
 import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
@@ -51,6 +56,11 @@ let ShareMenuItems = ({
   const postUri = post.uri
   const postCid = post.cid
   const postAuthor = useProfileShadow(post.author)
+
+  const {isPubliclyBookmarked, togglePublicBookmark} = usePublicBookmark({
+    post,
+    enabled: devModeEnabled,
+  })
 
   const {href, bskyUrl, hrefDID} = useMemo(() => {
     const urip = new AtUri(postUri)
@@ -182,6 +192,23 @@ let ShareMenuItems = ({
               <Trans>Send via chat</Trans>
             </Menu.ItemText>
             <Menu.ItemIcon icon={Send} position="right" />
+          </Menu.Item>
+        )}
+
+        {devModeEnabled && (
+          <Menu.Item
+            testID="postDropdownPublicBookmarkBtn"
+            label={l`Save publicly`}
+            onPress={() => {
+              void togglePublicBookmark()
+            }}>
+            <Menu.ItemText>
+              <Trans>{isPubliclyBookmarked ? 'Saved' : 'Save'} Publicly</Trans>
+            </Menu.ItemText>
+            <Menu.ItemIcon
+              icon={isPubliclyBookmarked ? BookmarkFilledIcon : BookmarkIcon}
+              position="right"
+            />
           </Menu.Item>
         )}
 
