@@ -70,6 +70,7 @@ import {mimeToExt} from '#/lib/media/video/util'
 import {useCallOnce} from '#/lib/once'
 import {type NavigationProp} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
+import {isInvalidHandle} from '#/lib/strings/handles'
 import {colors} from '#/lib/styles'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
@@ -147,6 +148,13 @@ import {
   IS_WEB_SAFARI,
 } from '#/env'
 import {type Gif} from '#/features/gifPicker/types'
+import {PollButton} from '#/features/polls/PollButton'
+import {PollEditor} from '#/features/polls/PollEditor'
+import {
+  hasPollContent,
+  hasVisibleText,
+  isPollValid,
+} from '#/features/polls/state'
 import {app, chat} from '#/lexicons'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import * as bsky from '#/types/bsky'
@@ -434,6 +442,8 @@ export const ComposePost = ({
   const allPostsWithinLimit = thread.posts.every(
     post => post.richtext.graphemeLength <= MAX_DRAFT_GRAPHEME_LENGTH,
   )
+  // Drafts don't store polls, so saving one drops the poll
+  const hasPoll = thread.posts.some(post => !!post.poll)
 
   const activePost = thread.posts[composerState.activePostIndex]
   const nextPost: PostDraft | undefined =
@@ -892,7 +902,8 @@ export const ComposePost = ({
       post =>
         post.richtext.text.trim().length > 0 ||
         post.embed.media ||
-        post.embed.link,
+        post.embed.link ||
+        (post.poll && hasPollContent(post.poll)),
     )
     ax.metric('draft:discard', {
       logContext: 'ComposerClose',
@@ -916,6 +927,8 @@ export const ComposePost = ({
     if (firstPost.embed.quote) return false
     // Has link
     if (firstPost.embed.link) return false
+    // A poll with no option text has nothing worth saving
+    if (firstPost.poll && hasPollContent(firstPost.poll)) return false
 
     return true
   }, [thread.posts])
@@ -947,7 +960,10 @@ export const ComposePost = ({
 
     const hasContent = thread.posts.some(
       post =>
-        post.shortenedGraphemeLength > 0 || post.embed.media || post.embed.link,
+        post.shortenedGraphemeLength > 0 ||
+        post.embed.media ||
+        post.embed.link ||
+        (post.poll && hasPollContent(post.poll)),
     )
 
     // Show discard prompt if there's content AND either:
@@ -1045,6 +1061,8 @@ export const ComposePost = ({
       post =>
         isEmptyPost(post) ||
         (post.shortenedGraphemeLength <= MAX_GRAPHEME_LENGTH &&
+          (!post.poll ||
+            (hasVisibleText(post.richtext.text) && isPollValid(post.poll))) &&
           !(
             post.embed.media?.type === 'video' &&
             post.embed.media.video.status === 'error'
@@ -1305,7 +1323,9 @@ export const ComposePost = ({
             <Toast.Action
               label={l`View post`}
               onPress={() => {
-                const {host: name, rkey} = new AtUri(postUri)
+                const {host: did, rkey} = new AtUri(postUri)
+                const handle = currentAccount?.handle
+                const name = handle && !isInvalidHandle(handle) ? handle : did
                 navigation.navigate('PostThread', {name, rkey})
               }}>
               <Trans context="Action to view the post the user just created">
@@ -1335,6 +1355,7 @@ export const ComposePost = ({
     setLangPrefs,
     queryClient,
     navigation,
+    currentAccount?.handle,
     composerState.draftId,
     composerState.originalLocalRefs,
     composerState.isDirty,
@@ -1459,6 +1480,8 @@ export const ComposePost = ({
       <ComposerFooter
         post={activePost}
         dispatch={dispatch}
+        // Polls only go on a new thread's first post, not on replies
+        canAddPoll={!replyTo && composerState.activePostIndex === 0}
         showAddButton={
           !isEmptyPost(activePost) && (!nextPost || !isEmptyPost(nextPost))
         }
@@ -1509,6 +1532,7 @@ export const ComposePost = ({
             isDirty={composerState.isDirty}
             isEditingDraft={!!composerState.draftId}
             canSaveDraft={allPostsWithinLimit}
+            hasPoll={hasPoll}
             textLength={thread.posts[0].richtext.text.length}>
             {missingAltError && <AltTextReminder error={missingAltError} />}
             <ErrorBanner
@@ -1608,6 +1632,12 @@ export const ComposePost = ({
                 ) : (
                   <Trans>You can only save drafts up to 1000 characters.</Trans>
                 )}
+                {allPostsWithinLimit && hasPoll && (
+                  <>
+                    {' '}
+                    <Trans>Polls aren’t saved in drafts.</Trans>
+                  </>
+                )}
               </Prompt.DescriptionText>
             </Prompt.Content>
             <Prompt.Actions>
@@ -1680,13 +1710,19 @@ let ComposerPost = memo(function ComposerPost({
   const {t: l} = useLingui()
   const {data: currentProfile} = useProfileQuery({did: currentDid})
   const richtext = post.richtext
-  const isTextOnly = !post.embed.link && !post.embed.quote && !post.embed.media
+  const isTextOnly =
+    !post.embed.link && !post.embed.quote && !post.embed.media && !post.poll
   const forceMinHeight = IS_WEB && isTextOnly && isActive
-  const selectTextInputPlaceholder = isReply
-    ? isFirstPost
-      ? l`Write your reply`
-      : l`Add another post`
-    : l`What's up?`
+  const selectTextInputPlaceholder = post.poll
+    ? l({
+        message: 'Ask a question…',
+        comment: 'Post composer placeholder when a poll is attached',
+      })
+    : isReply
+      ? isFirstPost
+        ? l`Write your reply`
+        : l`Add another post`
+      : l`What's up?`
   const discardPromptControl = Prompt.usePromptControl()
 
   const dispatchPost = useCallback(
@@ -1715,6 +1751,7 @@ let ComposerPost = memo(function ComposerPost({
 
   const onPhotoPasted = useCallback(
     async (uri: string) => {
+      if (post.poll) return
       if (
         uri.startsWith('data:video/') ||
         (IS_WEB && uri.startsWith('data:image/gif'))
@@ -1737,7 +1774,7 @@ let ComposerPost = memo(function ComposerPost({
         onImageAdd([res])
       }
     },
-    [post.id, onSelectVideo, onImageAdd, l],
+    [post.id, post.poll, onSelectVideo, onImageAdd, l],
   )
 
   useHideKeyboardOnBackground()
@@ -1808,7 +1845,8 @@ let ComposerPost = memo(function ComposerPost({
                 post.shortenedGraphemeLength > 0 ||
                 post.embed.media ||
                 post.embed.link ||
-                post.embed.quote
+                post.embed.quote ||
+                post.poll
               ) {
                 discardPromptControl.open()
               } else {
@@ -1843,6 +1881,20 @@ let ComposerPost = memo(function ComposerPost({
         clearVideo={() => onClearVideo(post.id)}
         isActivePost={isActive}
       />
+      {post.poll && (
+        <PollEditor
+          poll={post.poll}
+          hasQuestion={hasVisibleText(richtext.text)}
+          onAddOption={() => dispatchPost({type: 'poll_add_option'})}
+          onRemoveOption={optionId =>
+            dispatchPost({type: 'poll_remove_option', optionId})
+          }
+          onChangeOption={(optionId, text) =>
+            dispatchPost({type: 'poll_update_option', optionId, text})
+          }
+          onRemove={() => dispatchPost({type: 'poll_remove'})}
+        />
+      )}
     </View>
   )
 })
@@ -1864,6 +1916,7 @@ function ComposerTopBar({
   isDirty,
   isEditingDraft,
   canSaveDraft,
+  hasPoll,
   textLength,
   topBarAnimatedStyle,
   children,
@@ -1884,6 +1937,7 @@ function ComposerTopBar({
   isDirty: boolean
   isEditingDraft: boolean
   canSaveDraft: boolean
+  hasPoll: boolean
   textLength: number
   topBarAnimatedStyle: AnimatedStyle<ViewStyle>
   children?: React.ReactNode
@@ -1937,6 +1991,7 @@ function ComposerTopBar({
                 isEditingDraft={isEditingDraft}
                 isSaving={isSavingDraft}
                 canSaveDraft={canSaveDraft}
+                hasPoll={hasPoll}
                 textLength={textLength}
               />
             )}
@@ -2160,6 +2215,7 @@ function ComposerPills({
                 threadgate: nextThreadgate,
               })
             }}
+            hasPoll={!!thread.posts[0].poll}
             style={bottomBarAnimatedStyle}
           />
         )}
@@ -2200,6 +2256,7 @@ function ComposerPills({
 function ComposerFooter({
   post,
   dispatch,
+  canAddPoll,
   showAddButton,
   onSelectVideo,
   onAddPost,
@@ -2211,6 +2268,7 @@ function ComposerFooter({
 }: {
   post: PostDraft
   dispatch: (action: PostAction) => void
+  canAddPoll: boolean
   showAddButton: boolean
   onError: (error: string) => void
   onSelectVideo: (
@@ -2226,7 +2284,10 @@ function ComposerFooter({
 }) {
   const t = useTheme()
   const {t: l} = useLingui()
+  const ax = useAnalytics()
   const {gtPhone} = useBreakpoints()
+  const isPollsEnabled = ax.features.enabled(ax.features.PollsEnable)
+  const hasPoll = !!post.poll
   /*
    * Once we've allowed a certain type of asset to be selected, we don't allow
    * other types of media to be selected.
@@ -2252,7 +2313,7 @@ function ComposerFooter({
     isMediaSelectionDisabled = isMaxVideos
     selectedAssetsCount = 1
   } else {
-    isMediaSelectionDisabled = !!media
+    isMediaSelectionDisabled = !!media || hasPoll
   }
 
   const onImageAdd = useAddImagesWithCap(images.length, dispatch)
@@ -2341,11 +2402,31 @@ function ComposerFooter({
                 disabled={
                   media?.type === 'images' || media?.type === 'gallery'
                     ? isMaxImages
-                    : !!media
+                    : !!media || hasPoll
                 }
                 onAdd={onImageAdd}
               />
-              <SelectGifBtn onSelectGif={onSelectGif} disabled={!!media} />
+              <SelectGifBtn
+                onSelectGif={onSelectGif}
+                disabled={!!media || hasPoll}
+              />
+              {isPollsEnabled && canAddPoll && (
+                <PollButton
+                  onPress={() => {
+                    dispatch({type: 'poll_add'})
+                    // PollEditor focuses the first option once there's a question
+                    if (!hasVisibleText(post.richtext.text)) {
+                      textInputRef.current?.focus()
+                    }
+                  }}
+                  disabled={
+                    hasPoll ||
+                    !!media ||
+                    !!post.embed.quote ||
+                    !!post.embed.link
+                  }
+                />
+              )}
               {IS_WEB && gtPhone ? (
                 <EmojiPicker.Root nextFocusRef={textInputRef}>
                   <EmojiPicker.Trigger label={l`Open emoji picker`}>
@@ -2585,7 +2666,8 @@ function isEmptyPost(post: PostDraft) {
     post.richtext.text.trim().length === 0 &&
     !post.embed.media &&
     !post.embed.link &&
-    !post.embed.quote
+    !post.embed.quote &&
+    !post.poll
   )
 }
 

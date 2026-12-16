@@ -7,6 +7,10 @@ export type GateRegistryEntry = {
 
 export const NYXO_GATE_REGISTRY: Partial<Record<Features, GateRegistryEntry>> =
   {
+    [Features.PollsEnable]: {
+      label: 'Polls Enable',
+      description: '',
+    },
     [Features.PostEditingEnable]: {
       label: 'Post Editing Enable',
       description: '',
