@@ -161,14 +161,9 @@ msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# den} few {# dny} many {# dní} other {# dní}}"
 
 #. placeholder {0}: profile.followersCount
-#: src/screens/Atmosphere/components/AppCard/AppCardParts.tsx:114
+#: src/components/atmosphere/apps/AppCardParts.tsx:94
 msgid "{0, plural, one {# follower on Bluesky} other {# followers on Bluesky}}"
 msgstr ""
-
-#. placeholder {0}: knownFollowers.count
-#: src/screens/Atmosphere/components/AppCard/AppKnownFollowers.tsx:49
-msgid "{0, plural, one {# follower you know} other {# followers you know}}"
-msgstr "{0, plural, one {# sledující, kterého znáte} few {# sledující, které znáte} many {# sledujících, které znáte} other {# sledujících, které znáte}}"
 
 #. placeholder {0}: profile.followersCount ?? 0
 #: src/screens/Profile/ProfileFollowers.tsx:33
@@ -259,12 +254,6 @@ msgstr "{0, plural, one {# sekunda} few {# sekundy} many {# sekund} other {# sek
 #: src/view/shell/Drawer.tsx:560
 msgid "{0, plural, one {# unread item} other {# unread items}}"
 msgstr "{0, plural, one {# nepřečtená položka} few {# nepřečtené položky} many {# nepřečtených položek} other {# nepřečtených položek}}"
-
-#. At least this many apps are in the Atmosphere apps catalog, rounded down to a multiple of 10, e.g. "90+ apps in the Atmosphere".
-#. placeholder {0}: Math.floor(count / 10) * 10
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:228
-msgid "{0, plural, one {#+ app in the Atmosphere} other {#+ apps in the Atmosphere}}"
-msgstr ""
 
 #. How long it takes to read an article, in minutes. Displayed in a short form, e.g. "5m" for 5 minutes.
 #. placeholder {0}: view.readingTime
@@ -377,8 +366,14 @@ msgstr ""
 msgid "{0} and {1} added to chat"
 msgstr "Přidáno do konverzace: {0} a {1}"
 
+#. Screen reader text for the publication an article is from, then its author, e.g. “Field Notes by @alice.com”.
+#. placeholder {0}: view.publisher.title
+#: src/components/atmosphere/standardSite/Document.tsx:118
+msgid "{0} by {handle}"
+msgstr ""
+
 #. placeholder {0}: app.title
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:40
+#: src/components/atmosphere/apps/AppDialog.tsx:40
 msgid "{0} details"
 msgstr "Podrobnosti o {0}"
 
@@ -625,84 +620,68 @@ msgid "{accountCount, plural, one {# account} other {# accounts}}, {feedCount, p
 msgstr "{accountCount, plural, one {# účet} few {# účty} many {# účtů} other {# účtů}}, {feedCount, plural, one {# kanál} few {# kanály} many {# kanálů} other {# kanálů}}"
 
 #. Accessibility label for a like button, e.g. “Favorite, 3 favorites” or “Recommend, 3 recommendations”. Both parts are already translated.
-#: src/components/atmosphere/Likes/LikeButton.tsx:166
+#: src/components/atmosphere/LikeButton/index.tsx:204
 msgid "{action}, {countLabel}"
 msgstr ""
 
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:64
+msgid "{actor} and {others, plural, one {# other} other {# others}} recommended an article"
+msgstr ""
+
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:97
+msgid "{actor} and {others, plural, one {# other} other {# others}} subscribed to a publication"
+msgstr ""
+
 #. Two people recommended an article, e.g. "Eric and Dan recommended an article". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:58
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:57
 msgid "{actor} and {secondActor} recommended an article"
 msgstr ""
 
 #. Two people subscribed to a publication, e.g. "Eric and Dan subscribed to a publication". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:96
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:90
 msgid "{actor} and {secondActor} subscribed to a publication"
 msgstr ""
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:65
-msgid "{actor} and <0>{others, plural, one {# other} other {# others}}</0> recommended an article"
-msgstr "{actor} a <0>{others, plural, one {# další repostoval} few {# další repostovali} many {# dalších repotovalo} other {# dalších repostovalo}}</0> váš příspěvek"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:103
-msgid "{actor} and <0>{others, plural, one {# other} other {# others}}</0> subscribed to a publication"
-msgstr "{actor} a <0>{others, plural, one {# další} few {# další} many {# dalších} other {# dalších}}</0> se přihlásili k odběru publikace"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:145
-msgid "{actor} is live"
-msgstr "{actor} vysílá živě"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:138
-msgid "{actor} is live · <0>{count, plural, one {# livestream} other {# livestreams}}</0>"
-msgstr ""
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:125
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:116
 msgid "{actor} posted <0>{count, plural, one {# gallery} other {# galleries}}</0>"
 msgstr "{actor} přidal/a <0>{count, plural, one {# galerii} few {# galerie} many {# galerií} other {# galerií}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:132
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:123
 msgid "{actor} posted a gallery"
 msgstr "{actor} přidal/a galerii"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:37
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:38
 msgid "{actor} published <0>{count, plural, one {# article} other {# articles}}</0>"
 msgstr "{actor} publikoval/a <0>{count, plural, one {# článek} few {# články} many {# článků} other {# článků}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:44
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:45
 msgid "{actor} published an article"
 msgstr "{actor} publikoval/a článek"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:75
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:71
 msgid "{actor} recommended <0>{count, plural, one {# article} other {# articles}}</0>"
 msgstr "{actor} doporučil/a <0>{count, plural, one {# článek} few {# články} many {# článků} other {# článků}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:82
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:78
 msgid "{actor} recommended an article"
 msgstr "{actor} doporučil/a článek"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:113
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:104
 msgid "{actor} subscribed to <0>{count, plural, one {# publication} other {# publications}}</0>"
 msgstr "{actor} se přihlásil/a k odběru <0>{count, plural, one {# publikaci} few {# publikace} many {# publikací} other {# publikací}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:120
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:111
 msgid "{actor} subscribed to a publication"
 msgstr "{actor} se přihlásil k odběru publikace"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:156
-msgid "{actor} was live"
-msgstr "{actor} vysílal/a živě"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:149
-msgid "{actor} was live <0>{count, plural, one {# time} other {# times}}</0>"
-msgstr "{actor} vysílal/a živě <0>{count, plural, one {# krát} few {# krát} many {# krát} other {# krát}}</0>"
-
 #. Two people and a count of others recommended an article, e.g. "Eric, Dan, and 2 others recommended an article". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:50
-msgid "{actor}, {secondActor}, and <0>{others, plural, one {# other} other {# others}}</0> recommended an article"
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:51
+msgid "{actor}, {secondActor}, and {others, plural, one {# other} other {# others}} recommended an article"
 msgstr ""
 
 #. Two people and a count of others subscribed to a publication, e.g. "Eric, Dan, and 2 others subscribed to a publication". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:88
-msgid "{actor}, {secondActor}, and <0>{others, plural, one {# other} other {# others}}</0> subscribed to a publication"
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:84
+msgid "{actor}, {secondActor}, and {others, plural, one {# other} other {# others}} subscribed to a publication"
 msgstr ""
 
 #: src/screens/Moderation/index.tsx:178
@@ -716,7 +695,7 @@ msgstr "{count, plural, =0 {Žádné žádosti o připojení} one {# žádost o 
 #. Number of people subscribed to a publication.
 #. placeholder {0}: formatCount(i18n, count)
 #. placeholder {1}: formatCount(i18n, count)
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:293
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:456
 msgid "{count, plural, one {{0} subscriber} other {{1} subscribers}}"
 msgstr ""
 
@@ -724,14 +703,24 @@ msgstr ""
 msgid "{count, plural, one {# account} other {# accounts}}"
 msgstr "{count, plural, one {# účet} few {# účty} many {# účtů} other {# účtů}}"
 
-#. How many apps are in the Atmosphere apps catalog.
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:221
-msgid "{count, plural, one {# app in the Atmosphere} other {# apps in the Atmosphere}}"
-msgstr ""
-
 #: src/components/dms/SystemMessageGroup.tsx:38
 msgid "{count, plural, one {# chat update} other {# chat updates}}"
 msgstr "{count, plural, one {# aktualizace konverzace} few {# aktualizace konverzací} many {# aktualizací konverzací} other {# aktualizací konverzací}}"
+
+#. Below a few of someone’s articles, opens the rest of them.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:78
+msgid "{count, plural, one {# more article} other {# more articles}}"
+msgstr ""
+
+#. Below a few of someone’s photo galleries, opens the rest of them.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:93
+msgid "{count, plural, one {# more gallery} other {# more galleries}}"
+msgstr ""
+
+#. Below one of the publications someone subscribed to, opens the rest of them.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:85
+msgid "{count, plural, one {# more publication} other {# more publications}}"
+msgstr ""
 
 #. Number of people you follow who also follow this account
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:356
@@ -756,24 +745,9 @@ msgid "{count, plural, one {# unread item} other {# unread items}}"
 msgstr "{count, plural, one {# nepřečtená položka} few {# nepřečtené položky} many {# nepřečtených položek} other {# nepřečtených položek}}"
 
 #. Post view count.
-#: src/screens/PostThread/components/PostViewCount.tsx:81
+#: src/screens/PostThread/components/PostViewCount.tsx:105
 msgid "{count, plural, one {# view} other {# views}}"
 msgstr "{count, plural, one {# zobrazení} few {# zobrazení} many {# zobrazení} other {# zobrazení}}"
-
-#. Below a list of someone’s articles, opens the rest of them.
-#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:203
-msgid "{count, plural, one {+# more article} other {+# more articles}}"
-msgstr ""
-
-#. Below a list of someone’s photo galleries, opens the rest of them.
-#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:210
-msgid "{count, plural, one {+# more gallery} other {+# more galleries}}"
-msgstr ""
-
-#. Below a list of publications someone subscribed to, opens the rest of them.
-#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:218
-msgid "{count, plural, one {+# more publication} other {+# more publications}}"
-msgstr ""
 
 #: src/features/profileLinks/components/ProfileLinks.tsx:363
 msgid "{count, plural, one {Show # more link} other {Show # more links}}"
@@ -819,16 +793,6 @@ msgstr "{estimatedTimeHrs, plural, one {hodina} few {hodiny} many {hodin} other 
 #: src/screens/SignupQueued.tsx:240
 msgid "{estimatedTimeMins, plural, one {minute} other {minutes}}"
 msgstr "{estimatedTimeMins, plural, one {minuta} few {minuty} many {minut} other {minut}}"
-
-#. Number of people who favorited (liked) a photo gallery, read out by screen readers.
-#: src/components/atmosphere/Gallery/GalleryCountPills.tsx:34
-msgid "{favoriteCount, plural, one {{favoriteCountText} favorite} other {{favoriteCountText} favorites}}"
-msgstr ""
-
-#. Screen reader summary of a photo gallery, e.g. “3 favorites, 12 photos”. Both counts are already translated.
-#: src/components/atmosphere/Gallery/GalleryCountPills.tsx:44
-msgid "{favorites}, {photos}"
-msgstr ""
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:83
 msgid "{feedCount, plural, one {# feed} other {# feeds}}"
@@ -913,7 +877,7 @@ msgstr "{joinedAllTimeCount, plural, one {# uživatel se připojil} few {# uživ
 #. How many of a publication’s subscribers the viewer follows, after the number of subscribers, e.g. “31 subscribers · 2 you follow”.
 #. placeholder {0}: formatCount(i18n, knownCount)
 #. placeholder {1}: formatCount(i18n, knownCount)
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:301
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:464
 msgid "{knownCount, plural, one {{0} you follow} other {{1} you follow}}"
 msgstr ""
 
@@ -951,17 +915,15 @@ msgid "{length} out of {MAX_PRONOUNS} characters"
 msgstr "{length} z {MAX_PRONOUNS} znaků"
 
 #. Number of people who favorited (liked) a photo gallery, read out by screen readers. {count} is already formatted.
-#: src/components/atmosphere/Likes/LikeButton.tsx:111
+#: src/components/atmosphere/LikeButton/index.tsx:127
 msgid "{likeCount, plural, one {{count} favorite} other {{count} favorites}}"
 msgstr ""
 
 #. Number of people who recommended (liked) an article, read out by screen readers. {count} is already formatted.
-#: src/components/atmosphere/Likes/LikeButton.tsx:137
+#: src/components/atmosphere/LikeButton/index.tsx:160
 msgid "{likeCount, plural, one {{count} recommendation} other {{count} recommendations}}"
 msgstr ""
 
-#. Accessibility label for a like count on a card.
-#: src/screens/Atmosphere/activity/components/CardStats.tsx:31
 #: src/screens/Post/PostEditHistory.tsx:292
 msgid "{likeCount, plural, one {# like} other {# likes}}"
 msgstr "{likeCount, plural, one {# označení To se mi líbí} few {# označení To se mi líbí} many {# označení To se mi líbí} other {# označení To se mi líbí}}"
@@ -1043,6 +1005,11 @@ msgstr "{name} a {secondName} repostovali váš příspěvek"
 msgid "{name} and {secondName} reposted your repost"
 msgstr "{name} a {secondName} repostovali váš repost"
 
+#. The publication an article is from, then its author, e.g. “Field Notes by @alice.com”.
+#: src/components/atmosphere/standardSite/Document.tsx:354
+msgid "{name} by <0>{handle}</0>"
+msgstr ""
+
 #: src/screens/Notifications/components/NotificationItem/kinds/profile.tsx:196
 msgid "{name} followed you back"
 msgstr "{name} vás také začal(a) sledovat"
@@ -1122,16 +1089,7 @@ msgid "{numMatches, plural, one {# contact found} other {# contacts found}}"
 msgstr "{numMatches, plural, one {nalezen # kontakt} few {nalezeny # kontakty} many {nalezeno # kontaktu} other {nalezeno # kontaktů}}"
 
 #. Number of photos in a gallery, read out by screen readers.
-#: src/components/atmosphere/Gallery/GalleryCountPills.tsx:27
-msgid "{photoCount, plural, one {{photoCountText} photo} other {{photoCountText} photos}}"
-msgstr ""
-
-#. Accessibility label for the number of photos in a gallery.
-#. Number of photos in a gallery, read out by screen readers.
-#. Number of photos in a gallery.
-#: src/components/atmosphere/PhotoCard/index.tsx:62
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:98
-#: src/screens/Atmosphere/activity/components/CardStats.tsx:44
+#: src/components/atmosphere/PhotoCard/index.tsx:60
 msgid "{photoCount, plural, one {# photo} other {# photos}}"
 msgstr "{photoCount, plural, one {# fotka} few {# fotky} many {# fotek} other {# fotek}}"
 
@@ -1212,21 +1170,19 @@ msgstr "{requestCount}+ požadavků"
 msgid "{serviceName} removed your content for violating our <0>Community Guidelines</0>."
 msgstr "Služba {serviceName} odstranila váš obsah za porušení našich <0>pokynů komunity</0>."
 
-#. Number of people subscribed to a publication.
-#. placeholder {0}: formatCount(i18n, subscriberCount)
-#. placeholder {1}: formatCount(i18n, subscriberCount)
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:99
-msgid "{subscriberCount, plural, one {{0} subscriber} other {{1} subscribers}}"
-msgstr ""
-
 #. When and on which app the activity happened, e.g. "6h ago on pckt". {timeElapsed} is already translated. The app name includes its icon. You can reorder the time and app name, e.g. "<0>{appName}</0>で{timeElapsed}".
-#: src/screens/Atmosphere/activity/components/ActivityHeader.tsx:68
+#: src/screens/Atmosphere/ActivityTab/components/ActivityHeader.tsx:80
 msgid "{timeElapsed} on <0>{appName}</0>"
 msgstr "{timeElapsed} v <0>{appName}</0>"
 
 #: src/screens/SavedFeeds.tsx:759
 msgid "{title}. {description}"
 msgstr "{title}. {description}"
+
+#. Names a few articles, publications or galleries in a list, then counts the others, e.g. “Lab Notes, The Tropopause and 4 more”.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:109
+msgid "{unnamed, plural, one {{list} and # more} other {{list} and # more}}"
+msgstr ""
 
 #: src/screens/Settings/Settings.tsx:210
 #: src/view/shell/Drawer.tsx:707
@@ -1259,6 +1215,11 @@ msgstr "@{0} na Bluesky"
 #: src/components/Post/Embed/AtCard/index.tsx:160
 msgid "@{displayedHandle}"
 msgstr "@{displayedHandle}"
+
+#. Rank of an app in a ranked list, e.g. “#1”.
+#: src/components/atmosphere/apps/AppListCard.tsx:125
+msgid "#{rank}"
+msgstr ""
 
 #. Number of images beyond the first 3
 #. placeholder {0}: labels.length
@@ -1421,7 +1382,7 @@ msgstr "<0>{0}</0> {1, plural, one {uložení} few {uložení} many {uložení} 
 
 #. Post view count. The number is bold and may use compact notation, such as 1.8K.
 #. placeholder {0}: formatCount(count)
-#: src/screens/PostThread/components/PostViewCount.tsx:91
+#: src/screens/PostThread/components/PostViewCount.tsx:117
 msgid "<0>{0}</0> {count, plural, one {view} other {views}}"
 msgstr "<0>{0}</0> {count, plural, one {zobrazení} few {zobrazení} many {zobrazení} other {zobrazení}}"
 
@@ -1616,7 +1577,7 @@ msgstr "Malá kawaii scéna bez zaznamenaného poměru stran"
 msgid "About"
 msgstr "Informace"
 
-#: src/screens/Atmosphere/index.tsx:137
+#: src/screens/Atmosphere/index.tsx:139
 msgid "About the Atmosphere"
 msgstr ""
 
@@ -1813,12 +1774,12 @@ msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr "Aktivní index {0} (z {1}), {2} uživatelské navigační události"
 
 #: src/Navigation.tsx:218
-#: src/screens/Atmosphere/ActivityList/index.tsx:55
-#: src/screens/Atmosphere/index.tsx:59
+#: src/screens/Atmosphere/ActivityList/index.tsx:53
+#: src/screens/Atmosphere/index.tsx:64
 msgid "Activity"
 msgstr "Aktivita"
 
-#: src/lib/hooks/useNotificationHandler.ts:272
+#: src/lib/notifications/channels.ts:52
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:105
 #: src/screens/Settings/NotificationSettings/index.tsx:228
 msgid "Activity from others"
@@ -2191,7 +2152,6 @@ msgstr "alice@example.com"
 
 #. the default tab in the interests tab bar
 #: src/components/dms/ReactionsDialog.tsx:292
-#: src/screens/Atmosphere/AppsTab.tsx:37
 #: src/screens/Onboarding/StepSuggestedAccounts/index.tsx:205
 msgid "All"
 msgstr "Vše"
@@ -2251,13 +2211,13 @@ msgstr ""
 msgid "Allow anyone to reply"
 msgstr "Povolit komukoliv odpovědět"
 
-#: src/screens/Messages/Settings.tsx:156
-#: src/screens/Messages/Settings.tsx:171
+#: src/screens/Messages/Settings.tsx:161
+#: src/screens/Messages/Settings.tsx:176
 msgid "Allow direct messages from"
 msgstr "Povolit přímé zprávy od"
 
-#: src/screens/Messages/Settings.tsx:202
-#: src/screens/Messages/Settings.tsx:224
+#: src/screens/Messages/Settings.tsx:207
+#: src/screens/Messages/Settings.tsx:229
 msgid "Allow group chat invites from"
 msgstr "Povolit skupinové pozvánky z"
 
@@ -2396,11 +2356,11 @@ msgstr "Nastala chyba při generování Startovacího balíčku. Chcete to zkusi
 msgid "An error occurred while hiding suggestion. {0}"
 msgstr "Došlo k chybě při skrývání návrhu. {0}"
 
-#: src/components/Post/Embed/VideoEmbed/index.tsx:251
+#: src/components/Post/Embed/VideoEmbed/index.tsx:299
 msgid "An error occurred while loading the video. Please try again later."
 msgstr "Při načítání videa došlo k chybě. Opakujte akci později."
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:420
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:457
 msgid "An error occurred while loading the video. Please try again."
 msgstr "Při načítání videa došlo k chybě. Opakujte akci."
 
@@ -2435,7 +2395,7 @@ msgstr "Při nahrávání videa došlo k chybě. Zkontrolujte prosím připojen�
 msgid "An error occurred. {0}"
 msgstr "Došlo k chybě. {0}"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:108
+#: src/screens/PostThread/components/PostViewCount.tsx:136
 msgid "An estimate of how many times people saw your post on Bluesky. No one else can see this number."
 msgstr ""
 
@@ -2483,7 +2443,7 @@ msgstr "Došlo k chybě, zkuste to prosím znovu."
 msgid "An mockup of a iPhone showing the Bluesky app open to the profile of a verified user with a blue checkmark next to their display name."
 msgstr "Maketa iPhonu zobrazující aplikaci Bluesky otevřenou na profilu ověřeného uživatele s modrou fajfkou vedle zobrazovaného jména."
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:51
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:51
 msgid "An open network of connected apps. Bluesky is one of them, so you’re already part of it!"
 msgstr ""
 
@@ -2681,12 +2641,12 @@ msgctxt "toast"
 msgid "Appeal submitted"
 msgstr "Odvolání bylo podáno"
 
-#: src/screens/Takendown.tsx:115
-#: src/screens/Takendown.tsx:141
+#: src/screens/Takendown.tsx:119
+#: src/screens/Takendown.tsx:145
 msgid "Appeal suspension"
 msgstr "Odvolání pozastaveno"
 
-#: src/screens/Takendown.tsx:118
+#: src/screens/Takendown.tsx:122
 msgid "Appeal Suspension"
 msgstr "Odvolat se proti pozastavení"
 
@@ -2734,7 +2694,7 @@ msgstr "Použít žádost o přijetí změn"
 msgid "Apply update from this channel"
 msgstr "Použít aktualizaci z tohoto kanálu"
 
-#: src/screens/Atmosphere/index.tsx:69
+#: src/screens/Atmosphere/index.tsx:72
 msgid "Apps"
 msgstr "Aplikace"
 
@@ -2838,13 +2798,13 @@ msgstr "Článek"
 msgid "Article by {authorName}"
 msgstr "Článek od {authorName}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:148
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:132
 msgid "Article options"
 msgstr "Možnosti článku"
 
 #. Accessibility label for a preview of the article the viewer just recommended. {title} is its title, written by its author.
 #. placeholder {0}: subject.view.title
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:200
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:199
 msgid "Article: {0}"
 msgstr ""
 
@@ -2886,7 +2846,7 @@ msgid "AT Protocol FAQ"
 msgstr "Často kladené otázky k protokolu AT"
 
 #: src/Navigation.tsx:213
-#: src/screens/Atmosphere/index.tsx:87
+#: src/screens/Atmosphere/index.tsx:89
 #: src/view/shell/desktop/LeftNav.tsx:774
 #: src/view/shell/Drawer.tsx:585
 msgid "Atmosphere"
@@ -2894,11 +2854,11 @@ msgstr "Atmosféra"
 
 #. Name for a feature flag
 #: src/analytics/features/index.ts:96
-#: src/screens/Atmosphere/index.tsx:54
+#: src/screens/Atmosphere/index.tsx:59
 msgid "Atmosphere Screen"
 msgstr ""
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:16
+#: src/components/atmosphere/apps/categories.ts:16
 msgid "Audio"
 msgstr "Audio"
 
@@ -3014,12 +2974,12 @@ msgid "Banned user returning"
 msgstr "Vracení zakázaného uživatele"
 
 #. Recommendation reason in the Activity feed: the content was posted by someone the viewer follows.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:68
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:63
 msgid "Based on people you follow"
 msgstr ""
 
 #. Recommendation reason: the content was posted by someone the viewer interacts with, not necessarily someone they follow.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:74
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:69
 msgid "Based on people you interact with"
 msgstr ""
 
@@ -3031,13 +2991,13 @@ msgstr "Podle polohy vašeho zařízení se domníváme, že se nacházíte v <0
 msgid "Based on your device's location, we think you're in <0>{region}</0>."
 msgstr "Podle polohy vašeho zařízení se domníváme, že se nacházíte v <0>{region}</0>."
 
-#. Recommendation reason. The topic is an already translated interest name, such as Photography or Video Games.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:97
+#. Recommendation reason. The topic is an already translated interest name, such as Photography or Video Games, lowercased in English.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:92
 msgid "Based on your interest in {topic}"
 msgstr ""
 
 #. Recommendation reason for a topic-based recommendation when its topic has no known translated label.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:102
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:97
 msgid "Based on your interests"
 msgstr ""
 
@@ -3098,7 +3058,7 @@ msgid "Begin the age assurance process by completing the fields below."
 msgstr "Začněte proces zajištění věku vyplněním níže uvedených polí."
 
 #: src/components/BetaTag.tsx:23
-#: src/screens/Atmosphere/index.tsx:105
+#: src/screens/Atmosphere/index.tsx:107
 msgid "Beta"
 msgstr "Beta"
 
@@ -3219,7 +3179,7 @@ msgstr "Blokovat uživatele a/nebo smazat tuto konverzaci"
 msgid "Block user and/or leave this conversation"
 msgstr "Blokovat uživatele a/nebo opustit tuto konverzaci"
 
-#: src/components/Post/Embed/index.tsx:282
+#: src/components/Post/Embed/index.tsx:285
 #: src/features/postImage/components/StoryImage.tsx:1193
 msgid "Blocked"
 msgstr "Zablokováno"
@@ -3257,9 +3217,14 @@ msgstr "Blokování nebrání použití štítků na Vašem účtu, ale zabrán�
 msgid "Blog"
 msgstr "Blog"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:9
+#: src/components/atmosphere/apps/categories.ts:9
 msgid "Blogging"
 msgstr "Blogování"
+
+#. Under the “Featured apps” heading in the Activity feed.
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:64
+msgid "Blogging, photos, livestreams and more"
+msgstr ""
 
 #. Advanced search: Examples of hashtags
 #: src/screens/Search/components/AdvancedSearchDialog/hooks.tsx:17
@@ -3330,7 +3295,7 @@ msgstr "Moderátorská služba Bluesky"
 msgid "Bluesky needs camera access to scan QR codes from other profiles."
 msgstr "Bluesky potřebuje přístup k fotoaparátu pro skenování QR kódů z jiných profilů."
 
-#: src/screens/Takendown.tsx:214
+#: src/screens/Takendown.tsx:218
 msgid "Bluesky Social Terms of Service"
 msgstr "Podmínky služby Bluesky Social"
 
@@ -3432,7 +3397,7 @@ msgstr "Procházet téma {0}"
 msgid "Browse topic {displayName}"
 msgstr "Procházet téma {displayName}"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:69
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:69
 msgid "Built on the AT Protocol, so your identity, connections and posts aren’t locked inside one platform."
 msgstr ""
 
@@ -3465,33 +3430,13 @@ msgstr ""
 msgid "By {0}"
 msgstr "Od {0}"
 
-#. Under the name of the publication an article was published in. The handle links to the author's profile.
-#. Under the name of the publication an article was published in. The handle links to the author's profile.
-#: src/components/atmosphere/StandardSite/Document.tsx:395
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:156
-msgid "by {authorLink}"
-msgstr ""
-
-#. Under the name of the publication an article was published in: the author's linked handle and the app, whose name includes its icon.
-#. Under the name of the publication an article was published in: the author's linked handle and the app, whose name includes its icon.
-#: src/components/atmosphere/StandardSite/Document.tsx:391
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:152
-msgid "by {authorLink} on {appName}"
-msgstr ""
-
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:88
 msgid "By {authorName}"
 msgstr "Od {authorName}"
 
-#. Under the name of a publication: who writes it, e.g. "by @alice.com". The handle links to their profile.
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:259
-msgid "by {handleLink}"
-msgstr ""
-
-#. Under the name of a publication: who writes it and the app it is on, e.g. "by @alice.com on Leaflet". The handle links to their profile, and the app name includes its icon.
-#. placeholder {0}: provider.name
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:252
-msgid "by {handleLink} on <0>{0}</0>"
+#. Under the name of a publication: who writes it, e.g. “by @alice.com”.
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:228
+msgid "by {handle}"
 msgstr ""
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:54
@@ -3500,7 +3445,6 @@ msgid "By {name}"
 msgstr "Od {name}"
 
 #. placeholder {0}: authorProfile.handle
-#: src/components/atmosphere/StandardSite/StandardSiteMetaRow.tsx:58
 #: src/components/Post/Embed/StandardSiteEmbed/StandardSiteMetaRow.tsx:77
 msgid "by @{0}"
 msgstr "od @{0}"
@@ -3512,11 +3456,6 @@ msgstr "od @{0}"
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:550
 msgid "By <0>{0}</0>"
 msgstr "Od <0>{0}</0>"
-
-#. Under the name of a publication: who writes it, e.g. "by @alice.com". The handle links to their profile.
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:84
-msgid "by <0>{handle}</0>"
-msgstr ""
 
 #. The group chat creator, in the format 'By {displayName}'.
 #: src/components/dms/ChatInvite/Card.tsx:86
@@ -3605,8 +3544,8 @@ msgstr "Je vyžadován přístup ke kameře"
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:242
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:248
 #: src/screens/Settings/Settings.tsx:341
-#: src/screens/Takendown.tsx:103
-#: src/screens/Takendown.tsx:106
+#: src/screens/Takendown.tsx:107
+#: src/screens/Takendown.tsx:110
 #: src/view/com/composer/Composer.tsx:1958
 #: src/view/com/composer/Composer.tsx:1969
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:44
@@ -3692,7 +3631,7 @@ msgstr "Karty, které zasahují až k okrajům kontejneru"
 msgid "Cards that change"
 msgstr "Karty, které se mění"
 
-#: src/components/Gallery/index.tsx:458
+#: src/components/Gallery/index.tsx:471
 msgid "carousel"
 msgstr "karusel"
 
@@ -3801,7 +3740,6 @@ msgstr "Změna hesla vás odhlásí. Budete se muset znovu přihlásit s novým 
 msgid "Channel"
 msgstr "Kanál"
 
-#: src/lib/hooks/useNotificationHandler.ts:191
 #: src/Navigation.tsx:680
 #: src/view/shell/bottom-bar/BottomBar.tsx:246
 #: src/view/shell/desktop/LeftNav.tsx:761
@@ -3829,13 +3767,9 @@ msgstr "Odkaz na pozvánku na konverzaci již není k dispozici"
 msgid "Chat locked"
 msgstr "Konverzace uzamknuta"
 
-#: src/lib/hooks/useNotificationHandler.ts:204
-msgid "Chat messages - silent"
-msgstr "Zprávy v konverzaci - tiché"
-
-#: src/lib/hooks/useNotificationHandler.ts:195
-msgid "Chat messages - sound"
-msgstr "Zprávy v konverzaci - zvuk"
+#: src/lib/notifications/channels.ts:37
+msgid "Chat messages"
+msgstr ""
 
 #: src/components/dms/ConvoMenu.tsx:206
 msgctxt "toast"
@@ -3877,11 +3811,11 @@ msgstr "Žádosti o konverzaci"
 #: src/screens/Messages/ChatList.tsx:101
 #: src/screens/Messages/ChatList.tsx:671
 #: src/screens/Messages/ChatList.tsx:681
-#: src/screens/Messages/Settings.tsx:48
+#: src/screens/Messages/Settings.tsx:53
 msgid "Chat settings"
 msgstr "Nastavení konverzace"
 
-#: src/screens/Messages/Settings.tsx:147
+#: src/screens/Messages/Settings.tsx:152
 msgid "Chat Settings"
 msgstr "Nastavení konverzace"
 
@@ -4420,7 +4354,7 @@ msgstr "Kontakty odstraněny"
 msgid "Content"
 msgstr "Obsah"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:118
+#: src/screens/PostThread/components/PostViewCount.tsx:146
 #: src/screens/Settings/ContentAndMediaSettings.tsx:94
 #: src/screens/Settings/Settings.tsx:232
 #: src/screens/Settings/Settings.tsx:235
@@ -4584,7 +4518,7 @@ msgstr "Verze sestavení zkopírována do schránky"
 msgid "Copied link to clipboard"
 msgstr "Odkaz zkopírován do schránky"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:394
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:350
 #: src/components/dms/ChatInvite/Root.tsx:100
 #: src/components/dms/MessageContextMenu.tsx:96
 #: src/components/PostControls/DiscoverDebug.tsx:36
@@ -4623,7 +4557,7 @@ msgstr ""
 msgid "Copy App Password"
 msgstr "Kopírovat heslo aplikace"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:194
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:171
 msgid "Copy article AT URI"
 msgstr "Kopírovat AT URI článku"
 
@@ -4648,7 +4582,7 @@ msgstr "Kopírovat kód"
 msgid "Copy DID"
 msgstr "Kopírovat DID"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:198
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:176
 msgid "Copy gallery AT URI"
 msgstr "Kopírovat AT URI galerie"
 
@@ -4660,7 +4594,7 @@ msgstr "Kopírovat hostitele"
 msgid "Copy invite link"
 msgstr "Kopírovat odkaz na pozvánku"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:43
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:92
 #: src/components/dms/ChatInvite/Root.tsx:92
 #: src/components/ShareDialog/ShareSheet.tsx:179
 #: src/components/StarterPack/ShareDialog.tsx:116
@@ -4694,10 +4628,6 @@ msgstr "Kopírovat odkaz do profilu"
 msgid "Copy link to Starter Pack"
 msgstr "Kopírovat odkaz na Startovací balíček"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:200
-msgid "Copy livestream AT URI"
-msgstr "Kopírovat AT URI živého vysílání"
-
 #: src/components/dms/MessageContextMenu.tsx:198
 #: src/components/dms/MessageContextMenu.tsx:202
 msgid "Copy message text"
@@ -4713,7 +4643,7 @@ msgstr "Kopírovat příspěvek at:// URI"
 msgid "Copy post text"
 msgstr "Kopírovat text příspěvku"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:196
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:173
 msgid "Copy publication AT URI"
 msgstr "Kopírovat AT URI publikace"
 
@@ -4781,12 +4711,12 @@ msgstr "Nelze opustit konverzaci"
 msgid "Could not leave chat."
 msgstr "Nelze opustit konverzaci."
 
-#: src/screens/Atmosphere/ActivityList/index.tsx:118
-#: src/screens/Atmosphere/ActivityTab/index.tsx:118
+#: src/screens/Atmosphere/ActivityList/index.tsx:116
+#: src/screens/Atmosphere/ActivityTab/index.tsx:135
 msgid "Could not load activity. Please try again."
 msgstr "Nepodařilo se načíst aktivitu. Zkuste to prosím znovu."
 
-#: src/screens/Atmosphere/AppsTab.tsx:81
+#: src/screens/Atmosphere/AppsTab/index.tsx:123
 msgid "Could not load Atmosphere content. Please try again."
 msgstr "Nepodařilo se načíst obsah Atmosphere. Zkuste to prosím znovu."
 
@@ -4830,7 +4760,7 @@ msgstr "Nelze uložit změny: {0}"
 msgid "Could not share – please try again"
 msgstr "Sdílení se nezdařilo – zkuste to prosím znovu"
 
-#: src/state/queries/moderation-inbox.ts:313
+#: src/state/queries/moderation-inbox.ts:317
 #: src/state/queries/notifications/settings.ts:123
 msgid "Could not update notification settings"
 msgstr "Nelze aktualizovat nastavení oznámení"
@@ -4882,17 +4812,17 @@ msgstr ""
 msgid "Couldn’t share the image"
 msgstr ""
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:268
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:286
 msgctxt "toast"
 msgid "Couldn’t update your favorite"
 msgstr ""
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:262
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:280
 msgctxt "toast"
 msgid "Couldn’t update your recommendation"
 msgstr ""
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:274
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:292
 msgctxt "toast"
 msgid "Couldn’t update your subscription"
 msgstr ""
@@ -5013,7 +4943,7 @@ msgstr "Vytvořit nový účet"
 msgid "Create or modify an invite link for this group chat"
 msgstr "Vytvořit nebo upravit pozvánku pro tuto skupinovou konverzaci"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:64
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:113
 msgid "Create post"
 msgstr "Vytvořit příspěvek"
 
@@ -5268,7 +5198,7 @@ msgstr "Smazat tento seznam?"
 msgid "Delete this post?"
 msgstr "Smazat tento příspěvek?"
 
-#: src/components/Post/Embed/index.tsx:275
+#: src/components/Post/Embed/index.tsx:278
 #: src/features/postImage/components/StoryImage.tsx:1191
 msgid "Deleted"
 msgstr "Smazáno"
@@ -5325,7 +5255,7 @@ msgstr "Odpojit citaci"
 msgid "Detach quote post?"
 msgstr "Odpojit citaci příspěvku?"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:15
+#: src/components/atmosphere/apps/categories.ts:15
 msgid "Dev"
 msgstr "Vývoj"
 
@@ -5478,7 +5408,7 @@ msgctxt "feed-name"
 msgid "Discover"
 msgstr "Objevovat"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:75
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:75
 msgid "Discover apps, see what people are making, and keep up with people you follow."
 msgstr ""
 
@@ -5500,6 +5430,7 @@ msgstr "Objevte nové kanály"
 #: src/components/Dialog/index.tsx:606
 #: src/features/appQrCard/index.tsx:243
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:88
+#: src/screens/Atmosphere/ActivityTab/components/FeedHint.tsx:49
 msgid "Dismiss"
 msgstr "Odmítnout"
 
@@ -5636,7 +5567,7 @@ msgstr "Dvojitým klepnutím nebo dlouhým stisknutím zprávy přidáte reakci"
 msgid "Double tap to close the dialog"
 msgstr "Dvojitým klepnutím zavřete dialog"
 
-#: src/screens/VideoFeed/index.tsx:1293
+#: src/screens/VideoFeed/index.tsx:1353
 msgid "Double tap to like"
 msgstr "Dvojitým klepnutím dáte lajk"
 
@@ -5912,7 +5843,7 @@ msgid "Edit post, {0} left"
 msgstr ""
 
 #. Name for a feature flag
-#: src/analytics/features/index.ts:164
+#: src/analytics/features/index.ts:165
 msgid "Edit posts"
 msgstr ""
 
@@ -5984,12 +5915,16 @@ msgstr "Vzdělávání"
 msgid "Either the creator of this list has blocked you or you have blocked the creator."
 msgstr "Tvůrce tohoto seznamu vás buď zablokoval, nebo jste vy zablokovali tvůrce."
 
-#. Share target that opens the email app
-#: src/components/ShareDialog/SharePlatformIcon.tsx:195
 #: src/screens/Settings/AccountSettings.tsx:74
 #: src/screens/Signup/StepInfo/index.tsx:237
 msgid "Email"
 msgstr "E-mail"
+
+#. Share target that opens the email app, i.e. “send by email”, not “email address”
+#: src/components/ShareDialog/SharePlatformIcon.tsx:196
+msgctxt "share target"
+msgid "Email"
+msgstr ""
 
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:69
 msgctxt "toast"
@@ -6039,7 +5974,7 @@ msgstr "Vložit příspěvek"
 msgid "Embed this post in your website. Simply copy the following snippet and paste it into the HTML code of your website."
 msgstr "Vložte tento příspěvek na svůj web. Stačí zkopírovat následující úryvek a vložit jej do HTML kódu vašeho webu."
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx:81
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx:86
 msgid "Embedded video player"
 msgstr "Vestavěný přehrávač videa"
 
@@ -6132,11 +6067,6 @@ msgstr "Závěrečná karta"
 msgid "End of feed"
 msgstr "Konec kanálu"
 
-#. Badge on a livestream thumbnail after the stream has ended. Keep it very short.
-#: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:170
-msgid "ENDED"
-msgstr "UKONČENO"
-
 #: src/features/polls/PollCard.tsx:176
 msgid "Ends voting now and shows the final results"
 msgstr ""
@@ -6210,7 +6140,7 @@ msgstr "Zadejte své heslo"
 msgid "Enter your username and password"
 msgstr "Zadejte své uživatelské jméno a heslo"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:195
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:228
 msgid "Enters full screen"
 msgstr "Přejde do režimu celé obrazovky"
 
@@ -6260,7 +6190,7 @@ msgstr "Chyba: {error}"
 msgid "Eurosky"
 msgstr ""
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:17
+#: src/components/atmosphere/apps/categories.ts:17
 msgid "Events"
 msgstr "Události"
 
@@ -6281,12 +6211,12 @@ msgstr "Na tento příspěvek může odpovědět kdokoli."
 msgid "Everyone"
 msgstr "Všichni"
 
-#: src/screens/Messages/Settings.tsx:93
+#: src/screens/Messages/Settings.tsx:98
 msgctxt "allow group chat invites from"
 msgid "Everyone"
 msgstr "Všichni"
 
-#: src/screens/Messages/Settings.tsx:78
+#: src/screens/Messages/Settings.tsx:83
 msgctxt "allow messages from"
 msgid "Everyone"
 msgstr "Všichni"
@@ -6344,7 +6274,7 @@ msgstr "Rozbalit text příspěvku"
 msgid "Expands list of users"
 msgstr "Rozbalí seznam uživatelů"
 
-#: src/screens/VideoFeed/index.tsx:1178
+#: src/screens/VideoFeed/index.tsx:1237
 msgid "Expands or collapses post text"
 msgstr "Rozbalí nebo sbalí text příspěvku"
 
@@ -6401,8 +6331,8 @@ msgstr "Prozkoumat"
 msgid "Explore apps and activity from across the Atmosphere."
 msgstr ""
 
-#: src/screens/Messages/Settings.tsx:329
-#: src/screens/Messages/Settings.tsx:338
+#: src/screens/Messages/Settings.tsx:366
+#: src/screens/Messages/Settings.tsx:375
 #: src/screens/Settings/components/ExportCarDialog.tsx:134
 msgid "Export my chat data"
 msgstr "Exportovat data mých konverzací"
@@ -6588,7 +6518,7 @@ msgid "Failed to load feeds preferences"
 msgstr "Nepodařilo se načíst předvolby kanálů"
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:85
-#: src/screens/Messages/Settings.tsx:369
+#: src/screens/Messages/Settings.tsx:406
 #: src/screens/ModerationInbox/Settings.tsx:53
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:112
 #: src/screens/Settings/NotificationSettings/index.tsx:151
@@ -6635,7 +6565,7 @@ msgstr "Nepodařilo se označit všechny konverzace jako přečtené"
 msgid "Failed to mark all requests as read"
 msgstr "Nepodařilo se označit všechny žádosti jako přečtené"
 
-#: src/state/queries/moderation-inbox.ts:339
+#: src/state/queries/moderation-inbox.ts:343
 msgid "Failed to mark as read. Please try again."
 msgstr "Nepodařilo se označit jako přečtené. Zkuste to prosím znovu."
 
@@ -6778,7 +6708,7 @@ msgstr "Nepodařilo se aktualizovat kanály"
 msgid "Failed to update notification declaration"
 msgstr "Nepodařilo se aktualizovat deklaraci oznámení"
 
-#: src/screens/Messages/Settings.tsx:110
+#: src/screens/Messages/Settings.tsx:115
 msgid "Failed to update settings"
 msgstr "Nepodařilo se aktualizovat nastavení"
 
@@ -6804,12 +6734,12 @@ msgid "False information about elections"
 msgstr "Nepravdivé informace o volbách"
 
 #. Button that favorites (likes) a photo gallery
-#: src/components/atmosphere/Likes/LikeButton.tsx:125
+#: src/components/atmosphere/LikeButton/index.tsx:141
 msgid "Favorite"
 msgstr ""
 
 #. Tooltip shown when hovering the heart button on a photo gallery. Favoriting is like liking a post. Keep it short; it names the action, not its state.
-#: src/components/atmosphere/Likes/LikeButton.tsx:105
+#: src/components/atmosphere/LikeButton/index.tsx:121
 msgctxt "tooltip"
 msgid "Favorite"
 msgstr ""
@@ -6824,8 +6754,13 @@ msgstr ""
 msgid "Feature Gates"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:64
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:145
+#. Heading for a carousel of apps picked by Bluesky.
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:71
+msgid "Featured"
+msgstr ""
+
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:63
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:133
 msgid "Featured apps"
 msgstr "Doporučené aplikace"
 
@@ -6877,7 +6812,7 @@ msgid "Feed menu"
 msgstr "Nabídka kanálu"
 
 #. Name for a feature flag
-#: src/analytics/features/index.ts:183
+#: src/analytics/features/index.ts:184
 msgid "Feed rendering improvements"
 msgstr "Vylepšení vykreslování kanálů"
 
@@ -6890,16 +6825,16 @@ msgstr "Přepínač kanálu"
 msgid "Feed unavailable"
 msgstr "Kanál není dostupný"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:274
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:289
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:229
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:245
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:320
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:338
 msgctxt "toast"
 msgid "Feedback sent to feed operator"
 msgstr "Zpětná vazba byla odeslána provozovateli kanálu"
 
+#: src/components/atmosphere/apps/categories.ts:13
 #: src/Navigation.tsx:716
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:13
 #: src/screens/SavedFeeds.tsx:116
 #: src/screens/SavedFeeds.tsx:314
 #: src/screens/Search/SearchResults.tsx:108
@@ -6916,7 +6851,7 @@ msgid "Feeds ✨"
 msgstr "Kanály ✨"
 
 #. Description of a feature flag (Feed rendering improvements)
-#: src/analytics/features/index.ts:189
+#: src/analytics/features/index.ts:190
 msgid "Feeds and lists keep only nearby posts in the page, so performance stays steady however far you scroll."
 msgstr "Kanály a seznamy udržují na stránce pouze blízké příspěvky, takže výkon zůstává stabilní, ať už scrollujete jakkoliv daleko."
 
@@ -7078,7 +7013,7 @@ msgid "Finish"
 msgstr "Dokončit"
 
 #. Description of a feature flag (Edit posts)
-#: src/analytics/features/index.ts:170
+#: src/analytics/features/index.ts:171
 msgid "Fix a typo or add alt text in the first five minutes after posting."
 msgstr ""
 
@@ -7109,7 +7044,7 @@ msgstr "Zaměřeno {focusCount}krát"
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:236
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:170
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:416
-#: src/screens/VideoFeed/index.tsx:1062
+#: src/screens/VideoFeed/index.tsx:1121
 msgid "Follow"
 msgstr "Sledovat"
 
@@ -7123,7 +7058,7 @@ msgstr "Sledovat {0}"
 msgid "Follow {displayName}"
 msgstr "Sledovat {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1041
+#: src/screens/VideoFeed/index.tsx:1100
 msgid "Follow {handle}"
 msgstr "Sledovat {handle}"
 
@@ -7234,7 +7169,7 @@ msgstr "Sledující, které znáte"
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:227
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:173
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:412
-#: src/screens/VideoFeed/index.tsx:1060
+#: src/screens/VideoFeed/index.tsx:1119
 msgid "Following"
 msgstr "Sledované"
 
@@ -7256,7 +7191,7 @@ msgstr "Sledujete {0}"
 msgid "Following {displayName}"
 msgstr "Sledujete {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1040
+#: src/screens/VideoFeed/index.tsx:1099
 msgid "Following {handle}"
 msgstr "Sledujete {handle}"
 
@@ -7321,6 +7256,10 @@ msgstr "Z bezpečnostních důvodů si toto heslo nebudete moci znovu zobrazit. 
 msgid "For the best experience, we recommend using the theme font."
 msgstr "Pro nejlepší zážitek doporučujeme používat výchozí písmo motivu."
 
+#: src/screens/Atmosphere/AppsTab/index.tsx:65
+msgid "For you"
+msgstr ""
+
 #: src/components/ProgressGuide/FollowDialog.tsx:131
 #: src/screens/Onboarding/StepSuggestedAccounts/index.tsx:353
 #: src/screens/Search/modules/ExploreSuggestedAccounts.tsx:88
@@ -7374,14 +7313,6 @@ msgstr "Z <0/>"
 msgid "From these people"
 msgstr "Od těchto lidí"
 
-#. The publication an article is from. The publication name links to its website.
-#. The publication an article is from. The publication name links to its website.
-#. placeholder {0}: publication.title
-#: src/components/atmosphere/StandardSite/Document.tsx:358
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:170
-msgid "From: <0>{0}</0>"
-msgstr ""
-
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:105
 msgid "Further violations of our Community Guidelines could lead to permanent suspension."
 msgstr "Další porušení našich pravidel komunity může vést k trvalému pozastavení účtu."
@@ -7405,11 +7336,11 @@ msgstr "Galerie s jednou položkou"
 
 #. Accessibility label for a preview of the photo gallery the viewer just favorited. {title} is its title, written by its author.
 #. placeholder {0}: view.title
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:216
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:215
 msgid "Gallery: {0}"
 msgstr ""
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:12
+#: src/components/atmosphere/apps/categories.ts:12
 msgid "Games"
 msgstr "Hry"
 
@@ -7586,8 +7517,8 @@ msgstr "Glorifikace násilí"
 #: src/screens/ProfileList/components/ErrorScreen.tsx:38
 #: src/screens/ProfileList/components/ErrorScreen.tsx:44
 #: src/screens/VideoFeed/components/Header.tsx:166
-#: src/screens/VideoFeed/index.tsx:1356
-#: src/screens/VideoFeed/index.tsx:1360
+#: src/screens/VideoFeed/index.tsx:1416
+#: src/screens/VideoFeed/index.tsx:1420
 #: src/view/com/auth/LoggedOut.tsx:127
 #: src/view/com/profile/ProfileFollowers.tsx:225
 #: src/view/com/profile/ProfileFollowers.tsx:226
@@ -7694,10 +7625,10 @@ msgstr "Přejít na profil uživatele"
 msgid "Going live is currently disabled for your account"
 msgstr "Živé vysílání je pro váš účet aktuálně zakázáno"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:80
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:86
-#: src/screens/PostThread/components/PostViewCount.tsx:144
-#: src/screens/PostThread/components/PostViewCount.tsx:149
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:80
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:86
+#: src/screens/PostThread/components/PostViewCount.tsx:172
+#: src/screens/PostThread/components/PostViewCount.tsx:177
 #: src/screens/Profile/components/GermButton.tsx:292
 #: src/screens/Profile/components/GermButton.tsx:297
 msgid "Got it"
@@ -7764,7 +7695,7 @@ msgctxt "toast"
 msgid "Group chat unmuted"
 msgstr "Zrušeno ztlumení skupinové konverzace"
 
-#: src/screens/Messages/Settings.tsx:212
+#: src/screens/Messages/Settings.tsx:217
 msgid "Group chats are only available to users 18 and over."
 msgstr "Skupinové konverzace jsou dostupné pouze uživatelům starším 18 let."
 
@@ -7863,7 +7794,7 @@ msgstr "Nenávistné projevy"
 msgid "Have a code? <0>Click here.</0>"
 msgstr "Máte kód? <0>Klikněte sem.</0>"
 
-#: src/screens/Atmosphere/index.tsx:174
+#: src/screens/Atmosphere/index.tsx:180
 msgid "Have some thoughts about the new Atmosphere screens? Share it here!"
 msgstr ""
 
@@ -7906,7 +7837,7 @@ msgstr "Ahoj!"
 msgid "Hidden"
 msgstr "Skryto"
 
-#: src/screens/VideoFeed/index.tsx:853
+#: src/screens/VideoFeed/index.tsx:911
 msgid "Hidden by your moderation settings."
 msgstr "Skryto vaším nastavením moderování."
 
@@ -8153,7 +8084,7 @@ msgstr "Pokud tento seznam smažete, nebudete jej moci obnovit."
 msgid "If you have your own domain, you can use that as your handle. This lets you self-verify your identity. <0>Learn more here.</0>"
 msgstr "Pokud máte vlastní doménu, můžete ji použít jako svoje uživatelské jméno. To vám umožní ověřit vaši identitu. <0>Zjistit více zde.</0>"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:113
+#: src/screens/PostThread/components/PostViewCount.tsx:141
 msgid "If you like, you can disable view counts below. You can re-enable them at any time from your <0>content and media</0> settings."
 msgstr ""
 
@@ -8764,6 +8695,8 @@ msgstr "Naposledy zahájeno před {timeAgo}"
 msgid "Last initiated just now"
 msgstr "Naposledy spuštěno právě teď"
 
+#. Heading for the apps that most recently joined Bluesky.
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:47
 #: src/screens/Hashtag.tsx:99
 #: src/screens/Post/PostQuotes.tsx:90
 #: src/screens/Search/SearchResults.tsx:90
@@ -9032,14 +8965,14 @@ msgstr "To se líbí uživatelům {0} a {1}"
 msgid "Liked by {likeCount, plural, one {# user} other {# users}}"
 msgstr "To se líbí {likeCount, plural, one {# uživateli} few {# uživatelům} many {# uživatelům} other {# uživatelům}}"
 
-#: src/lib/hooks/useNotificationHandler.ts:216
+#: src/lib/notifications/channels.ts:44
 #: src/screens/Settings/NotificationSettings/index.tsx:162
 #: src/screens/Settings/NotificationSettings/index.tsx:317
 #: src/view/screens/Profile.tsx:298
 msgid "Likes"
 msgstr "Lajky"
 
-#: src/lib/hooks/useNotificationHandler.ts:258
+#: src/lib/notifications/channels.ts:50
 #: src/screens/Settings/NotificationSettings/index.tsx:241
 #: src/screens/Settings/NotificationSettings/index.tsx:367
 msgid "Likes of your reposts"
@@ -9217,14 +9150,12 @@ msgid "Lists blocking this user:"
 msgstr "Seznamy blokující tohoto uživatele:"
 
 #. Badge on a livestream thumbnail while it is streaming. Keep it very short.
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:324
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:324
 msgid "Live"
 msgstr "Živě"
 
-#. Badge on a livestream thumbnail while it is streaming. Keep it very short.
 #. Live status indicator on avatar. Should be extremely short, not much space for more than 4 characters
 #: src/features/liveNow/components/LiveIndicator.tsx:46
-#: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:166
 msgid "LIVE"
 msgstr "ŽIVĚ"
 
@@ -9260,7 +9191,7 @@ msgstr "Odkaz na živé vysílání"
 msgid "Live link: “{0}”"
 msgstr "Odkaz na živé vysílání: „{0}“"
 
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:64
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:64
 msgid "Live now"
 msgstr ""
 
@@ -9276,10 +9207,6 @@ msgstr "Živé vysílání"
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:42
 msgid "Livestream by {authorName}"
 msgstr "Živé vysílání od {authorName}"
-
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:184
-msgid "Livestream options"
-msgstr "Možnosti živého vysílání"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:216
 msgid "Load All"
@@ -9322,7 +9249,7 @@ msgstr "Načíst nové příspěvky od lidí, které sledujete"
 msgid "Load older actions"
 msgstr "Načíst starší akce"
 
-#: src/screens/Atmosphere/AppsTab.tsx:100
+#: src/screens/Atmosphere/AppsTab/index.tsx:143
 msgid "Loading Atmosphere content"
 msgstr "Načítání obsahu Atmosphere"
 
@@ -9331,7 +9258,7 @@ msgctxt "placeholder"
 msgid "Loading chat…"
 msgstr "Načítání konverzace…"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:82
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:89
 msgid "Loading featured apps"
 msgstr ""
 
@@ -9351,7 +9278,7 @@ msgstr "Načítání nastavení oznámení"
 msgid "Loading post interaction settings..."
 msgstr "Načítání nastavení interakcí s příspěvkem..."
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:118
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:125
 msgid "Loading recommended publications"
 msgstr ""
 
@@ -9409,6 +9336,11 @@ msgstr "Logo od <0>@sawaratsuki.bsky.social</0>"
 #: src/components/RichTextTag.tsx:59
 msgid "Long press to open tag menu for {0}"
 msgstr "Dlouhým stisknutím otevřete menu značky pro {0}"
+
+#. Under the “Recommended publications” heading in the Activity feed.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:39
+msgid "Longform writing across many platforms"
+msgstr ""
 
 #: src/screens/Feeds/NoSavedFeedsOfAnyType.tsx:44
 msgid "Looks like you haven't saved any feeds! Use our recommendations or browse more below."
@@ -9598,7 +9530,7 @@ msgstr "Členy nelze přidat, protože jste zablokovali jeden z vybraných účt
 msgid "mentioned users"
 msgstr "zmíněné uživatele"
 
-#: src/lib/hooks/useNotificationHandler.ts:237
+#: src/lib/notifications/channels.ts:47
 #: src/screens/Settings/NotificationSettings/index.tsx:195
 #: src/screens/Settings/NotificationSettings/index.tsx:342
 msgid "Mentions"
@@ -9672,11 +9604,15 @@ msgstr "Zpráva je příliš dlouhá ({graphemeCount}/{MAX_DM_GRAPHEME_LENGTH})"
 msgid "Message options"
 msgstr "Možnosti zprávy"
 
-#. Share target that opens the iPhone’s Messages app
-#: src/components/ShareDialog/SharePlatformIcon.tsx:185
 #: src/Navigation.tsx:1065
 msgid "Messages"
 msgstr "Zprávy"
+
+#. Share target that opens the iPhone’s Messages app
+#: src/components/ShareDialog/SharePlatformIcon.tsx:185
+msgctxt "share target"
+msgid "Messages"
+msgstr ""
 
 #: src/components/dms/MessageItem.tsx:751
 msgid "Messages from this person are hidden while they are blocking you."
@@ -9790,7 +9726,7 @@ msgstr "Stavy moderování"
 msgid "Moderation tools"
 msgstr "Moderační nástroje"
 
-#: src/lib/hooks/useNotificationHandler.ts:279
+#: src/lib/notifications/channels.ts:63
 msgid "Moderation updates"
 msgstr "Aktualizace moderování"
 
@@ -9853,7 +9789,7 @@ msgstr "Hudba"
 msgid "Mute"
 msgstr "Ztlumit"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:215
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:248
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx:97
 msgctxt "video"
 msgid "Mute"
@@ -10092,7 +10028,7 @@ msgstr "Nová e-mailová adresa"
 msgid "New Feature"
 msgstr "Nová funkce"
 
-#: src/lib/hooks/useNotificationHandler.ts:251
+#: src/lib/notifications/channels.ts:49
 #: src/screens/Settings/NotificationSettings/index.tsx:173
 #: src/screens/Settings/NotificationSettings/index.tsx:326
 msgid "New followers"
@@ -10126,13 +10062,13 @@ msgstr "Nové uživatelské jméno"
 msgid "New list"
 msgstr "Nový seznam"
 
-#: src/screens/Messages/Settings.tsx:289
+#: src/screens/Messages/Settings.tsx:294
 #: src/screens/Settings/NotificationSettings/components/ChatNotificationDialogs.tsx:31
 #: src/screens/Settings/NotificationSettings/index.tsx:284
 msgid "New message requests"
 msgstr "Nové žádosti o zprávu"
 
-#: src/screens/Messages/Settings.tsx:268
+#: src/screens/Messages/Settings.tsx:273
 #: src/screens/Settings/NotificationSettings/components/ChatNotificationDialogs.tsx:21
 #: src/screens/Settings/NotificationSettings/index.tsx:267
 msgid "New messages"
@@ -10277,7 +10213,7 @@ msgstr "Žádné reklamy, žádné invazivní sledování, žádné pasti na poz
 msgid "No app passwords yet"
 msgstr "Zatím žádná hesla aplikací"
 
-#: src/screens/Atmosphere/AppsTab.tsx:168
+#: src/screens/Atmosphere/AppsTab/index.tsx:209
 msgid "No apps in this category yet."
 msgstr "V této kategorii zatím nejsou žádné aplikace."
 
@@ -10403,12 +10339,12 @@ msgstr "Zatím žádná oznámení od lidí, které sledujete"
 msgid "No notifications yet"
 msgstr "Zatím žádná oznámení"
 
-#: src/screens/Messages/Settings.tsx:104
+#: src/screens/Messages/Settings.tsx:109
 msgctxt "allow group chat invites from"
 msgid "No one"
 msgstr "Nikdo"
 
-#: src/screens/Messages/Settings.tsx:86
+#: src/screens/Messages/Settings.tsx:91
 msgctxt "allow messages from"
 msgid "No one"
 msgstr "Nikdo"
@@ -10627,7 +10563,7 @@ msgstr "Poznámka: Bluesky je součástí Atmosphere, otevřené veřejné sít�
 msgid "Note: This post is only visible to logged-in users."
 msgstr "Poznámka: Tento příspěvek je viditelný pouze pro přihlášené uživatele."
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:316
+#: src/screens/Atmosphere/ActivityTab/index.tsx:335
 msgid "Nothing here yet. Check back soon."
 msgstr ""
 
@@ -10651,14 +10587,16 @@ msgstr "Nastavení oznámení"
 msgid "Notification Settings"
 msgstr "Nastavení oznámení"
 
-#: src/screens/Messages/Settings.tsx:305
-#: src/screens/Messages/Settings.tsx:318
+#: src/screens/Messages/Settings.tsx:310
+#: src/screens/Messages/Settings.tsx:323
+#: src/screens/Messages/Settings.tsx:336
+#: src/screens/Messages/Settings.tsx:355
 msgid "Notification sounds"
 msgstr "Zvuky oznámení"
 
 #: src/Navigation.tsx:706
 #: src/Navigation.tsx:1060
-#: src/screens/Messages/Settings.tsx:255
+#: src/screens/Messages/Settings.tsx:260
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:660
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:93
@@ -10756,25 +10694,6 @@ msgstr ""
 msgid "On"
 msgstr "Zapnuto"
 
-#. The app a publication is on, e.g. on Leaflet. The app name includes its icon.
-#. The app a publication is on, e.g. on Leaflet. The app name includes its icon.
-#: src/components/atmosphere/StandardSite/Document.tsx:399
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:160
-msgid "on {appName}"
-msgstr ""
-
-#. The app a photo gallery is on, e.g. "on Grain". The app name includes its icon.
-#. The app a photo gallery is on, e.g. "on Grain". The app name includes its icon.
-#. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
-#. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
-#. placeholder {0}: provider.name
-#: src/components/atmosphere/PhotoCard/index.tsx:186
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:103
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:228
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:107
-msgid "on <0>{0}</0>"
-msgstr ""
-
 #: src/screens/Settings/components/AlgoVisibilityOptOut.tsx:43
 msgid "On Bluesky, this means your posts will only appear in the Discover feed to people who follow you. Other apps can choose to use this preference in their own algorithmic recommendations."
 msgstr "Na Bluesky to znamená, že vaše příspěvky se budou zobrazovat ve feedu Objevit pouze lidem, kteří vás sledují. Ostatní aplikace se mohou rozhodnout použít tuto předvolbu ve svých vlastních algoritmických doporučeních."
@@ -10791,7 +10710,7 @@ msgstr "Resetovat onboarding"
 msgid "One"
 msgstr "Jeden"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:62
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:62
 msgid "One account, many apps"
 msgstr ""
 
@@ -10996,10 +10915,8 @@ msgid "Open full emoji list"
 msgstr "Otevřít celý seznam emoji"
 
 #. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
-#. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
 #. placeholder {0}: view.title
-#: src/components/atmosphere/PhotoCard/index.tsx:81
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:54
+#: src/components/atmosphere/PhotoCard/index.tsx:75
 msgid "Open gallery: {0}"
 msgstr ""
 
@@ -11041,8 +10958,7 @@ msgid "Open link"
 msgstr "Otevřít odkaz"
 
 #. placeholder {0}: toNiceDomain(view.uri)
-#: src/components/atmosphere/StandardSite/Document.tsx:75
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:41
+#: src/components/atmosphere/standardSite/Document.tsx:115
 msgid "Open link to {0}"
 msgstr ""
 
@@ -11055,13 +10971,8 @@ msgstr "Otevřít odkaz na {niceUrl}"
 msgid "Open list"
 msgstr "Otevřít seznam"
 
-#. placeholder {0}: view.title
-#: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:41
-msgid "Open livestream: {0}"
-msgstr "Otevřít živé vysílání: {0}"
-
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:169
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:195
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:170
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:197
 msgid "Open livestream: {title}, live on Streamplace"
 msgstr ""
 
@@ -11081,8 +10992,7 @@ msgstr "Otevřít nastavení ztlumených slov a značek"
 msgid "Open pack"
 msgstr "Otevřít balíček"
 
-#: src/components/atmosphere/PhotoCard/index.tsx:86
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:59
+#: src/components/atmosphere/PhotoCard/index.tsx:80
 msgid "Open photo gallery"
 msgstr ""
 
@@ -11101,14 +11011,6 @@ msgstr "Otevřít nabídku možností příspěvku"
 msgid "Open profile"
 msgstr "Otevřít profil"
 
-#. Accessibility label for a link to the publication an article was published in. {title} is its name, written by its author.
-#. Accessibility label for a link to the publication an article was published in. {title} is its name, written by its author.
-#. placeholder {0}: publication.title
-#: src/components/atmosphere/StandardSite/Document.tsx:328
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:178
-msgid "Open publication: {0}"
-msgstr ""
-
 #: src/features/inviteFriends/components/ActionButtons.tsx:39
 msgid "Open QR code scanner"
 msgstr "Otevřít skener QR kódů"
@@ -11120,7 +11022,7 @@ msgstr "Otevřít skener QR kódů"
 msgid "Open settings"
 msgstr "Otevřít nastavení"
 
-#: src/components/atmosphere/AtmosphereShareMenu.tsx:23
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:31
 #: src/components/PostControls/ShareMenu/index.tsx:110
 msgid "Open share menu"
 msgstr "Otevřít nabídku sdílení"
@@ -11177,11 +11079,11 @@ msgstr "Otevře dialog pro změnu hostingového poskytovatele, ke kterému se p�
 msgid "Opens a dialog to choose who can interact with this post"
 msgstr "Otevře dialogové okno pro výběr, kdo může reagovat na tento příspěvek"
 
-#: src/screens/Atmosphere/index.tsx:138
+#: src/screens/Atmosphere/index.tsx:140
 msgid "Opens a dialog with more information about the Atmosphere"
 msgstr "Otevře dialogové okno s dalšími informacemi o Atmosphere"
 
-#: src/screens/Atmosphere/index.tsx:114
+#: src/screens/Atmosphere/index.tsx:116
 msgid "Opens a feedback form"
 msgstr ""
 
@@ -11293,8 +11195,16 @@ msgstr "Otevře tento koncept v editoru příspěvků"
 msgid "Opens this profile"
 msgstr "Otevře tento profil"
 
+#: src/screens/PostThread/components/PostViewCount.tsx:109
+msgid "Opens view count information and settings"
+msgstr ""
+
 #: src/screens/Post/PostEditHistory.tsx:70
 msgid "Opens your beta features settings"
+msgstr ""
+
+#: src/screens/Messages/Settings.tsx:337
+msgid "Opens your device's settings for chat notifications"
 msgstr ""
 
 #: src/screens/StarterPack/StarterPackScreen.tsx:828
@@ -11494,7 +11404,7 @@ msgstr "Heslo aktualizováno"
 msgid "Password updated!"
 msgstr "Heslo bylo aktualizováno!"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:200
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:233
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:384
 msgid "Pause"
 msgstr "Pozastavit"
@@ -11536,12 +11446,12 @@ msgstr "Lidé sledující @{0}"
 msgid "People I follow"
 msgstr "Lidé, které sleduji"
 
-#: src/screens/Messages/Settings.tsx:97
+#: src/screens/Messages/Settings.tsx:102
 msgctxt "allow group chat invites from"
 msgid "People I follow"
 msgstr "Lidé, které sleduji"
 
-#: src/screens/Messages/Settings.tsx:82
+#: src/screens/Messages/Settings.tsx:87
 msgctxt "allow messages from"
 msgid "People I follow"
 msgstr "Lidé, které sleduji"
@@ -11622,20 +11532,16 @@ msgstr "Telefonní číslo"
 msgid "Phone number verified"
 msgstr "Telefonní číslo ověřeno"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:10
+#: src/components/atmosphere/apps/categories.ts:10
 msgid "Photo"
 msgstr "Fotografie"
 
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:81
-msgid "Photo gallery"
-msgstr ""
-
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:163
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:147
 msgid "Photo options"
 msgstr "Možnosti fotky"
 
 #: src/lib/interests.ts:69
-#: src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx:96
+#: src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx:92
 msgid "Photography"
 msgstr "Fotografie"
 
@@ -11687,7 +11593,7 @@ msgstr "Připnuté kanály"
 msgid "Pinned to your feeds"
 msgstr "Připnuto k vašim kanálům"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:200
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:233
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:385
 msgid "Play"
 msgstr "Přehrát"
@@ -11701,7 +11607,7 @@ msgstr "Přehrát {0}"
 msgid "Play GIF"
 msgstr "Přehrát GIF"
 
-#: src/components/Post/Embed/VideoEmbed/index.tsx:232
+#: src/components/Post/Embed/VideoEmbed/index.tsx:280
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:336
 msgid "Play video"
 msgstr "Přehrát video"
@@ -11714,7 +11620,7 @@ msgstr "Přehrát video"
 msgid "Plays or pauses the GIF"
 msgstr "Přehraje nebo pozastaví GIF"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:201
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:234
 msgid "Plays or pauses the video"
 msgstr "Přehraje nebo pozastaví video"
 
@@ -11856,11 +11762,11 @@ msgstr "Uveďte prosím veškeré další podrobnosti, které by moderátoři mo
 msgid "Please select a language"
 msgstr "Vyberte prosím jazyk"
 
-#: src/components/moderation/ReportDialog/action.ts:38
+#: src/components/moderation/ReportDialog/action.ts:43
 msgid "Please select a moderation service"
 msgstr "Vyberte prosím moderátorskou službu"
 
-#: src/components/moderation/ReportDialog/action.ts:35
+#: src/components/moderation/ReportDialog/action.ts:40
 msgid "Please select a reason for this report"
 msgstr "Vyberte prosím důvod tohoto nahlášení"
 
@@ -11918,17 +11824,21 @@ msgid "Polls aren’t saved in drafts."
 msgstr ""
 
 #. Recommendation reason: this content is popular across the Atmosphere, the ecosystem of apps built on the AT Protocol.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:110
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:105
 msgid "Popular in the Atmosphere"
 msgstr ""
 
 #. Recommendation reason: people with similar tastes to the viewer engaged with this content.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:86
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:81
 msgid "Popular with people who like what you like"
 msgstr ""
 
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:39
+msgid "Popular with people you follow"
+msgstr ""
+
 #. Recommendation reason: people the viewer interacts with engaged with this content.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:80
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:75
 msgid "Popular with people you interact with"
 msgstr ""
 
@@ -11949,7 +11859,7 @@ msgctxt "action"
 msgid "Post"
 msgstr "Příspěvek"
 
-#: src/screens/PostThread/index.tsx:578
+#: src/screens/PostThread/index.tsx:587
 msgctxt "description"
 msgid "Post"
 msgstr "Příspěvek"
@@ -12022,7 +11932,7 @@ msgstr "Příspěvek se nepodařilo nahrát. Zkontrolujte prosím připojení k 
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:142
 #: src/screens/PostThread/components/ThreadItemPost.tsx:124
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:114
-#: src/screens/VideoFeed/index.tsx:593
+#: src/screens/VideoFeed/index.tsx:612
 msgid "Post has been deleted"
 msgstr "Příspěvek byl smazán"
 
@@ -12076,7 +11986,7 @@ msgctxt "toast"
 msgid "Post pinned"
 msgstr "Příspěvek připnut"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:69
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:118
 msgid "Post to Bluesky"
 msgstr "Přidat příspěvek na Bluesky"
 
@@ -12094,7 +12004,7 @@ msgctxt "toast"
 msgid "Post unpinned"
 msgstr "Příspěvek odepnut"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:105
+#: src/screens/PostThread/components/PostViewCount.tsx:133
 msgid "Post view count"
 msgstr ""
 
@@ -12103,7 +12013,7 @@ msgstr ""
 msgid "Post view counts"
 msgstr "Počty zobrazení příspěvku"
 
-#: src/components/Post/Embed/index.tsx:442
+#: src/components/Post/Embed/index.tsx:445
 msgid "Post was edited after being quoted"
 msgstr ""
 
@@ -12359,13 +12269,13 @@ msgstr "Zveřejnění"
 msgid "Publication by {authorName}"
 msgstr "Zveřejnění od {authorName}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:177
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:161
 msgid "Publication options"
 msgstr "Možnosti publikování"
 
 #. Accessibility label for a preview of the publication the viewer just subscribed to. {title} is its name, written by its author.
 #. placeholder {0}: subject.view.title
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:225
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:224
 msgid "Publication: {0}"
 msgstr ""
 
@@ -12447,7 +12357,7 @@ msgstr "Citovaný příspěvek byl úspěšně odpojen"
 msgid "Quote posts disabled"
 msgstr "Citování příspěvků zakázáno"
 
-#: src/lib/hooks/useNotificationHandler.ts:244
+#: src/lib/notifications/channels.ts:48
 #: src/screens/Post/PostQuotes.tsx:33
 #: src/screens/Settings/NotificationSettings/index.tsx:206
 #: src/screens/Settings/NotificationSettings/index.tsx:349
@@ -12511,11 +12421,11 @@ msgstr "Přečtěte si, jak používat pokročilé vyhledávací filtry"
 msgid "Read blog post"
 msgstr "Přečíst blogový příspěvek"
 
-#: src/screens/VideoFeed/index.tsx:1179
+#: src/screens/VideoFeed/index.tsx:1238
 msgid "Read less"
 msgstr "Zobrazit méně"
 
-#: src/screens/VideoFeed/index.tsx:1179
+#: src/screens/VideoFeed/index.tsx:1238
 msgid "Read more"
 msgstr "Číst více"
 
@@ -12525,7 +12435,7 @@ msgstr "Zobrazit další odpovědi"
 
 #. Menu item that opens an article on the platform it was published with, e.g. “Read on Leaflet”
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:150
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:134
 msgid "Read on {0}"
 msgstr ""
 
@@ -12565,8 +12475,8 @@ msgstr "Přečíst si Podmínky služby Bluesky"
 
 #: src/screens/ModerationInbox/Notice.tsx:532
 #: src/screens/ModerationInbox/Notice.tsx:550
-#: src/screens/Takendown.tsx:159
-#: src/screens/Takendown.tsx:167
+#: src/screens/Takendown.tsx:163
+#: src/screens/Takendown.tsx:171
 msgid "Reason for appeal"
 msgstr "Důvod odvolání"
 
@@ -12601,12 +12511,12 @@ msgid "Recently used tags"
 msgstr ""
 
 #. Button that recommends (likes) an article
-#: src/components/atmosphere/Likes/LikeButton.tsx:147
+#: src/components/atmosphere/LikeButton/index.tsx:170
 msgid "Recommend"
 msgstr ""
 
 #. Tooltip shown when hovering the sparkle button on an article. Recommending is like liking a post. Keep it short; it names the action, not its state.
-#: src/components/atmosphere/Likes/LikeButton.tsx:131
+#: src/components/atmosphere/LikeButton/index.tsx:154
 msgctxt "tooltip"
 msgid "Recommend"
 msgstr ""
@@ -12615,24 +12525,24 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
-#. Eyebrow introducing an individual article recommendation in the Activity feed, optionally followed by a reason.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:36
+#. Eyebrow introducing an individual article recommendation in the Activity feed. A reason may appear on the line below.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:24
 msgid "Recommended article"
 msgstr ""
 
-#. Eyebrow introducing an individual recommendation in the Activity feed, optionally followed by a reason.
-#: src/screens/Atmosphere/ActivityTab/index.tsx:303
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:44
+#. Eyebrow introducing an individual recommendation in the Activity feed. A reason may appear on the line below.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:32
+#: src/screens/Atmosphere/ActivityTab/index.tsx:315
 msgid "Recommended for you"
 msgstr ""
 
-#. Eyebrow introducing an individual photo gallery recommendation in the Activity feed, optionally followed by a reason.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:40
+#. Eyebrow introducing an individual photo gallery recommendation in the Activity feed. A reason may appear on the line below.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:28
 msgid "Recommended gallery"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:38
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:45
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:38
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:50
 msgid "Recommended publications"
 msgstr ""
 
@@ -12911,11 +12821,11 @@ msgid "Remove verification"
 msgstr "Odstranit ověření"
 
 #. Accessibility label for a button that unfavorites (unlikes) a photo gallery
-#: src/components/atmosphere/Likes/LikeButton.tsx:120
+#: src/components/atmosphere/LikeButton/index.tsx:136
 msgid "Remove your favorite"
 msgstr ""
 
-#: src/components/atmosphere/Likes/LikeButton.tsx:146
+#: src/components/atmosphere/LikeButton/index.tsx:169
 msgid "Remove your recommendation"
 msgstr ""
 
@@ -12923,12 +12833,12 @@ msgstr ""
 msgid "Remove your verification for this account?"
 msgstr "Odstranit vaše ověření tohoto účtu?"
 
-#: src/components/Post/Embed/index.tsx:310
+#: src/components/Post/Embed/index.tsx:313
 #: src/features/postImage/components/StoryImage.tsx:1195
 msgid "Removed by author"
 msgstr "Odstraněno autorem"
 
-#: src/components/Post/Embed/index.tsx:308
+#: src/components/Post/Embed/index.tsx:311
 msgid "Removed by you"
 msgstr "Odstraněno vámi"
 
@@ -13047,7 +12957,7 @@ msgstr "Zpráva, na kterou bylo odpovězeno, klepnutím na ni přejdete"
 
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:271
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:283
-#: src/lib/hooks/useNotificationHandler.ts:230
+#: src/lib/notifications/channels.ts:46
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:218
 #: src/screens/Settings/NotificationSettings/index.tsx:184
 #: src/screens/Settings/NotificationSettings/index.tsx:333
@@ -13143,7 +13053,7 @@ msgstr "Nahlásit odkaz"
 msgid "Report account"
 msgstr "Nahlásit účet"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:156
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:140
 msgid "Report article"
 msgstr "Nahlásit článek"
 
@@ -13174,15 +13084,11 @@ msgstr "Nahlásit odkaz"
 msgid "Report list"
 msgstr "Nahlásit seznam"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:186
-msgid "Report livestream"
-msgstr "Nahlásit živý přenos"
-
 #: src/components/dms/MessageContextMenu.tsx:217
 msgid "Report message"
 msgstr "Nahlásit zprávu"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:171
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:155
 msgid "Report photo"
 msgstr "Nahlásit fotku"
 
@@ -13191,7 +13097,7 @@ msgstr "Nahlásit fotku"
 msgid "Report post"
 msgstr "Nahlásit příspěvek"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:179
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:163
 msgid "Report publication"
 msgstr "Nahlásit publikaci"
 
@@ -13328,7 +13234,7 @@ msgstr "Repostoval/a {reposter}"
 msgid "Reposted by you"
 msgstr "Repostováno vámi"
 
-#: src/lib/hooks/useNotificationHandler.ts:223
+#: src/lib/notifications/channels.ts:45
 #: src/screens/Settings/NotificationSettings/index.tsx:217
 #: src/screens/Settings/NotificationSettings/index.tsx:358
 msgid "Reposts"
@@ -13342,7 +13248,7 @@ msgstr "Reposty skryty"
 msgid "Reposts of this post"
 msgstr "Reposty tohoto příspěvku"
 
-#: src/lib/hooks/useNotificationHandler.ts:265
+#: src/lib/notifications/channels.ts:51
 #: src/screens/Settings/NotificationSettings/index.tsx:254
 #: src/screens/Settings/NotificationSettings/index.tsx:376
 msgid "Reposts of your reposts"
@@ -13566,7 +13472,7 @@ msgstr "Vrátí se na domovskou stránku"
 
 #: src/screens/ProfileList/components/ErrorScreen.tsx:39
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:577
-#: src/screens/VideoFeed/index.tsx:1357
+#: src/screens/VideoFeed/index.tsx:1417
 #: src/view/screens/NotFound.tsx:55
 msgid "Returns to previous page"
 msgstr "Vrátí se na předchozí stránku"
@@ -13827,6 +13733,10 @@ msgstr "Přejít na zprávu, na kterou je tato odpověď"
 msgid "Scroll to top"
 msgstr "Přejít nahoru"
 
+#: src/screens/Atmosphere/ActivityTab/index.tsx:198
+msgid "Scroll to top and refresh"
+msgstr ""
+
 #: src/components/dialogs/SearchablePeopleList.tsx:692
 #: src/components/forms/SearchInput.tsx:57
 #: src/components/forms/SearchInput.tsx:59
@@ -13978,8 +13888,8 @@ msgstr "Zobrazit příspěvky uživatele s #{tag}"
 
 #. Description of a feature flag (Post view counts)
 #: src/analytics/features/index.ts:154
-msgid "See how often your posts were seen."
-msgstr "Zjistěte, jak často byly vaše příspěvky zobrazeny."
+msgid "See how often your posts were seen. No one else can see this number and it can be disabled from your content and media settings."
+msgstr ""
 
 #: src/components/FeedInterstitials.tsx:514
 #: src/components/FeedInterstitials.tsx:573
@@ -14008,8 +13918,8 @@ msgstr "Zobrazit doporučené účty"
 msgid "See this guide"
 msgstr "Zobrazit tohoto průvodce"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:130
-#: src/screens/PostThread/components/PostViewCount.tsx:136
+#: src/screens/PostThread/components/PostViewCount.tsx:158
+#: src/screens/PostThread/components/PostViewCount.tsx:164
 #: src/screens/Settings/ContentAndMediaSettings.tsx:147
 #: src/screens/Settings/ContentAndMediaSettings.tsx:154
 msgid "See view counts on your posts"
@@ -14270,8 +14180,8 @@ msgstr "Odeslat zprávu z vašeho telefonu"
 msgid "Send verification email"
 msgstr "Odeslat ověřovací e-mail"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:75
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:80
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:124
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:129
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:183
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:192
 msgid "Send via chat"
@@ -14376,12 +14286,12 @@ msgstr "Nastavení oznámení pro vše ostatní"
 msgid "Settings for notifications for likes of your reposts"
 msgstr "Nastavení oznámení o lajcích vašich repostů"
 
-#: src/screens/Messages/Settings.tsx:280
+#: src/screens/Messages/Settings.tsx:285
 #: src/screens/Settings/NotificationSettings/index.tsx:279
 msgid "Settings for notifications for new message requests"
 msgstr "Nastavení oznámení o nových žádostech o zprávu"
 
-#: src/screens/Messages/Settings.tsx:259
+#: src/screens/Messages/Settings.tsx:264
 #: src/screens/Settings/NotificationSettings/index.tsx:262
 msgid "Settings for notifications for new messages"
 msgstr "Nastavení oznámení pro nové zprávy"
@@ -14415,8 +14325,8 @@ msgstr "Sexuální aktivita nebo erotická nahota."
 msgid "Sexually Suggestive"
 msgstr "Sexuálně sugestivní"
 
-#: src/components/atmosphere/AtmosphereShareMenu.tsx:22
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:43
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:30
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:92
 #: src/components/Link.tsx:449
 #: src/components/MediaPreview.tsx:243
 #: src/components/Post/Embed/ImageContextMenu.tsx:74
@@ -14462,7 +14372,7 @@ msgstr ""
 msgid "Share feedback"
 msgstr "Sdílet zpětnou vazbu"
 
-#: src/screens/Atmosphere/index.tsx:113
+#: src/screens/Atmosphere/index.tsx:115
 msgid "Share feedback about the Atmosphere"
 msgstr ""
 
@@ -14592,7 +14502,7 @@ msgstr "Krátké odkazy nelze přidat. Použijte místo toho celý odkaz."
 #: src/components/moderation/ContentHider.tsx:319
 #: src/components/moderation/LabelPreference.tsx:145
 #: src/components/moderation/PostHider.tsx:137
-#: src/screens/Atmosphere/activity/components/ActivityContentHider.tsx:74
+#: src/screens/Atmosphere/ActivityTab/components/ActivityContentHider.tsx:74
 msgid "Show"
 msgstr "Zobrazit"
 
@@ -14619,8 +14529,8 @@ msgstr "Zobrazit alternativní text"
 #: src/features/liveNow/components/LiveStatusDialog.tsx:315
 #: src/features/liveNow/components/LiveStatusDialog.tsx:319
 #: src/screens/List/ListHiddenScreen.tsx:193
-#: src/screens/VideoFeed/index.tsx:856
-#: src/screens/VideoFeed/index.tsx:862
+#: src/screens/VideoFeed/index.tsx:914
+#: src/screens/VideoFeed/index.tsx:920
 msgid "Show anyway"
 msgstr "Přesto zobrazit"
 
@@ -14660,8 +14570,8 @@ msgstr "Zobrazit aktualizace skupinové konverzace"
 msgid "Show item {0} of {count}"
 msgstr "Zobrazit položku {0} z {count}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:285
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:295
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:240
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:251
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:646
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:648
 msgid "Show less like this"
@@ -14689,8 +14599,8 @@ msgstr "Zobrazit seznamy uživatelů k výběru"
 msgid "Show more"
 msgstr "Zobrazit více"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:270
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:280
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:224
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:235
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:638
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:640
 msgid "Show more like this"
@@ -14778,7 +14688,7 @@ msgid "Show when you’re live"
 msgstr "Zobrazit, když právě vysíláte živě"
 
 #. placeholder {0}: tab.label
-#: src/screens/Atmosphere/AppsTab.tsx:145
+#: src/screens/Atmosphere/AppsTab/index.tsx:183
 msgid "Shows {0} apps"
 msgstr "Zobrazuje {0} aplikací"
 
@@ -14786,10 +14696,6 @@ msgstr "Zobrazuje {0} aplikací"
 #: src/screens/Notifications/components/TabPills.tsx:431
 msgid "Shows {0} notifications"
 msgstr "Zobrazí oznámení v záložce {0}"
-
-#: src/screens/PostThread/components/PostViewCount.tsx:85
-msgid "Shows how view counts work"
-msgstr "Ukazuje, jak fungují počty zobrazení"
 
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:725
 msgid "Shows information about when this post was created"
@@ -14801,7 +14707,7 @@ msgstr "Zobrazí další účty, na které lze přepnout"
 
 #: src/components/moderation/ContentHider.tsx:271
 #: src/components/moderation/PostHider.tsx:91
-#: src/screens/Atmosphere/activity/components/ActivityContentHider.tsx:42
+#: src/screens/Atmosphere/ActivityTab/components/ActivityContentHider.tsx:42
 msgid "Shows the content"
 msgstr "Zobrazí obsah"
 
@@ -14874,14 +14780,14 @@ msgstr "Pro zobrazení příspěvku se přihlaste"
 #: src/screens/Settings/Settings.tsx:340
 #: src/screens/SignupQueued.tsx:99
 #: src/screens/SignupQueued.tsx:102
-#: src/screens/Takendown.tsx:89
+#: src/screens/Takendown.tsx:93
 #: src/view/shell/desktop/LeftNav.tsx:266
 #: src/view/shell/desktop/LeftNav.tsx:394
 #: src/view/shell/desktop/LeftNav.tsx:397
 msgid "Sign out"
 msgstr "Odhlásit se"
 
-#: src/screens/Takendown.tsx:92
+#: src/screens/Takendown.tsx:96
 msgid "Sign Out"
 msgstr "Odhlásit se"
 
@@ -14953,7 +14859,7 @@ msgstr "Přeskočit úvod a začít používat svůj účet"
 msgid "Skip to next step"
 msgstr "Přeskočit na další krok"
 
-#: src/components/Gallery/index.tsx:573
+#: src/components/Gallery/index.tsx:586
 msgid "slide"
 msgstr "snímek"
 
@@ -14970,7 +14876,7 @@ msgid "Smaller"
 msgstr "Menší"
 
 #. Share target on Android that opens the phone’s text messaging app
-#: src/components/ShareDialog/SharePlatformIcon.tsx:189
+#: src/components/ShareDialog/SharePlatformIcon.tsx:190
 msgid "SMS"
 msgstr "SMS"
 
@@ -14982,7 +14888,7 @@ msgstr "Odloží připomenutí"
 msgid "So many thoughts, you should post one"
 msgstr "Tolik myšlenek, měli byste nějakou zveřejnit"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:14
+#: src/components/atmosphere/apps/categories.ts:14
 msgid "Social"
 msgstr "Sociální sítě"
 
@@ -15205,7 +15111,7 @@ msgstr "Zahájit konverzaci"
 msgid "Start chat with {displayName}"
 msgstr "Zahájit konverzaci s uživatelem {displayName}"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:74
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:74
 msgid "Start exploring here"
 msgstr ""
 
@@ -15341,11 +15247,11 @@ msgid "Submit"
 msgstr "Odeslat"
 
 #: src/screens/ModerationInbox/Notice.tsx:480
-#: src/screens/Takendown.tsx:77
+#: src/screens/Takendown.tsx:81
 msgid "Submit appeal"
 msgstr "Odeslat odvolání"
 
-#: src/screens/Takendown.tsx:81
+#: src/screens/Takendown.tsx:85
 msgid "Submit Appeal"
 msgstr "Odeslat odvolání"
 
@@ -15367,8 +15273,8 @@ msgstr "Odešlete své hlášení prostřednictvím formuláře Nahlásit nekons
 #. Button that subscribes to a publication
 #. Button that subscribes to a publication
 #. Subscribe to this labeler
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:358
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:373
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:546
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:566
 #: src/components/ProfileCard.tsx:704
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:433
 #: src/screens/ProfileList/components/SubscribeMenu.tsx:75
@@ -15386,8 +15292,8 @@ msgstr "Odebírat na {0}"
 msgid "Subscribe to {publicationTitle} on {0}"
 msgstr "Odebírat {publicationTitle} na {0}"
 
-#. Menu item on an article. {title} is the name of the publication it was published in.
-#: src/components/atmosphere/StandardSite/Document.tsx:258
+#. Menu item. {title} is the name of a publication.
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:40
 msgid "Subscribe to {title}"
 msgstr ""
 
@@ -15404,7 +15310,7 @@ msgstr "Odebírat aktivitu účtu"
 msgid "Subscribe to Labeler"
 msgstr "Odebírat labelera"
 
-#: src/components/atmosphere/StandardSite/Document.tsx:263
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:44
 msgid "Subscribe to publication"
 msgstr ""
 
@@ -15418,17 +15324,26 @@ msgid "Subscribe to this list"
 msgstr "Odebírat tento seznam"
 
 #. Currently subscribed to this labeler, click to unsubscribe
-#. Next to the name of a publication the viewer subscribes to
 #. On a button, once the viewer has subscribed to a publication
-#: src/components/atmosphere/StandardSite/Document.tsx:459
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:369
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:562
 #: src/components/ProfileCard.tsx:708
+msgid "Subscribed"
+msgstr ""
+
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:238
+msgctxt "toast"
 msgid "Subscribed"
 msgstr ""
 
 #. placeholder {0}: sanitizeDisplayName(profile.displayName || profile.handle)
 #: src/components/ProfileCard.tsx:690
 msgid "Subscribed to {0}"
+msgstr ""
+
+#. {title} is the name of a publication, e.g. a blog.
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:233
+msgctxt "toast"
+msgid "Subscribed to {title}"
 msgstr ""
 
 #: src/ageAssurance/components/RedirectOverlay.tsx:251
@@ -15812,12 +15727,12 @@ msgstr "Toto uživatelské jméno je již obsazeno"
 msgid "That's all, folks!"
 msgstr "A to je vše, přátelé!"
 
-#: src/screens/VideoFeed/index.tsx:1327
+#: src/screens/VideoFeed/index.tsx:1387
 msgid "That's everything!"
 msgstr "To je všechno!"
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:162
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:168
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:162
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:168
 msgid "That's pretty neat"
 msgstr ""
 
@@ -15849,7 +15764,7 @@ msgstr "Aplikace bude restartována"
 msgid "The appeal window has closed."
 msgstr "Lhůta pro odvolání vypršela."
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:179
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:178
 msgid "The Atmosphere is just getting started 😀"
 msgstr ""
 
@@ -16091,7 +16006,7 @@ msgstr "Při načítání informací o službě došlo k potížím"
 msgid "There was an issue removing this feed. Please check your internet connection and try again."
 msgstr "Při odebírání tohoto kanálu došlo k chybě. Zkontrolujte prosím připojení k internetu a zkuste to znovu."
 
-#: src/screens/PostThread/components/PostViewCount.tsx:47
+#: src/screens/PostThread/components/PostViewCount.tsx:71
 #: src/screens/Settings/ContentAndMediaSettings.tsx:66
 msgid "There was an issue saving your preference. Please try again."
 msgstr ""
@@ -16227,7 +16142,7 @@ msgstr "Tento účet je blokován jedním nebo více vašimi moderačními sezna
 msgid "This action can be undone at any time."
 msgstr "Tuto akci lze kdykoli vrátit zpět."
 
-#: src/screens/Atmosphere/activity/components/ActivityRow.tsx:108
+#: src/screens/Atmosphere/ActivityTab/components/ActivityRow.tsx:98
 msgid "This activity can’t be shown right now."
 msgstr "Tuto aktivitu nelze právě teď zobrazit."
 
@@ -16359,6 +16274,12 @@ msgstr "Tato funkce není dostupná při použití hesla aplikace. Přihlaste se
 #: src/lib/strings/errors.ts:69
 msgid "This feature is not available while using an App Password. Please sign in with your main password."
 msgstr "Tato funkce není dostupná při použití hesla aplikace. Přihlaste se prosím svým hlavním heslem."
+
+#. Under the “Recommended for you” heading in the Activity feed, which follows the viewer’s activity.
+#: src/screens/Atmosphere/ActivityTab/components/FeedHint.tsx:42
+#: src/screens/Atmosphere/ActivityTab/index.tsx:317
+msgid "This feed is built from who you follow. Follow more to see their content here."
+msgstr ""
 
 #: src/view/com/posts/PostFeedErrorMessage.tsx:126
 msgid "This feed is currently receiving high traffic and is temporarily unavailable. Please try again later."
@@ -16609,7 +16530,7 @@ msgstr "Tento uživatel je tu nový. Stiskněte pro více informací o tom, kdy 
 msgid "This user isn't following anyone."
 msgstr "Tento uživatel nikoho nesleduje."
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:416
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:453
 msgid "This video can’t be played on your device. Your browser or system may be missing the required video codecs (H.264/AAC)."
 msgstr "Toto video nelze přehrát na vašem zařízení. Ve vašem prohlížeči nebo systému mohou chybět požadované video kodeky (H.264/AAC)."
 
@@ -16750,7 +16671,7 @@ msgstr ""
 msgid "Toggle to enable or disable adult content"
 msgstr "Přepnout pro povolení nebo zakázání obsahu pro dospělé"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:217
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:250
 msgid "Toggles the sound"
 msgstr "Přepne zvuk"
 
@@ -16919,6 +16840,18 @@ msgstr "Typ:"
 
 #: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:71
 msgid "Typo? Second thoughts? Fix it without deleting and starting over."
+msgstr ""
+
+#. Tooltip shown when hovering the heart button on a photo gallery the viewer already favorited. Un-favoriting is like unliking a post. Keep it short; it names the action, not its state.
+#: src/components/atmosphere/LikeButton/index.tsx:115
+msgctxt "tooltip"
+msgid "Un-favorite"
+msgstr ""
+
+#. Tooltip shown when hovering the sparkle button on an article the viewer already recommended. Un-recommending is like unliking a post. Keep it short; it names the action, not its state.
+#: src/components/atmosphere/LikeButton/index.tsx:148
+msgctxt "tooltip"
+msgid "Un-recommend"
 msgstr ""
 
 #: src/components/dialogs/DeviceLocationRequestDialog.tsx:87
@@ -17090,7 +17023,7 @@ msgstr "Přestat sledovat {0}"
 msgid "Unfollow account"
 msgstr "Přestat sledovat účet"
 
-#: src/screens/VideoFeed/index.tsx:1044
+#: src/screens/VideoFeed/index.tsx:1103
 msgid "Unfollows the user"
 msgstr "Přestane sledovat uživatele"
 
@@ -17145,7 +17078,7 @@ msgstr "Odemknout tuto skupinovou konverzaci"
 msgid "Unmute"
 msgstr "Zrušit ztlumení"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:214
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:247
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx:96
 msgctxt "video"
 msgid "Unmute"
@@ -17237,13 +17170,13 @@ msgid "Unsnooze email reminder"
 msgstr "Zrušit odložení e-mailové připomínky"
 
 #. Button that unsubscribes from a publication
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:354
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:542
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:431
 msgid "Unsubscribe"
 msgstr "Odhlásit odběr"
 
-#. Menu item on an article. {title} is the name of the publication it was published in.
-#: src/components/atmosphere/StandardSite/Document.tsx:250
+#. Menu item. {title} is the name of a publication.
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:33
 msgid "Unsubscribe from {title}"
 msgstr ""
 
@@ -17252,7 +17185,7 @@ msgstr ""
 msgid "Unsubscribe from list"
 msgstr "Zrušit odběr seznamu"
 
-#: src/components/atmosphere/StandardSite/Document.tsx:255
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:37
 msgid "Unsubscribe from publication"
 msgstr ""
 
@@ -17261,9 +17194,20 @@ msgstr ""
 msgid "Unsubscribe from this labeler"
 msgstr "Zrušit odběr tohoto labelera"
 
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:246
+msgctxt "toast"
+msgid "Unsubscribed"
+msgstr ""
+
 #. placeholder {0}: sanitizeDisplayName(profile.displayName || profile.handle)
 #: src/components/ProfileCard.tsx:691
 msgid "Unsubscribed from {0}"
+msgstr ""
+
+#. {title} is the name of a publication, e.g. a blog.
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:241
+msgctxt "toast"
+msgid "Unsubscribed from {title}"
 msgstr ""
 
 #: src/screens/List/ListHiddenScreen.tsx:90
@@ -17433,7 +17377,7 @@ msgstr "Toto použijte k přihlášení do jiné aplikace spolu se svým uživat
 msgid "Use your account email address, or another real email address you control, in case KWS or Bluesky needs to contact you."
 msgstr "Použijte e-mailovou adresu svého účtu nebo jinou skutečnou e-mailovou adresu, kterou kontrolujete, pro případ, že vás bude potřebovat kontaktovat KWS nebo Bluesky."
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:63
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:63
 msgid "Use your Bluesky account to try apps for blogging, photos, livestreams and more. No starting over."
 msgstr ""
 
@@ -17531,7 +17475,7 @@ msgstr "uživatelé, které sleduje <0>@{0}</0>"
 msgid "users following <0>@{0}</0>"
 msgstr "uživatelé sledující <0>@{0}</0>"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:18
+#: src/components/atmosphere/apps/categories.ts:18
 msgid "Utils"
 msgstr "Nástroje"
 
@@ -17651,9 +17595,9 @@ msgstr "Verze {0}"
 msgid "via starter pack <0/> <1>{name}</1>"
 msgstr "přes startovací balíček <0/> <1>{name}</1>"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:128
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:194
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:11
+#: src/components/atmosphere/apps/categories.ts:11
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:165
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:227
 msgid "Video"
 msgstr "Video"
 
@@ -17671,7 +17615,7 @@ msgid "Video from {0}: {text}"
 msgstr "Video od {0}: {text}"
 
 #. placeholder {0}: sanitizeHandle( post.author.handle, '@', )
-#: src/screens/VideoFeed/index.tsx:1289
+#: src/screens/VideoFeed/index.tsx:1349
 msgid "Video from {0}. Tap to play or pause the video"
 msgstr "Video od {0}. Klepnutím video přehrajete nebo pozastavíte"
 
@@ -17680,15 +17624,15 @@ msgstr "Video od {0}. Klepnutím video přehrajete nebo pozastavíte"
 msgid "Video Games"
 msgstr "Videohry"
 
-#: src/screens/VideoFeed/index.tsx:1288
+#: src/screens/VideoFeed/index.tsx:1348
 msgid "Video is paused"
 msgstr "Video je pozastaveno"
 
-#: src/screens/VideoFeed/index.tsx:1288
+#: src/screens/VideoFeed/index.tsx:1348
 msgid "Video is playing"
 msgstr "Video se přehrává"
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:411
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:448
 msgid "Video not found."
 msgstr "Video nenalezeno."
 
@@ -17701,7 +17645,7 @@ msgid "Video uploaded"
 msgstr "Video nahráno"
 
 #. placeholder {0}: embed.alt
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:128
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:165
 msgid "Video: {0}"
 msgstr "Video: {0}"
 
@@ -17722,8 +17666,7 @@ msgstr "Zobrazit"
 
 #. placeholder {0}: view.source.title
 #. placeholder {0}: view.title
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:70
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:54
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:186
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:354
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:694
 msgid "View {0}"
@@ -17739,7 +17682,7 @@ msgstr "Zobrazit profilový obrázek uživatele {0}"
 #. placeholder {0}: sanitizeDisplayName( post.author.displayName || post.author.handle, )
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:553
 #: src/screens/Search/components/SearchProfileCard.tsx:37
-#: src/screens/VideoFeed/index.tsx:1005
+#: src/screens/VideoFeed/index.tsx:1064
 msgid "View {0}'s profile"
 msgstr "Zobrazit profil uživatele {0}"
 
@@ -17757,21 +17700,13 @@ msgstr "Zobrazit profil uživatele {displayName}"
 msgid "View {publicationTitle}"
 msgstr "Zobrazit {publicationTitle}"
 
-#: src/screens/Atmosphere/components/AppCard/index.tsx:88
-msgid "View {title} profile"
-msgstr "Zobrazit profil {title}"
-
 #: src/screens/Notifications/components/NotificationItem/Item/aggregate.tsx:127
 msgid "View all"
 msgstr "Zobrazit vše"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:186
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:159
 msgid "View all activity"
 msgstr "Zobrazit veškerou aktivitu"
-
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:240
-msgid "View all apps"
-msgstr ""
 
 #: src/screens/Notifications/components/NotificationItem/kinds/profile.tsx:135
 msgid "View all followers"
@@ -17805,12 +17740,12 @@ msgstr "Zobrazit všechny reposty, které {name} repostoval/a"
 msgid "View all support sites"
 msgstr "Zobrazit všechny podporované weby"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:155
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:139
 msgid "View article"
 msgstr "Zobrazit článek"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:315
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:322
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:271
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:278
 msgid "View author profile"
 msgstr "Zobrazit profil autora"
 
@@ -17822,22 +17757,18 @@ msgstr "Zobrazit profil zablokovaného uživatele"
 msgid "View blogpost for more details"
 msgstr "Zobrazit blogový příspěvek pro více informací"
 
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:124
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:134
-msgid "View Bluesky profile"
-msgstr ""
-
 #: src/screens/Log.tsx:72
 msgid "View debug entry"
 msgstr "Zobrazit záznam ladění"
 
-#: src/screens/VideoFeed/index.tsx:884
-#: src/screens/VideoFeed/index.tsx:902
+#: src/screens/VideoFeed/index.tsx:942
+#: src/screens/VideoFeed/index.tsx:960
 msgid "View details"
 msgstr "Zobrazit podrobnosti"
 
 #. placeholder {0}: app.title
-#: src/screens/Atmosphere/components/AppCard/AppCardCompact.tsx:39
+#: src/components/atmosphere/apps/AppFeaturedCard.tsx:115
+#: src/components/atmosphere/apps/AppListCard.tsx:54
 msgid "View details for {0}"
 msgstr "Zobrazit podrobnosti pro {0}"
 
@@ -17887,10 +17818,6 @@ msgstr "Zobrazit informace o těchto štítcích"
 msgid "View likes"
 msgstr ""
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:185
-msgid "View livestream"
-msgstr "Zobrazit živé vysílání"
-
 #: src/components/interstitials/TrendingVideos.tsx:201
 #: src/components/interstitials/TrendingVideos.tsx:223
 #: src/screens/Search/modules/ExploreTrendingVideos.tsx:193
@@ -17898,7 +17825,8 @@ msgstr "Zobrazit živé vysílání"
 msgid "View more"
 msgstr "Zobrazit více"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:241
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:204
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:205
 msgid "View more apps"
 msgstr ""
 
@@ -17908,11 +17836,11 @@ msgstr "Zobrazit další populární videa"
 
 #. Menu item that opens a photo gallery in the app it was posted with, e.g. “View on Grain”
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:165
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:149
 msgid "View on {0}"
 msgstr ""
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:170
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:154
 msgid "View photo"
 msgstr "Zobrazit fotku"
 
@@ -17920,10 +17848,11 @@ msgstr "Zobrazit fotku"
 msgid "View post"
 msgstr "Zobrazit příspěvek"
 
+#: src/components/atmosphere/apps/AppDialog.tsx:125
+#: src/components/atmosphere/apps/AppDialog.tsx:135
 #: src/components/ProfileHoverCard/index.web.tsx:499
 #: src/components/ProfileHoverCard/index.web.tsx:518
 #: src/components/ProfileHoverCard/index.web.tsx:545
-#: src/screens/Atmosphere/components/AppCard/index.tsx:96
 #: src/view/com/posts/PostFeedErrorMessage.tsx:181
 #: src/view/com/util/PostMeta.tsx:100
 #: src/view/com/util/PostMeta.tsx:128
@@ -17934,19 +17863,12 @@ msgstr "Zobrazit profil"
 msgid "View profile banner"
 msgstr "Zobrazit banner profilu"
 
-#: src/components/atmosphere/PhotoCard/index.tsx:332
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:93
-#: src/components/atmosphere/StandardSite/Document.tsx:313
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:140
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:243
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:92
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:213
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:214
 msgid "View profile of {handle}"
 msgstr ""
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:178
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:70
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:54
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:162
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:186
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:354
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:470
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:501
@@ -18007,8 +17929,8 @@ msgid "View your feeds and explore more"
 msgstr "Zobrazit vaše kanály a objevovat další"
 
 #: src/screens/Moderation/index.tsx:293
-#: src/screens/Takendown.tsx:232
-#: src/screens/Takendown.tsx:240
+#: src/screens/Takendown.tsx:236
+#: src/screens/Takendown.tsx:244
 msgid "View your moderation inbox"
 msgstr "Zobrazit vaši moderační schránku"
 
@@ -18063,13 +17985,9 @@ msgid "Visit site on {0}"
 msgstr "Navštívit stránku na {0}"
 
 #. placeholder {0}: app.title
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:108
+#: src/components/atmosphere/apps/AppDialog.tsx:109
 msgid "Visit the {0} website"
 msgstr "Navštivte web {0}"
-
-#: src/screens/Atmosphere/components/AppCard/index.tsx:72
-msgid "Visit the {title} website"
-msgstr "Navštívit web {title}"
 
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx:80
 msgid "Volume"
@@ -18373,8 +18291,7 @@ msgstr "Přijali jsme opatření vůči vašemu účtu za porušení našich kom
 msgid "We’ve taken action on your account. See your notices for details."
 msgstr "Podnikli jsme opatření vůči vašemu účtu. Podrobnosti najdete ve svých oznámeních."
 
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:116
-#: src/screens/Atmosphere/components/AppCard/index.tsx:80
+#: src/components/atmosphere/apps/AppDialog.tsx:117
 msgid "Website"
 msgstr "Web"
 
@@ -18387,12 +18304,12 @@ msgstr ""
 msgid "Welcome back!"
 msgstr "Vítejte zpět!"
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:136
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:145
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:136
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:145
 msgid "Welcome to the Atmosphere!"
 msgstr ""
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:97
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:96
 msgid "Welcome to the social internet 😀"
 msgstr "Vítej na sociálním internetu 😀"
 
@@ -18408,8 +18325,8 @@ msgstr "Jaké jsou vaše zájmy?"
 msgid "What do you want to call your Starter Pack?"
 msgstr "Jak chcete pojmenovat svůj Startovací balíček?"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:34
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:48
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:34
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:48
 msgid "What is the Atmosphere?"
 msgstr "Co je Atmosphere?"
 
@@ -18469,7 +18386,7 @@ msgstr "Jejda!"
 msgid "Whoops! Trending videos failed to load."
 msgstr "Jejda! Populární videa se nepodařilo načíst."
 
-#: src/screens/Takendown.tsx:170
+#: src/screens/Takendown.tsx:174
 msgid "Why are you appealing?"
 msgstr "Proč se odvoláváte?"
 
@@ -18727,12 +18644,8 @@ msgstr "Kdykoli se můžete odhlásit a smazat svá data"
 msgid "You can appeal once per decision. A different moderator will review the appeal."
 msgstr "Odvolat se můžete jednou proti každému rozhodnutí. Odvolání posoudí jiný moderátor."
 
-#: src/lib/hooks/useNotificationHandler.ts:192
-msgid "You can choose whether chat notifications have sound in the chat settings within the app"
-msgstr "V nastavení konverzace v aplikaci si můžete zvolit, zda mají notifikace konverzace vydávat zvuk"
-
-#: src/screens/Messages/Settings.tsx:165
-#: src/screens/Messages/Settings.tsx:216
+#: src/screens/Messages/Settings.tsx:170
+#: src/screens/Messages/Settings.tsx:221
 msgid "You can continue ongoing conversations regardless of which setting you choose."
 msgstr "V probíhajících konverzacích můžete pokračovat bez ohledu na to, které nastavení zvolíte."
 
@@ -18961,7 +18874,7 @@ msgstr "K Bluesky jste se připojil/a pomocí startovacího balíčku před {tim
 msgid "You joined Bluesky using a Starter Pack just now"
 msgstr "Právě jste se připojil/a k Bluesky pomocí Startovacího balíčku"
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:148
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:148
 msgid "You just interacted with content made outside the Bluesky app, without leaving Bluesky. How neat is that?"
 msgstr ""
 
@@ -19125,7 +19038,7 @@ msgstr "Začnete dostávat oznámení pro {0}!"
 msgid "You'll stay updated with these feeds"
 msgstr "Díky těmto kanálům budete v obraze"
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:299
+#: src/screens/Atmosphere/ActivityTab/index.tsx:316
 msgid "You’re all caught up"
 msgstr ""
 
@@ -19200,7 +19113,7 @@ msgstr "Dosáhli jste svého denního limitu pro nahrávání videí (příliš 
 msgid "You've reached your daily limit for video uploads (too many videos)"
 msgstr "Dosáhli jste denního limitu pro nahrávání videí (příliš mnoho videí)"
 
-#: src/screens/VideoFeed/index.tsx:1336
+#: src/screens/VideoFeed/index.tsx:1396
 msgid "You've run out of videos to watch. Maybe it's a good time to take a break?"
 msgstr "Došla vám videa ke sledování. Možná je vhodný čas si dát pauzu?"
 
@@ -19227,7 +19140,7 @@ msgid "Your account has been deleted, see ya! ✌️"
 msgstr "Váš účet byl smazán, mějte se! ✌️"
 
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:76
-#: src/screens/Takendown.tsx:143
+#: src/screens/Takendown.tsx:147
 msgid "Your account has been suspended"
 msgstr "Váš účet byl pozastaven"
 
@@ -19299,7 +19212,7 @@ msgstr "Oznámení vašeho účtu"
 msgid "Your account repository, containing all public data records, can be downloaded as a \"CAR\" file. This file does not include media embeds, such as images, or your private data, which must be fetched separately."
 msgstr "Repozitář vašeho účtu, který obsahuje všechny veřejné datové záznamy, lze stáhnout jako soubor „CAR\". Tento soubor neobsahuje vložená média, jako jsou obrázky, ani vaše soukromá data, která je nutné získat samostatně."
 
-#: src/screens/Takendown.tsx:211
+#: src/screens/Takendown.tsx:215
 msgid "Your account was found to be in violation of the <0>Bluesky Social Terms of Service</0>. You have been sent an email outlining the specific violation and suspension period, if applicable. You can appeal this decision if you believe it was made in error."
 msgstr "Bylo zjištěno, že váš účet porušuje <0>Podmínky služby Bluesky Social</0>. Byl vám zaslán e-mail s popisem konkrétního porušení a případné doby pozastavení účtu. Pokud se domníváte, že toto rozhodnutí bylo učiněno chybně, můžete se proti němu odvolat."
 
@@ -19322,7 +19235,7 @@ msgstr "Váš účet byl dočasně pozastaven na {hours, plural, one {# hodinu} 
 msgid "Your appeal has been submitted and is awaiting review."
 msgstr "Vaše odvolání bylo odesláno a čeká na posouzení."
 
-#: src/screens/Takendown.tsx:151
+#: src/screens/Takendown.tsx:155
 msgid "Your appeal has been submitted. If your appeal succeeds, you will receive an email."
 msgstr "Vaše odvolání bylo odesláno. Pokud bude vašemu odvolání vyhověno, obdržíte e-mail."
 
@@ -19386,8 +19299,8 @@ msgstr "Váš e-mail se zdá být neplatný."
 msgid "Your email has not yet been verified. Please verify your email in order to enjoy all the features of Bluesky."
 msgstr "Váš e-mail ještě nebyl ověřen. Ověřte prosím svůj e-mail, abyste si mohli užít všechny funkce Bluesky."
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:127
-msgid "Your favorite is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:127
+msgid "Your favorite is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
 msgstr ""
 
 #: src/screens/Settings/ViewTailorSettings/FeedLikesSection.tsx:50
@@ -19519,8 +19432,8 @@ msgstr "Váš profil, příspěvky, kanály a seznamy už nebudou viditelné pro
 msgid "Your pronouns show next to your handle on your profile."
 msgstr "Vaše výrazy se zobrazují vedle vašeho handle na vašem profilu."
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:124
-msgid "Your recommendation is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:124
+msgid "Your recommendation is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
 msgstr ""
 
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:91
@@ -19558,12 +19471,12 @@ msgstr "Oznámení o vašich hlášeních"
 msgid "Your selected interests help us serve you content you care about."
 msgstr "Vámi vybrané zájmy nám pomáhají poskytovat vám obsah, který vás zajímá."
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:68
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:68
 msgid "Your stuff stays yours"
 msgstr ""
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:130
-msgid "Your subscription is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:130
+msgid "Your subscription is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
 msgstr ""
 
 #: src/view/com/composer/Composer.tsx:1664

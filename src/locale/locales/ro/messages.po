@@ -161,14 +161,9 @@ msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {o zi} few {# zile} other {# de zile}}"
 
 #. placeholder {0}: profile.followersCount
-#: src/screens/Atmosphere/components/AppCard/AppCardParts.tsx:114
+#: src/components/atmosphere/apps/AppCardParts.tsx:94
 msgid "{0, plural, one {# follower on Bluesky} other {# followers on Bluesky}}"
 msgstr "{0, plural, one {Un urmăritor pe Bluesky} few {# urmăritori pe Bluesky} other {# de urmăritori pe Bluesky}}"
-
-#. placeholder {0}: knownFollowers.count
-#: src/screens/Atmosphere/components/AppCard/AppKnownFollowers.tsx:49
-msgid "{0, plural, one {# follower you know} other {# followers you know}}"
-msgstr "{0, plural, one {un urmăritor pe care îl cunoașteți} few {# urmăritori pe care îl cunoașteți} other {# de urmăritori pe care îl cunoașteți}}"
 
 #. placeholder {0}: profile.followersCount ?? 0
 #: src/screens/Profile/ProfileFollowers.tsx:33
@@ -259,12 +254,6 @@ msgstr "{0, plural, one {o secundă} few {# secunde} other {# de secunde}}"
 #: src/view/shell/Drawer.tsx:560
 msgid "{0, plural, one {# unread item} other {# unread items}}"
 msgstr "{0, plural, one {Un element necitit} few {# elemente necitite} other {# de elemente necitite}}"
-
-#. At least this many apps are in the Atmosphere apps catalog, rounded down to a multiple of 10, e.g. "90+ apps in the Atmosphere".
-#. placeholder {0}: Math.floor(count / 10) * 10
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:228
-msgid "{0, plural, one {#+ app in the Atmosphere} other {#+ apps in the Atmosphere}}"
-msgstr ""
 
 #. How long it takes to read an article, in minutes. Displayed in a short form, e.g. "5m" for 5 minutes.
 #. placeholder {0}: view.readingTime
@@ -377,8 +366,14 @@ msgstr ""
 msgid "{0} and {1} added to chat"
 msgstr "{0} și {1} au fost adăugați la conversație"
 
+#. Screen reader text for the publication an article is from, then its author, e.g. “Field Notes by @alice.com”.
+#. placeholder {0}: view.publisher.title
+#: src/components/atmosphere/standardSite/Document.tsx:118
+msgid "{0} by {handle}"
+msgstr ""
+
 #. placeholder {0}: app.title
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:40
+#: src/components/atmosphere/apps/AppDialog.tsx:40
 msgid "{0} details"
 msgstr "Detalii {0}"
 
@@ -625,85 +620,69 @@ msgid "{accountCount, plural, one {# account} other {# accounts}}, {feedCount, p
 msgstr "{accountCount, plural, one {un cont} few {# conturi} other {# de conturi}}, {feedCount, plural, one {un flux} few {# fluxuri} other {# de fluxuri}}"
 
 #. Accessibility label for a like button, e.g. “Favorite, 3 favorites” or “Recommend, 3 recommendations”. Both parts are already translated.
-#: src/components/atmosphere/Likes/LikeButton.tsx:166
+#: src/components/atmosphere/LikeButton/index.tsx:204
 msgid "{action}, {countLabel}"
 msgstr "{action}, {countLabel}"
 
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:64
+msgid "{actor} and {others, plural, one {# other} other {# others}} recommended an article"
+msgstr ""
+
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:97
+msgid "{actor} and {others, plural, one {# other} other {# others}} subscribed to a publication"
+msgstr ""
+
 #. Two people recommended an article, e.g. "Eric and Dan recommended an article". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:58
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:57
 msgid "{actor} and {secondActor} recommended an article"
 msgstr "{actor} și {secondActor} au recomandat un articol"
 
 #. Two people subscribed to a publication, e.g. "Eric and Dan subscribed to a publication". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:96
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:90
 msgid "{actor} and {secondActor} subscribed to a publication"
 msgstr "{actor} și {secondActor} s-au abonat la o publicație"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:65
-msgid "{actor} and <0>{others, plural, one {# other} other {# others}}</0> recommended an article"
-msgstr "{actor} și <0>{others, plural, one {un alt utilizator} few {# alți utilizatori} other {# de alți utilizatori}}</0> au recomandat un articol"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:103
-msgid "{actor} and <0>{others, plural, one {# other} other {# others}}</0> subscribed to a publication"
-msgstr "{actor} și <0>{others, plural, one {un alt utilizator} few {# alți utilizatori} other {# de alți utilizatori}}</0> s-au abonat la o publicație"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:145
-msgid "{actor} is live"
-msgstr "{actor} este în direct"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:138
-msgid "{actor} is live · <0>{count, plural, one {# livestream} other {# livestreams}}</0>"
-msgstr "{actor} este în direct · <0>{count, plural, one {o transmisiune în direct} few {# transmisiuni în direct} other {# de transmisiuni în direct}}</0>"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:125
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:116
 msgid "{actor} posted <0>{count, plural, one {# gallery} other {# galleries}}</0>"
 msgstr "{actor} a postat <0>{count, plural, one {o galerie} few {# galerii} other {# de galerii}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:132
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:123
 msgid "{actor} posted a gallery"
 msgstr "{actor} a postat o galerie"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:37
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:38
 msgid "{actor} published <0>{count, plural, one {# article} other {# articles}}</0>"
 msgstr "{actor} a publicat <0>{count, plural, one {un articol} few {# articole} other {# de articole}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:44
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:45
 msgid "{actor} published an article"
 msgstr "{actor} a publicat un articol"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:75
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:71
 msgid "{actor} recommended <0>{count, plural, one {# article} other {# articles}}</0>"
 msgstr "{actor} a recomandat <0>{count, plural, one {un articol} few {# articole} other {# de articole}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:82
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:78
 msgid "{actor} recommended an article"
 msgstr "{actor} a recomandat un articol"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:113
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:104
 msgid "{actor} subscribed to <0>{count, plural, one {# publication} other {# publications}}</0>"
 msgstr "{actor} s-a abonat la <0>{count, plural, one {o publicație} few {# publicație} other {# de publicație}}</0>"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:120
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:111
 msgid "{actor} subscribed to a publication"
 msgstr "{actor} s-a abonat la o publicație"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:156
-msgid "{actor} was live"
-msgstr "{actor} a fost în direct"
-
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:149
-msgid "{actor} was live <0>{count, plural, one {# time} other {# times}}</0>"
-msgstr "{actor} a fost în direct <0>{count, plural, one {o dată} few {de # ori} other {de # de ori}}</0>"
-
 #. Two people and a count of others recommended an article, e.g. "Eric, Dan, and 2 others recommended an article". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:50
-msgid "{actor}, {secondActor}, and <0>{others, plural, one {# other} other {# others}}</0> recommended an article"
-msgstr "{actor}, {secondActor} și <0>{others, plural, one {un alt utilizator} few {# alți utilizatori} other {# de alți utilizatori}}</0> au recomandat un articol"
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:51
+msgid "{actor}, {secondActor}, and {others, plural, one {# other} other {# others}} recommended an article"
+msgstr ""
 
 #. Two people and a count of others subscribed to a publication, e.g. "Eric, Dan, and 2 others subscribed to a publication". {actor} and {secondActor} are names.
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:88
-msgid "{actor}, {secondActor}, and <0>{others, plural, one {# other} other {# others}}</0> subscribed to a publication"
-msgstr "{actor}, {secondActor} și <0>{others, plural, one {un alt utilizator} few {# alți utilizatori} other {# de alți utilizatori}}</0> s-au abonat la o publicație"
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:84
+msgid "{actor}, {secondActor}, and {others, plural, one {# other} other {# others}} subscribed to a publication"
+msgstr ""
 
 #: src/screens/Moderation/index.tsx:178
 msgid "{badge, plural, one {# update} other {# updates}}"
@@ -716,7 +695,7 @@ msgstr "{count, plural, =0 {Nicio cerere de alăturare} one {o cerere de alătur
 #. Number of people subscribed to a publication.
 #. placeholder {0}: formatCount(i18n, count)
 #. placeholder {1}: formatCount(i18n, count)
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:293
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:456
 msgid "{count, plural, one {{0} subscriber} other {{1} subscribers}}"
 msgstr "{count, plural, one {Un abonat} few {{0} abonați} other {{1} de abonați}}"
 
@@ -724,14 +703,24 @@ msgstr "{count, plural, one {Un abonat} few {{0} abonați} other {{1} de abonaț
 msgid "{count, plural, one {# account} other {# accounts}}"
 msgstr "{count, plural, one {un cont} few {# conturi} other {# de conturi}}"
 
-#. How many apps are in the Atmosphere apps catalog.
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:221
-msgid "{count, plural, one {# app in the Atmosphere} other {# apps in the Atmosphere}}"
-msgstr ""
-
 #: src/components/dms/SystemMessageGroup.tsx:38
 msgid "{count, plural, one {# chat update} other {# chat updates}}"
 msgstr "{count, plural, one {o actualizare de grup} few {# actualizări de grup} other {# de actualizări de grup}}"
+
+#. Below a few of someone’s articles, opens the rest of them.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:78
+msgid "{count, plural, one {# more article} other {# more articles}}"
+msgstr ""
+
+#. Below a few of someone’s photo galleries, opens the rest of them.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:93
+msgid "{count, plural, one {# more gallery} other {# more galleries}}"
+msgstr ""
+
+#. Below one of the publications someone subscribed to, opens the rest of them.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:85
+msgid "{count, plural, one {# more publication} other {# more publications}}"
+msgstr ""
 
 #. Number of people you follow who also follow this account
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:356
@@ -756,24 +745,9 @@ msgid "{count, plural, one {# unread item} other {# unread items}}"
 msgstr "{count, plural, one {Un element necitit} few {# elemente necitite} other {# de elemente necitite}}"
 
 #. Post view count.
-#: src/screens/PostThread/components/PostViewCount.tsx:81
+#: src/screens/PostThread/components/PostViewCount.tsx:105
 msgid "{count, plural, one {# view} other {# views}}"
 msgstr "{count, plural, one {o vizualizare} few {# vizualizări} other {# de vizualizări}}"
-
-#. Below a list of someone’s articles, opens the rest of them.
-#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:203
-msgid "{count, plural, one {+# more article} other {+# more articles}}"
-msgstr ""
-
-#. Below a list of someone’s photo galleries, opens the rest of them.
-#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:210
-msgid "{count, plural, one {+# more gallery} other {+# more galleries}}"
-msgstr ""
-
-#. Below a list of publications someone subscribed to, opens the rest of them.
-#: src/screens/Atmosphere/activity/components/ActivityGroupList.tsx:218
-msgid "{count, plural, one {+# more publication} other {+# more publications}}"
-msgstr ""
 
 #: src/features/profileLinks/components/ProfileLinks.tsx:363
 msgid "{count, plural, one {Show # more link} other {Show # more links}}"
@@ -819,16 +793,6 @@ msgstr "{estimatedTimeHrs, plural, one {oră} few {ore} other {de ore}}"
 #: src/screens/SignupQueued.tsx:240
 msgid "{estimatedTimeMins, plural, one {minute} other {minutes}}"
 msgstr "{estimatedTimeMins, plural, one {minut} few {minute} other {de minute}}"
-
-#. Number of people who favorited (liked) a photo gallery, read out by screen readers.
-#: src/components/atmosphere/Gallery/GalleryCountPills.tsx:34
-msgid "{favoriteCount, plural, one {{favoriteCountText} favorite} other {{favoriteCountText} favorites}}"
-msgstr "{favoriteCount, plural, one {{favoriteCountText} apreciere} few {{favoriteCountText} aprecieri} other {{favoriteCountText} de aprecieri}}"
-
-#. Screen reader summary of a photo gallery, e.g. “3 favorites, 12 photos”. Both counts are already translated.
-#: src/components/atmosphere/Gallery/GalleryCountPills.tsx:44
-msgid "{favorites}, {photos}"
-msgstr "{favorites}, {photos}"
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:83
 msgid "{feedCount, plural, one {# feed} other {# feeds}}"
@@ -913,7 +877,7 @@ msgstr "{joinedAllTimeCount, plural, one {Un utilizator s-a} few {# utilizatori 
 #. How many of a publication’s subscribers the viewer follows, after the number of subscribers, e.g. “31 subscribers · 2 you follow”.
 #. placeholder {0}: formatCount(i18n, knownCount)
 #. placeholder {1}: formatCount(i18n, knownCount)
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:301
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:464
 msgid "{knownCount, plural, one {{0} you follow} other {{1} you follow}}"
 msgstr "{knownCount, plural, one {{0} pe care îl urmăriți} few {{1} pe care îi urmăriți} other {{1} pe care îi urmăriți}}"
 
@@ -951,17 +915,15 @@ msgid "{length} out of {MAX_PRONOUNS} characters"
 msgstr "{length} din {MAX_PRONOUNS} caractere"
 
 #. Number of people who favorited (liked) a photo gallery, read out by screen readers. {count} is already formatted.
-#: src/components/atmosphere/Likes/LikeButton.tsx:111
+#: src/components/atmosphere/LikeButton/index.tsx:127
 msgid "{likeCount, plural, one {{count} favorite} other {{count} favorites}}"
 msgstr "{likeCount, plural, one {{count} apreciere} few {{count} aprecieri} other {{count} de aprecieri}}"
 
 #. Number of people who recommended (liked) an article, read out by screen readers. {count} is already formatted.
-#: src/components/atmosphere/Likes/LikeButton.tsx:137
+#: src/components/atmosphere/LikeButton/index.tsx:160
 msgid "{likeCount, plural, one {{count} recommendation} other {{count} recommendations}}"
 msgstr "{likeCount, plural, one {O recomandare} few {{count} recomandări} other {{count} de recomandări}}"
 
-#. Accessibility label for a like count on a card.
-#: src/screens/Atmosphere/activity/components/CardStats.tsx:31
 #: src/screens/Post/PostEditHistory.tsx:292
 msgid "{likeCount, plural, one {# like} other {# likes}}"
 msgstr "{likeCount, plural, one {o apreciere} few {# aprecieri} other {# de aprecieri}}"
@@ -1043,6 +1005,11 @@ msgstr "{name} și {secondName} v-au repostat postarea"
 msgid "{name} and {secondName} reposted your repost"
 msgstr "{name} și {secondName} v-au repostat repostarea"
 
+#. The publication an article is from, then its author, e.g. “Field Notes by @alice.com”.
+#: src/components/atmosphere/standardSite/Document.tsx:354
+msgid "{name} by <0>{handle}</0>"
+msgstr ""
+
 #: src/screens/Notifications/components/NotificationItem/kinds/profile.tsx:196
 msgid "{name} followed you back"
 msgstr "{name} v-a urmărit înapoi"
@@ -1122,16 +1089,7 @@ msgid "{numMatches, plural, one {# contact found} other {# contacts found}}"
 msgstr "{numMatches, plural, one {un contact găsit} few {# contacte găsite} other {# de contacte găsite}}"
 
 #. Number of photos in a gallery, read out by screen readers.
-#: src/components/atmosphere/Gallery/GalleryCountPills.tsx:27
-msgid "{photoCount, plural, one {{photoCountText} photo} other {{photoCountText} photos}}"
-msgstr "{photoCount, plural, one {O fotografie} few {{photoCountText} fotografii} other {{photoCountText} de fotografii}}"
-
-#. Accessibility label for the number of photos in a gallery.
-#. Number of photos in a gallery, read out by screen readers.
-#. Number of photos in a gallery.
-#: src/components/atmosphere/PhotoCard/index.tsx:62
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:98
-#: src/screens/Atmosphere/activity/components/CardStats.tsx:44
+#: src/components/atmosphere/PhotoCard/index.tsx:60
 msgid "{photoCount, plural, one {# photo} other {# photos}}"
 msgstr "{photoCount, plural, one {o fotografie} few {# fotografii} other {# de fotografii}}"
 
@@ -1212,21 +1170,19 @@ msgstr "Încă {requestCount} de cereri"
 msgid "{serviceName} removed your content for violating our <0>Community Guidelines</0>."
 msgstr "{serviceName} v-a eliminat conținutul pentru încălcarea <0>Regulilor Comunității</0> noastre."
 
-#. Number of people subscribed to a publication.
-#. placeholder {0}: formatCount(i18n, subscriberCount)
-#. placeholder {1}: formatCount(i18n, subscriberCount)
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:99
-msgid "{subscriberCount, plural, one {{0} subscriber} other {{1} subscribers}}"
-msgstr ""
-
 #. When and on which app the activity happened, e.g. "6h ago on pckt". {timeElapsed} is already translated. The app name includes its icon. You can reorder the time and app name, e.g. "<0>{appName}</0>で{timeElapsed}".
-#: src/screens/Atmosphere/activity/components/ActivityHeader.tsx:68
+#: src/screens/Atmosphere/ActivityTab/components/ActivityHeader.tsx:80
 msgid "{timeElapsed} on <0>{appName}</0>"
 msgstr "{timeElapsed} pe <0>{appName}</0>"
 
 #: src/screens/SavedFeeds.tsx:759
 msgid "{title}. {description}"
 msgstr "{title}. {description}"
+
+#. Names a few articles, publications or galleries in a list, then counts the others, e.g. “Lab Notes, The Tropopause and 4 more”.
+#: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:109
+msgid "{unnamed, plural, one {{list} and # more} other {{list} and # more}}"
+msgstr ""
 
 #: src/screens/Settings/Settings.tsx:210
 #: src/view/shell/Drawer.tsx:707
@@ -1259,6 +1215,11 @@ msgstr "@{0} pe Bluesky"
 #: src/components/Post/Embed/AtCard/index.tsx:160
 msgid "@{displayedHandle}"
 msgstr "@{displayedHandle}"
+
+#. Rank of an app in a ranked list, e.g. “#1”.
+#: src/components/atmosphere/apps/AppListCard.tsx:125
+msgid "#{rank}"
+msgstr ""
 
 #. Number of images beyond the first 3
 #. placeholder {0}: labels.length
@@ -1421,7 +1382,7 @@ msgstr "<0>{0}</0> {1, plural, one {salvare} few {salvări} other {de salvări}}
 
 #. Post view count. The number is bold and may use compact notation, such as 1.8K.
 #. placeholder {0}: formatCount(count)
-#: src/screens/PostThread/components/PostViewCount.tsx:91
+#: src/screens/PostThread/components/PostViewCount.tsx:117
 msgid "<0>{0}</0> {count, plural, one {view} other {views}}"
 msgstr "<0>{0}</0> {count, plural, one {vizualizare} few {vizualizări} other {de vizualizări}}"
 
@@ -1616,7 +1577,7 @@ msgstr "O mică scenă kawaii fără raport înregistrat"
 msgid "About"
 msgstr "Despre"
 
-#: src/screens/Atmosphere/index.tsx:137
+#: src/screens/Atmosphere/index.tsx:139
 msgid "About the Atmosphere"
 msgstr "Despre Atmosferă"
 
@@ -1813,12 +1774,12 @@ msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr "Index activ {0} (din {1}), {2} evenimente de navigare ale utilizatorului"
 
 #: src/Navigation.tsx:218
-#: src/screens/Atmosphere/ActivityList/index.tsx:55
-#: src/screens/Atmosphere/index.tsx:59
+#: src/screens/Atmosphere/ActivityList/index.tsx:53
+#: src/screens/Atmosphere/index.tsx:64
 msgid "Activity"
 msgstr "Activitate"
 
-#: src/lib/hooks/useNotificationHandler.ts:272
+#: src/lib/notifications/channels.ts:52
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:105
 #: src/screens/Settings/NotificationSettings/index.tsx:228
 msgid "Activity from others"
@@ -2191,7 +2152,6 @@ msgstr "andreea@exemplu.ro"
 
 #. the default tab in the interests tab bar
 #: src/components/dms/ReactionsDialog.tsx:292
-#: src/screens/Atmosphere/AppsTab.tsx:37
 #: src/screens/Onboarding/StepSuggestedAccounts/index.tsx:205
 msgid "All"
 msgstr "Toate"
@@ -2251,13 +2211,13 @@ msgstr "Permiteți accesul la fotografii pentru a salva imaginea"
 msgid "Allow anyone to reply"
 msgstr "Permiteți oricui să răspundă"
 
-#: src/screens/Messages/Settings.tsx:156
-#: src/screens/Messages/Settings.tsx:171
+#: src/screens/Messages/Settings.tsx:161
+#: src/screens/Messages/Settings.tsx:176
 msgid "Allow direct messages from"
 msgstr "Permiteți mesaje directe de la"
 
-#: src/screens/Messages/Settings.tsx:202
-#: src/screens/Messages/Settings.tsx:224
+#: src/screens/Messages/Settings.tsx:207
+#: src/screens/Messages/Settings.tsx:229
 msgid "Allow group chat invites from"
 msgstr "Permiteți invitații în conversații de grup de la"
 
@@ -2396,11 +2356,11 @@ msgstr "A apărut o eroare la generarea pachetului de pornire. Doriți să înce
 msgid "An error occurred while hiding suggestion. {0}"
 msgstr "A apărut o eroare la ascunderea sugestiei. {0}"
 
-#: src/components/Post/Embed/VideoEmbed/index.tsx:251
+#: src/components/Post/Embed/VideoEmbed/index.tsx:299
 msgid "An error occurred while loading the video. Please try again later."
 msgstr "A apărut o eroare la încărcarea videoclipului. Vă rugăm să încercați din nou mai târziu."
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:420
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:457
 msgid "An error occurred while loading the video. Please try again."
 msgstr "A apărut o eroare la încărcarea videoclipului. Vă rugăm să încercați din nou."
 
@@ -2435,7 +2395,7 @@ msgstr "A apărut o eroare la încărcarea videoclipului. Vă rugăm să vă ver
 msgid "An error occurred. {0}"
 msgstr "A apărut o eroare. {0}"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:108
+#: src/screens/PostThread/components/PostViewCount.tsx:136
 msgid "An estimate of how many times people saw your post on Bluesky. No one else can see this number."
 msgstr ""
 
@@ -2483,7 +2443,7 @@ msgstr "A apărut o problemă, vă rugăm să încercați din nou."
 msgid "An mockup of a iPhone showing the Bluesky app open to the profile of a verified user with a blue checkmark next to their display name."
 msgstr "O machetă a unui iPhone care arată aplicația Bluesky deschisă la profilul unui utilizator verificat cu o bifă albastră lângă numele afișat."
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:51
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:51
 msgid "An open network of connected apps. Bluesky is one of them, so you’re already part of it!"
 msgstr "O rețea deschisă de aplicații conectate. Bluesky este una dintre ele, așa că faceți deja parte din ea!"
 
@@ -2681,12 +2641,12 @@ msgctxt "toast"
 msgid "Appeal submitted"
 msgstr "Contestație depusă"
 
-#: src/screens/Takendown.tsx:115
-#: src/screens/Takendown.tsx:141
+#: src/screens/Takendown.tsx:119
+#: src/screens/Takendown.tsx:145
 msgid "Appeal suspension"
 msgstr "Contestare suspendare"
 
-#: src/screens/Takendown.tsx:118
+#: src/screens/Takendown.tsx:122
 msgid "Appeal Suspension"
 msgstr "Contestare suspendare"
 
@@ -2734,7 +2694,7 @@ msgstr "Aplicați solicitarea de tragere"
 msgid "Apply update from this channel"
 msgstr "Aplicați actualizarea din acest canal"
 
-#: src/screens/Atmosphere/index.tsx:69
+#: src/screens/Atmosphere/index.tsx:72
 msgid "Apps"
 msgstr "Aplicații"
 
@@ -2838,13 +2798,13 @@ msgstr "Articol"
 msgid "Article by {authorName}"
 msgstr "Articol de {authorName}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:148
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:132
 msgid "Article options"
 msgstr "Opțiuni articol"
 
 #. Accessibility label for a preview of the article the viewer just recommended. {title} is its title, written by its author.
 #. placeholder {0}: subject.view.title
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:200
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:199
 msgid "Article: {0}"
 msgstr "Articol: {0}"
 
@@ -2886,7 +2846,7 @@ msgid "AT Protocol FAQ"
 msgstr "Întrebări frecvente despre Protocolul AT"
 
 #: src/Navigation.tsx:213
-#: src/screens/Atmosphere/index.tsx:87
+#: src/screens/Atmosphere/index.tsx:89
 #: src/view/shell/desktop/LeftNav.tsx:774
 #: src/view/shell/Drawer.tsx:585
 msgid "Atmosphere"
@@ -2894,11 +2854,11 @@ msgstr "Atmosferă"
 
 #. Name for a feature flag
 #: src/analytics/features/index.ts:96
-#: src/screens/Atmosphere/index.tsx:54
+#: src/screens/Atmosphere/index.tsx:59
 msgid "Atmosphere Screen"
 msgstr ""
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:16
+#: src/components/atmosphere/apps/categories.ts:16
 msgid "Audio"
 msgstr "Audio"
 
@@ -3014,12 +2974,12 @@ msgid "Banned user returning"
 msgstr "Utilizator interzis care s-a întoarce"
 
 #. Recommendation reason in the Activity feed: the content was posted by someone the viewer follows.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:68
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:63
 msgid "Based on people you follow"
 msgstr "Pe baza persoanelor pe care le urmăriți"
 
 #. Recommendation reason: the content was posted by someone the viewer interacts with, not necessarily someone they follow.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:74
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:69
 msgid "Based on people you interact with"
 msgstr "Pe baza persoanelor cu care interacționați"
 
@@ -3031,13 +2991,13 @@ msgstr "Pe baza locației dispozitivului dvs., credem că vă aflați în <0>{ge
 msgid "Based on your device's location, we think you're in <0>{region}</0>."
 msgstr "Pe baza locației dispozitivului dvs., credem că vă aflați în <0>{region}</0>."
 
-#. Recommendation reason. The topic is an already translated interest name, such as Photography or Video Games.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:97
+#. Recommendation reason. The topic is an already translated interest name, such as Photography or Video Games, lowercased in English.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:92
 msgid "Based on your interest in {topic}"
 msgstr "Pe baza interesului dvs. în {topic}"
 
 #. Recommendation reason for a topic-based recommendation when its topic has no known translated label.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:102
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:97
 msgid "Based on your interests"
 msgstr "Pe baza intereselor dvs."
 
@@ -3098,7 +3058,7 @@ msgid "Begin the age assurance process by completing the fields below."
 msgstr "Începeți procesul de verificare a vârstei completând câmpurile de mai jos."
 
 #: src/components/BetaTag.tsx:23
-#: src/screens/Atmosphere/index.tsx:105
+#: src/screens/Atmosphere/index.tsx:107
 msgid "Beta"
 msgstr "Beta"
 
@@ -3219,7 +3179,7 @@ msgstr "Blocați utilizatorul și/sau ștergeți această conversație"
 msgid "Block user and/or leave this conversation"
 msgstr "Blocați utilizatorului și/sau părăsiți această conversație"
 
-#: src/components/Post/Embed/index.tsx:282
+#: src/components/Post/Embed/index.tsx:285
 #: src/features/postImage/components/StoryImage.tsx:1193
 msgid "Blocked"
 msgstr "Blocat"
@@ -3257,9 +3217,14 @@ msgstr "Blocarea nu va împiedica aplicarea etichetelor pe contul dvs., dar va �
 msgid "Blog"
 msgstr "Blog"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:9
+#: src/components/atmosphere/apps/categories.ts:9
 msgid "Blogging"
 msgstr "Blogging"
+
+#. Under the “Featured apps” heading in the Activity feed.
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:64
+msgid "Blogging, photos, livestreams and more"
+msgstr ""
 
 #. Advanced search: Examples of hashtags
 #: src/screens/Search/components/AdvancedSearchDialog/hooks.tsx:17
@@ -3330,7 +3295,7 @@ msgstr "Serviciul de Moderare Bluesky"
 msgid "Bluesky needs camera access to scan QR codes from other profiles."
 msgstr "Bluesky are nevoie de acces la cameră pentru a scana codurile QR ale altor profiluri."
 
-#: src/screens/Takendown.tsx:214
+#: src/screens/Takendown.tsx:218
 msgid "Bluesky Social Terms of Service"
 msgstr "Termenii de Serviciu a Bluesky Social"
 
@@ -3432,7 +3397,7 @@ msgstr "Răsfoiți subiectul {0}"
 msgid "Browse topic {displayName}"
 msgstr "Răsfoiți subiectul {displayName}"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:69
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:69
 msgid "Built on the AT Protocol, so your identity, connections and posts aren’t locked inside one platform."
 msgstr "Construit pe Protocolul AT, astfel încât identitatea, conexiunile și postările dvs. nu sunt blocate pe singură platformă."
 
@@ -3465,34 +3430,14 @@ msgstr ""
 msgid "By {0}"
 msgstr "De {0}"
 
-#. Under the name of the publication an article was published in. The handle links to the author's profile.
-#. Under the name of the publication an article was published in. The handle links to the author's profile.
-#: src/components/atmosphere/StandardSite/Document.tsx:395
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:156
-msgid "by {authorLink}"
-msgstr ""
-
-#. Under the name of the publication an article was published in: the author's linked handle and the app, whose name includes its icon.
-#. Under the name of the publication an article was published in: the author's linked handle and the app, whose name includes its icon.
-#: src/components/atmosphere/StandardSite/Document.tsx:391
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:152
-msgid "by {authorLink} on {appName}"
-msgstr ""
-
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:88
 msgid "By {authorName}"
 msgstr "De {authorName}"
 
-#. Under the name of a publication: who writes it, e.g. "by @alice.com". The handle links to their profile.
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:259
-msgid "by {handleLink}"
-msgstr "de {handleLink}"
-
-#. Under the name of a publication: who writes it and the app it is on, e.g. "by @alice.com on Leaflet". The handle links to their profile, and the app name includes its icon.
-#. placeholder {0}: provider.name
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:252
-msgid "by {handleLink} on <0>{0}</0>"
-msgstr "de {handleLink} pe <0>{0}</0>"
+#. Under the name of a publication: who writes it, e.g. “by @alice.com”.
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:228
+msgid "by {handle}"
+msgstr ""
 
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:54
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:61
@@ -3500,7 +3445,6 @@ msgid "By {name}"
 msgstr "De {name}"
 
 #. placeholder {0}: authorProfile.handle
-#: src/components/atmosphere/StandardSite/StandardSiteMetaRow.tsx:58
 #: src/components/Post/Embed/StandardSiteEmbed/StandardSiteMetaRow.tsx:77
 msgid "by @{0}"
 msgstr "de @{0}"
@@ -3512,11 +3456,6 @@ msgstr "de @{0}"
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:550
 msgid "By <0>{0}</0>"
 msgstr "de <0>{0}</0>"
-
-#. Under the name of a publication: who writes it, e.g. "by @alice.com". The handle links to their profile.
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:84
-msgid "by <0>{handle}</0>"
-msgstr "de <0>{handle}</0>"
 
 #. The group chat creator, in the format 'By {displayName}'.
 #: src/components/dms/ChatInvite/Card.tsx:86
@@ -3605,8 +3544,8 @@ msgstr "Este necesar accesul la cameră"
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:242
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:248
 #: src/screens/Settings/Settings.tsx:341
-#: src/screens/Takendown.tsx:103
-#: src/screens/Takendown.tsx:106
+#: src/screens/Takendown.tsx:107
+#: src/screens/Takendown.tsx:110
 #: src/view/com/composer/Composer.tsx:1958
 #: src/view/com/composer/Composer.tsx:1969
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:44
@@ -3692,7 +3631,7 @@ msgstr "Carduri care se extind până la marginile containerului"
 msgid "Cards that change"
 msgstr "Carduri care se schimbă"
 
-#: src/components/Gallery/index.tsx:458
+#: src/components/Gallery/index.tsx:471
 msgid "carousel"
 msgstr "carusel"
 
@@ -3801,7 +3740,6 @@ msgstr "Modificarea parolei vă va deconecta. Va trebui să vă conectați din n
 msgid "Channel"
 msgstr "Canal"
 
-#: src/lib/hooks/useNotificationHandler.ts:191
 #: src/Navigation.tsx:680
 #: src/view/shell/bottom-bar/BottomBar.tsx:246
 #: src/view/shell/desktop/LeftNav.tsx:761
@@ -3829,13 +3767,9 @@ msgstr "Linkul de invitație la conversație nu mai este disponibil"
 msgid "Chat locked"
 msgstr "Conversație blocată"
 
-#: src/lib/hooks/useNotificationHandler.ts:204
-msgid "Chat messages - silent"
-msgstr "Conversații - silențios"
-
-#: src/lib/hooks/useNotificationHandler.ts:195
-msgid "Chat messages - sound"
-msgstr "Conversații - sunet"
+#: src/lib/notifications/channels.ts:37
+msgid "Chat messages"
+msgstr ""
 
 #: src/components/dms/ConvoMenu.tsx:206
 msgctxt "toast"
@@ -3877,11 +3811,11 @@ msgstr "Cereri de conversație"
 #: src/screens/Messages/ChatList.tsx:101
 #: src/screens/Messages/ChatList.tsx:671
 #: src/screens/Messages/ChatList.tsx:681
-#: src/screens/Messages/Settings.tsx:48
+#: src/screens/Messages/Settings.tsx:53
 msgid "Chat settings"
 msgstr "Setări conversație"
 
-#: src/screens/Messages/Settings.tsx:147
+#: src/screens/Messages/Settings.tsx:152
 msgid "Chat Settings"
 msgstr "Setări conversație"
 
@@ -4420,7 +4354,7 @@ msgstr "Contacte eliminate"
 msgid "Content"
 msgstr "Conținut"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:118
+#: src/screens/PostThread/components/PostViewCount.tsx:146
 #: src/screens/Settings/ContentAndMediaSettings.tsx:94
 #: src/screens/Settings/Settings.tsx:232
 #: src/screens/Settings/Settings.tsx:235
@@ -4584,7 +4518,7 @@ msgstr "Versiunea de compilare a fost copiată în clipboard"
 msgid "Copied link to clipboard"
 msgstr "Link copiat în clipboard"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:394
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:350
 #: src/components/dms/ChatInvite/Root.tsx:100
 #: src/components/dms/MessageContextMenu.tsx:96
 #: src/components/PostControls/DiscoverDebug.tsx:36
@@ -4623,7 +4557,7 @@ msgstr ""
 msgid "Copy App Password"
 msgstr "Copiere parolă de aplicație"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:194
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:171
 msgid "Copy article AT URI"
 msgstr "Copiere AT URI-ul articolului"
 
@@ -4648,7 +4582,7 @@ msgstr "Copiere cod"
 msgid "Copy DID"
 msgstr "Copiere DID"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:198
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:176
 msgid "Copy gallery AT URI"
 msgstr "Copiere AT URI-ul galeriei"
 
@@ -4660,7 +4594,7 @@ msgstr "Copiere gazdă"
 msgid "Copy invite link"
 msgstr "Copiere link de invitație"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:43
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:92
 #: src/components/dms/ChatInvite/Root.tsx:92
 #: src/components/ShareDialog/ShareSheet.tsx:179
 #: src/components/StarterPack/ShareDialog.tsx:116
@@ -4694,10 +4628,6 @@ msgstr "Copiere link profil"
 msgid "Copy link to Starter Pack"
 msgstr "Copiere link pachet de pornire"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:200
-msgid "Copy livestream AT URI"
-msgstr "Copiere AT URI-ul al transmisiunii în direct"
-
 #: src/components/dms/MessageContextMenu.tsx:198
 #: src/components/dms/MessageContextMenu.tsx:202
 msgid "Copy message text"
@@ -4713,7 +4643,7 @@ msgstr "Copiere at:// URI postare"
 msgid "Copy post text"
 msgstr "Copiere text postare"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:196
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:173
 msgid "Copy publication AT URI"
 msgstr "Copiere AT URI-ul publicație"
 
@@ -4781,12 +4711,12 @@ msgstr "Nu s-a putut părăsi conversația"
 msgid "Could not leave chat."
 msgstr "Nu s-a putut părăsi conversația."
 
-#: src/screens/Atmosphere/ActivityList/index.tsx:118
-#: src/screens/Atmosphere/ActivityTab/index.tsx:118
+#: src/screens/Atmosphere/ActivityList/index.tsx:116
+#: src/screens/Atmosphere/ActivityTab/index.tsx:135
 msgid "Could not load activity. Please try again."
 msgstr "Nu s-a putut încărca activitatea. Vă rugăm să încercați din nou."
 
-#: src/screens/Atmosphere/AppsTab.tsx:81
+#: src/screens/Atmosphere/AppsTab/index.tsx:123
 msgid "Could not load Atmosphere content. Please try again."
 msgstr "Nu s-a putut încărca conținutul de pe Atmosferă. Vă rugăm să încercați din nou."
 
@@ -4830,7 +4760,7 @@ msgstr "Nu s-au putut salva modificările: {0}"
 msgid "Could not share – please try again"
 msgstr "Nu s-a putut partaja – încercați din nou"
 
-#: src/state/queries/moderation-inbox.ts:313
+#: src/state/queries/moderation-inbox.ts:317
 #: src/state/queries/notifications/settings.ts:123
 msgid "Could not update notification settings"
 msgstr "Nu s-au putut actualiza setările de notificare"
@@ -4882,17 +4812,17 @@ msgstr "Nu s-a putut salva imaginea"
 msgid "Couldn’t share the image"
 msgstr "Nu s-a putut partaja imaginea"
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:268
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:286
 msgctxt "toast"
 msgid "Couldn’t update your favorite"
 msgstr "Nu s-au putut actualiza aprecierile"
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:262
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:280
 msgctxt "toast"
 msgid "Couldn’t update your recommendation"
 msgstr "Nu s-a putut actualiza recomandarea dvs."
 
-#: src/components/atmosphere/Likes/useAtmosphereLike.ts:274
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:292
 msgctxt "toast"
 msgid "Couldn’t update your subscription"
 msgstr "Nu s-a putut actualiza abonamentul dvs."
@@ -5013,7 +4943,7 @@ msgstr "Creare cont nou"
 msgid "Create or modify an invite link for this group chat"
 msgstr "Creați sau modificați un link de invitație pentru această conversație de grup"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:64
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:113
 msgid "Create post"
 msgstr "Creare postare"
 
@@ -5268,7 +5198,7 @@ msgstr "Ștergeți această listă?"
 msgid "Delete this post?"
 msgstr "Ștergeți această postare?"
 
-#: src/components/Post/Embed/index.tsx:275
+#: src/components/Post/Embed/index.tsx:278
 #: src/features/postImage/components/StoryImage.tsx:1191
 msgid "Deleted"
 msgstr "Șters"
@@ -5325,7 +5255,7 @@ msgstr "Detașare citat"
 msgid "Detach quote post?"
 msgstr "Detașați postarea citat?"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:15
+#: src/components/atmosphere/apps/categories.ts:15
 msgid "Dev"
 msgstr "Dezvoltare"
 
@@ -5478,7 +5408,7 @@ msgctxt "feed-name"
 msgid "Discover"
 msgstr "Descoperiți"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:75
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:75
 msgid "Discover apps, see what people are making, and keep up with people you follow."
 msgstr "Descoperiți aplicații, vedeți ce creează oamenii și țineți pasul cu persoanele pe care le urmăriți."
 
@@ -5500,6 +5430,7 @@ msgstr "Descoperiți fluxuri noi"
 #: src/components/Dialog/index.tsx:606
 #: src/features/appQrCard/index.tsx:243
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:88
+#: src/screens/Atmosphere/ActivityTab/components/FeedHint.tsx:49
 msgid "Dismiss"
 msgstr "Închidere"
 
@@ -5636,7 +5567,7 @@ msgstr "Atingeți de două ori sau apăsați lung mesajul pentru a adăuga o rea
 msgid "Double tap to close the dialog"
 msgstr "Atingeți de două ori pentru a închide dialogul"
 
-#: src/screens/VideoFeed/index.tsx:1293
+#: src/screens/VideoFeed/index.tsx:1353
 msgid "Double tap to like"
 msgstr "Atingeți de două ori pentru a aprecia"
 
@@ -5912,7 +5843,7 @@ msgid "Edit post, {0} left"
 msgstr ""
 
 #. Name for a feature flag
-#: src/analytics/features/index.ts:164
+#: src/analytics/features/index.ts:165
 msgid "Edit posts"
 msgstr ""
 
@@ -5984,12 +5915,16 @@ msgstr "Educație"
 msgid "Either the creator of this list has blocked you or you have blocked the creator."
 msgstr "Fie creatorul acestei liste v-a blocat sau dvs. ați blocat creatorul."
 
-#. Share target that opens the email app
-#: src/components/ShareDialog/SharePlatformIcon.tsx:195
 #: src/screens/Settings/AccountSettings.tsx:74
 #: src/screens/Signup/StepInfo/index.tsx:237
 msgid "Email"
 msgstr "E-mail"
+
+#. Share target that opens the email app, i.e. “send by email”, not “email address”
+#: src/components/ShareDialog/SharePlatformIcon.tsx:196
+msgctxt "share target"
+msgid "Email"
+msgstr ""
 
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:69
 msgctxt "toast"
@@ -6039,7 +5974,7 @@ msgstr "Încorporare postare"
 msgid "Embed this post in your website. Simply copy the following snippet and paste it into the HTML code of your website."
 msgstr "Încorporați această postare în website-ul dvs. Pur și simplu copiați următorul fragment și lipiți-l în codul HTML al website-ului dvs."
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx:81
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx:86
 msgid "Embedded video player"
 msgstr "Cititor video încorporat"
 
@@ -6132,11 +6067,6 @@ msgstr "Card de final"
 msgid "End of feed"
 msgstr "Sfârșitul fluxului"
 
-#. Badge on a livestream thumbnail after the stream has ended. Keep it very short.
-#: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:170
-msgid "ENDED"
-msgstr "S-A ÎNCHEIAT"
-
 #: src/features/polls/PollCard.tsx:176
 msgid "Ends voting now and shows the final results"
 msgstr ""
@@ -6210,7 +6140,7 @@ msgstr "Introduceți-vă parola"
 msgid "Enter your username and password"
 msgstr "Introduceți-vă numele de utilizator și parola"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:195
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:228
 msgid "Enters full screen"
 msgstr "Intrați în modul Ecran complet"
 
@@ -6260,7 +6190,7 @@ msgstr "Eroare: {error}"
 msgid "Eurosky"
 msgstr ""
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:17
+#: src/components/atmosphere/apps/categories.ts:17
 msgid "Events"
 msgstr "Evenimente"
 
@@ -6281,12 +6211,12 @@ msgstr "Toată lumea poate răspunde la această postare."
 msgid "Everyone"
 msgstr "Toți"
 
-#: src/screens/Messages/Settings.tsx:93
+#: src/screens/Messages/Settings.tsx:98
 msgctxt "allow group chat invites from"
 msgid "Everyone"
 msgstr "Toată lumea"
 
-#: src/screens/Messages/Settings.tsx:78
+#: src/screens/Messages/Settings.tsx:83
 msgctxt "allow messages from"
 msgid "Everyone"
 msgstr "Toată lumea"
@@ -6344,7 +6274,7 @@ msgstr "Extindeți textul postării"
 msgid "Expands list of users"
 msgstr "Extinde lista de utilizatori"
 
-#: src/screens/VideoFeed/index.tsx:1178
+#: src/screens/VideoFeed/index.tsx:1237
 msgid "Expands or collapses post text"
 msgstr "Extinde sau restrânge text postare"
 
@@ -6401,8 +6331,8 @@ msgstr "Explorare"
 msgid "Explore apps and activity from across the Atmosphere."
 msgstr ""
 
-#: src/screens/Messages/Settings.tsx:329
-#: src/screens/Messages/Settings.tsx:338
+#: src/screens/Messages/Settings.tsx:366
+#: src/screens/Messages/Settings.tsx:375
 #: src/screens/Settings/components/ExportCarDialog.tsx:134
 msgid "Export my chat data"
 msgstr "Exportați datele mele de conversație"
@@ -6588,7 +6518,7 @@ msgid "Failed to load feeds preferences"
 msgstr "Încărcarea preferințelor fluxurilor a eșuat"
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:85
-#: src/screens/Messages/Settings.tsx:369
+#: src/screens/Messages/Settings.tsx:406
 #: src/screens/ModerationInbox/Settings.tsx:53
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:112
 #: src/screens/Settings/NotificationSettings/index.tsx:151
@@ -6635,7 +6565,7 @@ msgstr "Nu s-a reușit marcarea tuturor conversațiilor ca fiind citite"
 msgid "Failed to mark all requests as read"
 msgstr "Nu s-a reușit marcarea tuturor cererilor ca fiind citite"
 
-#: src/state/queries/moderation-inbox.ts:339
+#: src/state/queries/moderation-inbox.ts:343
 msgid "Failed to mark as read. Please try again."
 msgstr "Nu s-a reușit marcarea ca citite. Vă rugăm să încercați din nou."
 
@@ -6778,7 +6708,7 @@ msgstr "Actualizarea fluxurilor a eșuat"
 msgid "Failed to update notification declaration"
 msgstr "Nu s-a putut actualiza declarația de notificare"
 
-#: src/screens/Messages/Settings.tsx:110
+#: src/screens/Messages/Settings.tsx:115
 msgid "Failed to update settings"
 msgstr "Nu s-a reușit actualizarea setărilor"
 
@@ -6804,12 +6734,12 @@ msgid "False information about elections"
 msgstr "Informații false despre alegeri"
 
 #. Button that favorites (likes) a photo gallery
-#: src/components/atmosphere/Likes/LikeButton.tsx:125
+#: src/components/atmosphere/LikeButton/index.tsx:141
 msgid "Favorite"
 msgstr "Apreciere"
 
 #. Tooltip shown when hovering the heart button on a photo gallery. Favoriting is like liking a post. Keep it short; it names the action, not its state.
-#: src/components/atmosphere/Likes/LikeButton.tsx:105
+#: src/components/atmosphere/LikeButton/index.tsx:121
 msgctxt "tooltip"
 msgid "Favorite"
 msgstr "Apreciere"
@@ -6824,8 +6754,13 @@ msgstr ""
 msgid "Feature Gates"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:64
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:145
+#. Heading for a carousel of apps picked by Bluesky.
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:71
+msgid "Featured"
+msgstr ""
+
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:63
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:133
 msgid "Featured apps"
 msgstr "Aplicații recomandate"
 
@@ -6877,7 +6812,7 @@ msgid "Feed menu"
 msgstr "Meniu flux"
 
 #. Name for a feature flag
-#: src/analytics/features/index.ts:183
+#: src/analytics/features/index.ts:184
 msgid "Feed rendering improvements"
 msgstr "Îmbunătățiri la randare fluxurilor"
 
@@ -6890,16 +6825,16 @@ msgstr "Comutare flux"
 msgid "Feed unavailable"
 msgstr "Flux indisponibil"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:274
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:289
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:229
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:245
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:320
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:338
 msgctxt "toast"
 msgid "Feedback sent to feed operator"
 msgstr "Feedback trimis operatorului fluxului"
 
+#: src/components/atmosphere/apps/categories.ts:13
 #: src/Navigation.tsx:716
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:13
 #: src/screens/SavedFeeds.tsx:116
 #: src/screens/SavedFeeds.tsx:314
 #: src/screens/Search/SearchResults.tsx:108
@@ -6916,7 +6851,7 @@ msgid "Feeds ✨"
 msgstr "Fluxuri ✨"
 
 #. Description of a feature flag (Feed rendering improvements)
-#: src/analytics/features/index.ts:189
+#: src/analytics/features/index.ts:190
 msgid "Feeds and lists keep only nearby posts in the page, so performance stays steady however far you scroll."
 msgstr "Fluxurile și listele păstrează în pagină doar postările din apropiere, astfel încât performanța rămâne stabilă oricât de mult ați derula."
 
@@ -7078,7 +7013,7 @@ msgid "Finish"
 msgstr "Finalizare"
 
 #. Description of a feature flag (Edit posts)
-#: src/analytics/features/index.ts:170
+#: src/analytics/features/index.ts:171
 msgid "Fix a typo or add alt text in the first five minutes after posting."
 msgstr ""
 
@@ -7109,7 +7044,7 @@ msgstr "Focalizat de {focusCount} ori"
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:236
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:170
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:416
-#: src/screens/VideoFeed/index.tsx:1062
+#: src/screens/VideoFeed/index.tsx:1121
 msgid "Follow"
 msgstr "Urmărire"
 
@@ -7123,7 +7058,7 @@ msgstr "Urmăriți pe {0}"
 msgid "Follow {displayName}"
 msgstr "Urmărire pe {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1041
+#: src/screens/VideoFeed/index.tsx:1100
 msgid "Follow {handle}"
 msgstr "Urmăriți pe {handle}"
 
@@ -7234,7 +7169,7 @@ msgstr "Urmăritori pe care îi știți"
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:227
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:173
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:412
-#: src/screens/VideoFeed/index.tsx:1060
+#: src/screens/VideoFeed/index.tsx:1119
 msgid "Following"
 msgstr "Urmăriți"
 
@@ -7256,7 +7191,7 @@ msgstr "Urmăriți pe {0}"
 msgid "Following {displayName}"
 msgstr "Urmăriți pe {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1040
+#: src/screens/VideoFeed/index.tsx:1099
 msgid "Following {handle}"
 msgstr "Urmăriți pe {handle}"
 
@@ -7321,6 +7256,10 @@ msgstr "Din motive de securitate, nu veți mai putea vizualiza acest lucru din n
 msgid "For the best experience, we recommend using the theme font."
 msgstr "Pentru cea mai bună experiență, vă recomandăm să utilizați fontul temă."
 
+#: src/screens/Atmosphere/AppsTab/index.tsx:65
+msgid "For you"
+msgstr ""
+
 #: src/components/ProgressGuide/FollowDialog.tsx:131
 #: src/screens/Onboarding/StepSuggestedAccounts/index.tsx:353
 #: src/screens/Search/modules/ExploreSuggestedAccounts.tsx:88
@@ -7374,14 +7313,6 @@ msgstr "De la <0/>"
 msgid "From these people"
 msgstr "De la aceste persoane"
 
-#. The publication an article is from. The publication name links to its website.
-#. The publication an article is from. The publication name links to its website.
-#. placeholder {0}: publication.title
-#: src/components/atmosphere/StandardSite/Document.tsx:358
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:170
-msgid "From: <0>{0}</0>"
-msgstr ""
-
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:105
 msgid "Further violations of our Community Guidelines could lead to permanent suspension."
 msgstr "Încălcări ulterioare ale Regulilor Comunității ar putea duce la suspendarea permanentă."
@@ -7405,11 +7336,11 @@ msgstr "Galerie cu un element"
 
 #. Accessibility label for a preview of the photo gallery the viewer just favorited. {title} is its title, written by its author.
 #. placeholder {0}: view.title
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:216
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:215
 msgid "Gallery: {0}"
 msgstr "Galerie: {0}"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:12
+#: src/components/atmosphere/apps/categories.ts:12
 msgid "Games"
 msgstr "Jocuri"
 
@@ -7586,8 +7517,8 @@ msgstr "Glorificarea violenței"
 #: src/screens/ProfileList/components/ErrorScreen.tsx:38
 #: src/screens/ProfileList/components/ErrorScreen.tsx:44
 #: src/screens/VideoFeed/components/Header.tsx:166
-#: src/screens/VideoFeed/index.tsx:1356
-#: src/screens/VideoFeed/index.tsx:1360
+#: src/screens/VideoFeed/index.tsx:1416
+#: src/screens/VideoFeed/index.tsx:1420
 #: src/view/com/auth/LoggedOut.tsx:127
 #: src/view/com/profile/ProfileFollowers.tsx:225
 #: src/view/com/profile/ProfileFollowers.tsx:226
@@ -7694,10 +7625,10 @@ msgstr "Mergeți la profilul utilizatorului"
 msgid "Going live is currently disabled for your account"
 msgstr "Intrarea în direct este momentan dezactivată pentru contul dvs."
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:80
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:86
-#: src/screens/PostThread/components/PostViewCount.tsx:144
-#: src/screens/PostThread/components/PostViewCount.tsx:149
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:80
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:86
+#: src/screens/PostThread/components/PostViewCount.tsx:172
+#: src/screens/PostThread/components/PostViewCount.tsx:177
 #: src/screens/Profile/components/GermButton.tsx:292
 #: src/screens/Profile/components/GermButton.tsx:297
 msgid "Got it"
@@ -7764,7 +7695,7 @@ msgctxt "toast"
 msgid "Group chat unmuted"
 msgstr "Conversație de grup dezamuțită"
 
-#: src/screens/Messages/Settings.tsx:212
+#: src/screens/Messages/Settings.tsx:217
 msgid "Group chats are only available to users 18 and over."
 msgstr "Conversațiile de grup sunt disponibile doar pentru utilizatorii de peste 18 ani."
 
@@ -7863,7 +7794,7 @@ msgstr "Discurs de ură"
 msgid "Have a code? <0>Click here.</0>"
 msgstr "Aveți un cod? <0>Faceți clic aici.</0>"
 
-#: src/screens/Atmosphere/index.tsx:174
+#: src/screens/Atmosphere/index.tsx:180
 msgid "Have some thoughts about the new Atmosphere screens? Share it here!"
 msgstr ""
 
@@ -7906,7 +7837,7 @@ msgstr "Salut!"
 msgid "Hidden"
 msgstr "Ascuns"
 
-#: src/screens/VideoFeed/index.tsx:853
+#: src/screens/VideoFeed/index.tsx:911
 msgid "Hidden by your moderation settings."
 msgstr "Ascuns de setările dvs. de moderare."
 
@@ -8153,7 +8084,7 @@ msgstr "Dacă ștergeți această listă, nu o veți putea recupera."
 msgid "If you have your own domain, you can use that as your handle. This lets you self-verify your identity. <0>Learn more here.</0>"
 msgstr "Dacă aveți propriul domeniu, îl puteți folosi ca identificator. Acest lucru vă permite să vă verificați identitatea automat. <0>Aflați mai multe aici.</0>"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:113
+#: src/screens/PostThread/components/PostViewCount.tsx:141
 msgid "If you like, you can disable view counts below. You can re-enable them at any time from your <0>content and media</0> settings."
 msgstr ""
 
@@ -8764,6 +8695,8 @@ msgstr "Ultima inițiere acum {timeAgo}"
 msgid "Last initiated just now"
 msgstr "Ultima inițiere chiar acum"
 
+#. Heading for the apps that most recently joined Bluesky.
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:47
 #: src/screens/Hashtag.tsx:99
 #: src/screens/Post/PostQuotes.tsx:90
 #: src/screens/Search/SearchResults.tsx:90
@@ -9032,14 +8965,14 @@ msgstr "Apreciat de {0} și {1}"
 msgid "Liked by {likeCount, plural, one {# user} other {# users}}"
 msgstr "Apreciat de {likeCount, plural, one {un utilizator} few {# utilizatori} other {# de utilizatori}}"
 
-#: src/lib/hooks/useNotificationHandler.ts:216
+#: src/lib/notifications/channels.ts:44
 #: src/screens/Settings/NotificationSettings/index.tsx:162
 #: src/screens/Settings/NotificationSettings/index.tsx:317
 #: src/view/screens/Profile.tsx:298
 msgid "Likes"
 msgstr "Aprecieri"
 
-#: src/lib/hooks/useNotificationHandler.ts:258
+#: src/lib/notifications/channels.ts:50
 #: src/screens/Settings/NotificationSettings/index.tsx:241
 #: src/screens/Settings/NotificationSettings/index.tsx:367
 msgid "Likes of your reposts"
@@ -9217,14 +9150,12 @@ msgid "Lists blocking this user:"
 msgstr "Liste care blochează acest utilizator:"
 
 #. Badge on a livestream thumbnail while it is streaming. Keep it very short.
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:324
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:324
 msgid "Live"
 msgstr "În direct"
 
-#. Badge on a livestream thumbnail while it is streaming. Keep it very short.
 #. Live status indicator on avatar. Should be extremely short, not much space for more than 4 characters
 #: src/features/liveNow/components/LiveIndicator.tsx:46
-#: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:166
 msgid "LIVE"
 msgstr "ÎN DIRECT"
 
@@ -9260,7 +9191,7 @@ msgstr "Link transmisiune în direct"
 msgid "Live link: “{0}”"
 msgstr "Link transmisiune în direct: „{0}”"
 
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:64
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:64
 msgid "Live now"
 msgstr "În direct acum"
 
@@ -9276,10 +9207,6 @@ msgstr "Transmisiune în direct"
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:42
 msgid "Livestream by {authorName}"
 msgstr "Transmisiune în direct de {authorName}"
-
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:184
-msgid "Livestream options"
-msgstr "Opțiuni transmisiune în direct"
 
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:216
 msgid "Load All"
@@ -9322,7 +9249,7 @@ msgstr "Încărcați postări noi de la persoanele pe care le urmăriți"
 msgid "Load older actions"
 msgstr "Încărcați acțiuni mai vechi"
 
-#: src/screens/Atmosphere/AppsTab.tsx:100
+#: src/screens/Atmosphere/AppsTab/index.tsx:143
 msgid "Loading Atmosphere content"
 msgstr "Se încarcă conținutul de pe Atmosferă"
 
@@ -9331,7 +9258,7 @@ msgctxt "placeholder"
 msgid "Loading chat…"
 msgstr "Se încarcă conversația…"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:82
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:89
 msgid "Loading featured apps"
 msgstr "Se încarcă aplicațiile recomandate"
 
@@ -9351,7 +9278,7 @@ msgstr "Se încarcă setările de notificare"
 msgid "Loading post interaction settings..."
 msgstr "Se încarcă setările de interacțiune pentru postări..."
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:118
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:125
 msgid "Loading recommended publications"
 msgstr "Se încarcă publicațiile recomandate"
 
@@ -9409,6 +9336,11 @@ msgstr "Logo de <0>@sawaratsuki.bsky.social</0>"
 #: src/components/RichTextTag.tsx:59
 msgid "Long press to open tag menu for {0}"
 msgstr "Apăsați lung pentru a deschide meniul de etichete pentru {0}"
+
+#. Under the “Recommended publications” heading in the Activity feed.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:39
+msgid "Longform writing across many platforms"
+msgstr ""
 
 #: src/screens/Feeds/NoSavedFeedsOfAnyType.tsx:44
 msgid "Looks like you haven't saved any feeds! Use our recommendations or browse more below."
@@ -9598,7 +9530,7 @@ msgstr "Membrii nu au putut fi adăugați deoarece ați blocat unul dintre contu
 msgid "mentioned users"
 msgstr "utilizatori menționați"
 
-#: src/lib/hooks/useNotificationHandler.ts:237
+#: src/lib/notifications/channels.ts:47
 #: src/screens/Settings/NotificationSettings/index.tsx:195
 #: src/screens/Settings/NotificationSettings/index.tsx:342
 msgid "Mentions"
@@ -9672,11 +9604,15 @@ msgstr "Mesajul este prea lung ({graphemeCount}/{MAX_DM_GRAPHEME_LENGTH})"
 msgid "Message options"
 msgstr "Opțiuni mesaj"
 
-#. Share target that opens the iPhone’s Messages app
-#: src/components/ShareDialog/SharePlatformIcon.tsx:185
 #: src/Navigation.tsx:1065
 msgid "Messages"
 msgstr "Mesaje"
+
+#. Share target that opens the iPhone’s Messages app
+#: src/components/ShareDialog/SharePlatformIcon.tsx:185
+msgctxt "share target"
+msgid "Messages"
+msgstr ""
 
 #: src/components/dms/MessageItem.tsx:751
 msgid "Messages from this person are hidden while they are blocking you."
@@ -9790,7 +9726,7 @@ msgstr "Stări moderare"
 msgid "Moderation tools"
 msgstr "Instrumente de moderare"
 
-#: src/lib/hooks/useNotificationHandler.ts:279
+#: src/lib/notifications/channels.ts:63
 msgid "Moderation updates"
 msgstr "Actualizări de moderare"
 
@@ -9853,7 +9789,7 @@ msgstr "Muzică"
 msgid "Mute"
 msgstr "Amuțire"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:215
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:248
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx:97
 msgctxt "video"
 msgid "Mute"
@@ -10092,7 +10028,7 @@ msgstr "Adresă e-mail nouă"
 msgid "New Feature"
 msgstr "Caracteristică nouă"
 
-#: src/lib/hooks/useNotificationHandler.ts:251
+#: src/lib/notifications/channels.ts:49
 #: src/screens/Settings/NotificationSettings/index.tsx:173
 #: src/screens/Settings/NotificationSettings/index.tsx:326
 msgid "New followers"
@@ -10126,13 +10062,13 @@ msgstr "Identificator nou"
 msgid "New list"
 msgstr "Listă nouă"
 
-#: src/screens/Messages/Settings.tsx:289
+#: src/screens/Messages/Settings.tsx:294
 #: src/screens/Settings/NotificationSettings/components/ChatNotificationDialogs.tsx:31
 #: src/screens/Settings/NotificationSettings/index.tsx:284
 msgid "New message requests"
 msgstr "Cereri de mesaje noi"
 
-#: src/screens/Messages/Settings.tsx:268
+#: src/screens/Messages/Settings.tsx:273
 #: src/screens/Settings/NotificationSettings/components/ChatNotificationDialogs.tsx:21
 #: src/screens/Settings/NotificationSettings/index.tsx:267
 msgid "New messages"
@@ -10277,7 +10213,7 @@ msgstr "Fără reclame, fără urmărire invazivă, fără capcane de implicare.
 msgid "No app passwords yet"
 msgstr "Încă nu există parole de aplicație"
 
-#: src/screens/Atmosphere/AppsTab.tsx:168
+#: src/screens/Atmosphere/AppsTab/index.tsx:209
 msgid "No apps in this category yet."
 msgstr "Nu există încă aplicații în această categorie."
 
@@ -10403,12 +10339,12 @@ msgstr "Nicio notificare de la persoanele pe care le urmăriți încă"
 msgid "No notifications yet"
 msgstr "Nu există notificări încă"
 
-#: src/screens/Messages/Settings.tsx:104
+#: src/screens/Messages/Settings.tsx:109
 msgctxt "allow group chat invites from"
 msgid "No one"
 msgstr "Nimeni"
 
-#: src/screens/Messages/Settings.tsx:86
+#: src/screens/Messages/Settings.tsx:91
 msgctxt "allow messages from"
 msgid "No one"
 msgstr "Nimeni"
@@ -10627,7 +10563,7 @@ msgstr "Notă: Bluesky face parte din Atmosferă, o rețea publică deschisă. A
 msgid "Note: This post is only visible to logged-in users."
 msgstr "Notă: Această postare este vizibilă numai pentru utilizatorii conectați."
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:316
+#: src/screens/Atmosphere/ActivityTab/index.tsx:335
 msgid "Nothing here yet. Check back soon."
 msgstr "Nimic aici încă. Reveniți în curând."
 
@@ -10651,14 +10587,16 @@ msgstr "Setări pentru notificări"
 msgid "Notification Settings"
 msgstr "Setări pentru notificări"
 
-#: src/screens/Messages/Settings.tsx:305
-#: src/screens/Messages/Settings.tsx:318
+#: src/screens/Messages/Settings.tsx:310
+#: src/screens/Messages/Settings.tsx:323
+#: src/screens/Messages/Settings.tsx:336
+#: src/screens/Messages/Settings.tsx:355
 msgid "Notification sounds"
 msgstr "Sunete notificare"
 
 #: src/Navigation.tsx:706
 #: src/Navigation.tsx:1060
-#: src/screens/Messages/Settings.tsx:255
+#: src/screens/Messages/Settings.tsx:260
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:660
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:93
@@ -10756,25 +10694,6 @@ msgstr ""
 msgid "On"
 msgstr "Activată"
 
-#. The app a publication is on, e.g. on Leaflet. The app name includes its icon.
-#. The app a publication is on, e.g. on Leaflet. The app name includes its icon.
-#: src/components/atmosphere/StandardSite/Document.tsx:399
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:160
-msgid "on {appName}"
-msgstr ""
-
-#. The app a photo gallery is on, e.g. "on Grain". The app name includes its icon.
-#. The app a photo gallery is on, e.g. "on Grain". The app name includes its icon.
-#. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
-#. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
-#. placeholder {0}: provider.name
-#: src/components/atmosphere/PhotoCard/index.tsx:186
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:103
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:228
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:107
-msgid "on <0>{0}</0>"
-msgstr "pe <0>{0}</0>"
-
 #: src/screens/Settings/components/AlgoVisibilityOptOut.tsx:43
 msgid "On Bluesky, this means your posts will only appear in the Discover feed to people who follow you. Other apps can choose to use this preference in their own algorithmic recommendations."
 msgstr "Pe Bluesky, acest lucru înseamnă că postările dvs. vor apărea în fluxul „Descoperiți” doar pentru persoanele care vă urmăresc. Alte aplicații pot alege să țină cont de această preferință în propriile sisteme de recomandare bazate pe algoritmi."
@@ -10791,7 +10710,7 @@ msgstr "Resetare înregistrare"
 msgid "One"
 msgstr "Unu"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:62
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:62
 msgid "One account, many apps"
 msgstr "Un cont, multe aplicații"
 
@@ -10996,10 +10915,8 @@ msgid "Open full emoji list"
 msgstr "Deschideți lista completă de emoji-uri"
 
 #. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
-#. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
 #. placeholder {0}: view.title
-#: src/components/atmosphere/PhotoCard/index.tsx:81
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:54
+#: src/components/atmosphere/PhotoCard/index.tsx:75
 msgid "Open gallery: {0}"
 msgstr "Deschideți galeria: {0}"
 
@@ -11041,8 +10958,7 @@ msgid "Open link"
 msgstr "Deschideți linkul"
 
 #. placeholder {0}: toNiceDomain(view.uri)
-#: src/components/atmosphere/StandardSite/Document.tsx:75
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:41
+#: src/components/atmosphere/standardSite/Document.tsx:115
 msgid "Open link to {0}"
 msgstr "Deschidere link către {0}"
 
@@ -11055,13 +10971,8 @@ msgstr "Deschideți link-ul către {niceUrl}"
 msgid "Open list"
 msgstr "Deschideți lista"
 
-#. placeholder {0}: view.title
-#: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:41
-msgid "Open livestream: {0}"
-msgstr "Deschidere transmisiune în direct: {0}"
-
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:169
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:195
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:170
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:197
 msgid "Open livestream: {title}, live on Streamplace"
 msgstr ""
 
@@ -11081,8 +10992,7 @@ msgstr "Deschideți cuvinte amuțite și setări etichete"
 msgid "Open pack"
 msgstr "Deschidere pachet"
 
-#: src/components/atmosphere/PhotoCard/index.tsx:86
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:59
+#: src/components/atmosphere/PhotoCard/index.tsx:80
 msgid "Open photo gallery"
 msgstr ""
 
@@ -11101,14 +11011,6 @@ msgstr "Deschideți meniul de opțiuni de postare"
 msgid "Open profile"
 msgstr "Deschidere profil"
 
-#. Accessibility label for a link to the publication an article was published in. {title} is its name, written by its author.
-#. Accessibility label for a link to the publication an article was published in. {title} is its name, written by its author.
-#. placeholder {0}: publication.title
-#: src/components/atmosphere/StandardSite/Document.tsx:328
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:178
-msgid "Open publication: {0}"
-msgstr "Deschidere publicația: {0}"
-
 #: src/features/inviteFriends/components/ActionButtons.tsx:39
 msgid "Open QR code scanner"
 msgstr "Deschidere scanercod QR"
@@ -11120,7 +11022,7 @@ msgstr "Deschidere scanercod QR"
 msgid "Open settings"
 msgstr "Deschidere setări"
 
-#: src/components/atmosphere/AtmosphereShareMenu.tsx:23
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:31
 #: src/components/PostControls/ShareMenu/index.tsx:110
 msgid "Open share menu"
 msgstr "Deschidere meniu partajare"
@@ -11177,11 +11079,11 @@ msgstr "Deschide o fereastră de dialog pentru a schimba furnizorul de găzduire
 msgid "Opens a dialog to choose who can interact with this post"
 msgstr "Deschide un dialog pentru a alege cine poate interacționa cu această postare"
 
-#: src/screens/Atmosphere/index.tsx:138
+#: src/screens/Atmosphere/index.tsx:140
 msgid "Opens a dialog with more information about the Atmosphere"
 msgstr "Deschide o fereastră de dialog cu mai multe informații despre Atmosferă"
 
-#: src/screens/Atmosphere/index.tsx:114
+#: src/screens/Atmosphere/index.tsx:116
 msgid "Opens a feedback form"
 msgstr ""
 
@@ -11293,8 +11195,16 @@ msgstr "Deschideți această schiță în compozitor"
 msgid "Opens this profile"
 msgstr "Deschide acest profil"
 
+#: src/screens/PostThread/components/PostViewCount.tsx:109
+msgid "Opens view count information and settings"
+msgstr ""
+
 #: src/screens/Post/PostEditHistory.tsx:70
 msgid "Opens your beta features settings"
+msgstr ""
+
+#: src/screens/Messages/Settings.tsx:337
+msgid "Opens your device's settings for chat notifications"
 msgstr ""
 
 #: src/screens/StarterPack/StarterPackScreen.tsx:828
@@ -11494,7 +11404,7 @@ msgstr "Parolă actualizată"
 msgid "Password updated!"
 msgstr "Parolă actualizată!"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:200
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:233
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:384
 msgid "Pause"
 msgstr "Pauză"
@@ -11536,12 +11446,12 @@ msgstr "Persoane care urmăresc @{0}"
 msgid "People I follow"
 msgstr "Persoane pe care le urmăriți"
 
-#: src/screens/Messages/Settings.tsx:97
+#: src/screens/Messages/Settings.tsx:102
 msgctxt "allow group chat invites from"
 msgid "People I follow"
 msgstr "Persoane pe care le urmăriți"
 
-#: src/screens/Messages/Settings.tsx:82
+#: src/screens/Messages/Settings.tsx:87
 msgctxt "allow messages from"
 msgid "People I follow"
 msgstr "Persoane pe care le urmăriți"
@@ -11622,20 +11532,16 @@ msgstr "Număr de telefon"
 msgid "Phone number verified"
 msgstr "Număr de telefon verificat"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:10
+#: src/components/atmosphere/apps/categories.ts:10
 msgid "Photo"
 msgstr "Fotografie"
 
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:81
-msgid "Photo gallery"
-msgstr ""
-
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:163
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:147
 msgid "Photo options"
 msgstr "Opțiuni fotografie"
 
 #: src/lib/interests.ts:69
-#: src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx:96
+#: src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx:92
 msgid "Photography"
 msgstr "Fotografie"
 
@@ -11687,7 +11593,7 @@ msgstr "Fluxuri fixate"
 msgid "Pinned to your feeds"
 msgstr "Fixat la fluxurile dvs."
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:200
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:233
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:385
 msgid "Play"
 msgstr "Redare"
@@ -11701,7 +11607,7 @@ msgstr "Redați {0}"
 msgid "Play GIF"
 msgstr "Redare GIF"
 
-#: src/components/Post/Embed/VideoEmbed/index.tsx:232
+#: src/components/Post/Embed/VideoEmbed/index.tsx:280
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:336
 msgid "Play video"
 msgstr "Redați videoclipul"
@@ -11714,7 +11620,7 @@ msgstr "Redați videoclipul"
 msgid "Plays or pauses the GIF"
 msgstr "Redă sau întrerupe GIF-ul"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:201
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:234
 msgid "Plays or pauses the video"
 msgstr "Redă sau întrerupe videoclipul"
 
@@ -11856,11 +11762,11 @@ msgstr "Vă rugăm să furnizați orice detalii suplimentare de care consideraț
 msgid "Please select a language"
 msgstr "Vă rugăm să selectați o limbă"
 
-#: src/components/moderation/ReportDialog/action.ts:38
+#: src/components/moderation/ReportDialog/action.ts:43
 msgid "Please select a moderation service"
 msgstr "Vă rugăm să selectați un serviciu de moderare"
 
-#: src/components/moderation/ReportDialog/action.ts:35
+#: src/components/moderation/ReportDialog/action.ts:40
 msgid "Please select a reason for this report"
 msgstr "Vă rugăm să selectați un motiv pentru acest raport"
 
@@ -11918,17 +11824,21 @@ msgid "Polls aren’t saved in drafts."
 msgstr ""
 
 #. Recommendation reason: this content is popular across the Atmosphere, the ecosystem of apps built on the AT Protocol.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:110
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:105
 msgid "Popular in the Atmosphere"
 msgstr "Populare pe Atmosferă"
 
 #. Recommendation reason: people with similar tastes to the viewer engaged with this content.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:86
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:81
 msgid "Popular with people who like what you like"
 msgstr "Popular printre cei care apreciază aceleași lucruri ca dvs."
 
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:39
+msgid "Popular with people you follow"
+msgstr ""
+
 #. Recommendation reason: people the viewer interacts with engaged with this content.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:80
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:75
 msgid "Popular with people you interact with"
 msgstr "Popular printre persoanele cu care interacționați"
 
@@ -11949,7 +11859,7 @@ msgctxt "action"
 msgid "Post"
 msgstr "Postare"
 
-#: src/screens/PostThread/index.tsx:578
+#: src/screens/PostThread/index.tsx:587
 msgctxt "description"
 msgid "Post"
 msgstr "Postare"
@@ -12022,7 +11932,7 @@ msgstr "Postarea nu a putut fi încărcată. Vă rugăm să vă verificați cone
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:142
 #: src/screens/PostThread/components/ThreadItemPost.tsx:124
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:114
-#: src/screens/VideoFeed/index.tsx:593
+#: src/screens/VideoFeed/index.tsx:612
 msgid "Post has been deleted"
 msgstr "Postarea a fost ștearsă"
 
@@ -12076,7 +11986,7 @@ msgctxt "toast"
 msgid "Post pinned"
 msgstr "Postare fixată"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:69
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:118
 msgid "Post to Bluesky"
 msgstr "Postați pe Bluesky"
 
@@ -12094,7 +12004,7 @@ msgctxt "toast"
 msgid "Post unpinned"
 msgstr "Fixarea postării a fost anulată"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:105
+#: src/screens/PostThread/components/PostViewCount.tsx:133
 msgid "Post view count"
 msgstr ""
 
@@ -12103,7 +12013,7 @@ msgstr ""
 msgid "Post view counts"
 msgstr "Număr de vizualizări ale postării"
 
-#: src/components/Post/Embed/index.tsx:442
+#: src/components/Post/Embed/index.tsx:445
 msgid "Post was edited after being quoted"
 msgstr ""
 
@@ -12359,13 +12269,13 @@ msgstr "Publicație"
 msgid "Publication by {authorName}"
 msgstr "Publicație de {authorName}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:177
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:161
 msgid "Publication options"
 msgstr "Opțiuni publicare"
 
 #. Accessibility label for a preview of the publication the viewer just subscribed to. {title} is its name, written by its author.
 #. placeholder {0}: subject.view.title
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:225
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:224
 msgid "Publication: {0}"
 msgstr "Publicație: {0}"
 
@@ -12447,7 +12357,7 @@ msgstr "Postarea citat a fost detașată cu succes"
 msgid "Quote posts disabled"
 msgstr "Postări citat dezactivate"
 
-#: src/lib/hooks/useNotificationHandler.ts:244
+#: src/lib/notifications/channels.ts:48
 #: src/screens/Post/PostQuotes.tsx:33
 #: src/screens/Settings/NotificationSettings/index.tsx:206
 #: src/screens/Settings/NotificationSettings/index.tsx:349
@@ -12511,11 +12421,11 @@ msgstr "Citiți despre cum să utilizați filtrele de căutare avansată"
 msgid "Read blog post"
 msgstr "Citiți postarea de pe blog"
 
-#: src/screens/VideoFeed/index.tsx:1179
+#: src/screens/VideoFeed/index.tsx:1238
 msgid "Read less"
 msgstr "Citiți mai puțin"
 
-#: src/screens/VideoFeed/index.tsx:1179
+#: src/screens/VideoFeed/index.tsx:1238
 msgid "Read more"
 msgstr "Citiți mai multe"
 
@@ -12525,7 +12435,7 @@ msgstr "Citiți mai multe răspunsuri"
 
 #. Menu item that opens an article on the platform it was published with, e.g. “Read on Leaflet”
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:150
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:134
 msgid "Read on {0}"
 msgstr "Citiți pe {0}"
 
@@ -12565,8 +12475,8 @@ msgstr "Citiți Termenii de Serviciu Bluesky"
 
 #: src/screens/ModerationInbox/Notice.tsx:532
 #: src/screens/ModerationInbox/Notice.tsx:550
-#: src/screens/Takendown.tsx:159
-#: src/screens/Takendown.tsx:167
+#: src/screens/Takendown.tsx:163
+#: src/screens/Takendown.tsx:171
 msgid "Reason for appeal"
 msgstr "Motivul contestației"
 
@@ -12601,12 +12511,12 @@ msgid "Recently used tags"
 msgstr ""
 
 #. Button that recommends (likes) an article
-#: src/components/atmosphere/Likes/LikeButton.tsx:147
+#: src/components/atmosphere/LikeButton/index.tsx:170
 msgid "Recommend"
 msgstr "Recomandare"
 
 #. Tooltip shown when hovering the sparkle button on an article. Recommending is like liking a post. Keep it short; it names the action, not its state.
-#: src/components/atmosphere/Likes/LikeButton.tsx:131
+#: src/components/atmosphere/LikeButton/index.tsx:154
 msgctxt "tooltip"
 msgid "Recommend"
 msgstr "Recomandare"
@@ -12615,24 +12525,24 @@ msgstr "Recomandare"
 msgid "Recommended"
 msgstr ""
 
-#. Eyebrow introducing an individual article recommendation in the Activity feed, optionally followed by a reason.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:36
+#. Eyebrow introducing an individual article recommendation in the Activity feed. A reason may appear on the line below.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:24
 msgid "Recommended article"
 msgstr ""
 
-#. Eyebrow introducing an individual recommendation in the Activity feed, optionally followed by a reason.
-#: src/screens/Atmosphere/ActivityTab/index.tsx:303
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:44
+#. Eyebrow introducing an individual recommendation in the Activity feed. A reason may appear on the line below.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:32
+#: src/screens/Atmosphere/ActivityTab/index.tsx:315
 msgid "Recommended for you"
 msgstr "Recomandat pentru dvs."
 
-#. Eyebrow introducing an individual photo gallery recommendation in the Activity feed, optionally followed by a reason.
-#: src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx:40
+#. Eyebrow introducing an individual photo gallery recommendation in the Activity feed. A reason may appear on the line below.
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:28
 msgid "Recommended gallery"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:38
-#: src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx:45
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:38
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:50
 msgid "Recommended publications"
 msgstr "Publicații recomandate"
 
@@ -12911,11 +12821,11 @@ msgid "Remove verification"
 msgstr "Eliminați verificarea"
 
 #. Accessibility label for a button that unfavorites (unlikes) a photo gallery
-#: src/components/atmosphere/Likes/LikeButton.tsx:120
+#: src/components/atmosphere/LikeButton/index.tsx:136
 msgid "Remove your favorite"
 msgstr "Eliminați-vă aprecierea"
 
-#: src/components/atmosphere/Likes/LikeButton.tsx:146
+#: src/components/atmosphere/LikeButton/index.tsx:169
 msgid "Remove your recommendation"
 msgstr "Eliminați-vă recomandarea"
 
@@ -12923,12 +12833,12 @@ msgstr "Eliminați-vă recomandarea"
 msgid "Remove your verification for this account?"
 msgstr "Eliminați verificarea dvs. pentru acest cont?"
 
-#: src/components/Post/Embed/index.tsx:310
+#: src/components/Post/Embed/index.tsx:313
 #: src/features/postImage/components/StoryImage.tsx:1195
 msgid "Removed by author"
 msgstr "Eliminat de autor"
 
-#: src/components/Post/Embed/index.tsx:308
+#: src/components/Post/Embed/index.tsx:311
 msgid "Removed by you"
 msgstr "Eliminat de dvs."
 
@@ -13047,7 +12957,7 @@ msgstr "Mesaj la care s-a răspuns, atingeți pentru a derula la el"
 
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:271
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:283
-#: src/lib/hooks/useNotificationHandler.ts:230
+#: src/lib/notifications/channels.ts:46
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:218
 #: src/screens/Settings/NotificationSettings/index.tsx:184
 #: src/screens/Settings/NotificationSettings/index.tsx:333
@@ -13143,7 +13053,7 @@ msgstr "Raportați un link"
 msgid "Report account"
 msgstr "Raportare cont"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:156
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:140
 msgid "Report article"
 msgstr "Raportați articolul"
 
@@ -13174,15 +13084,11 @@ msgstr "Raportare link"
 msgid "Report list"
 msgstr "Raportare listă"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:186
-msgid "Report livestream"
-msgstr "Raportați transmisiunea în direct"
-
 #: src/components/dms/MessageContextMenu.tsx:217
 msgid "Report message"
 msgstr "Raportare mesaj"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:171
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:155
 msgid "Report photo"
 msgstr "Raportați fotografia"
 
@@ -13191,7 +13097,7 @@ msgstr "Raportați fotografia"
 msgid "Report post"
 msgstr "Raportare postare"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:179
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:163
 msgid "Report publication"
 msgstr "Raportați publicația"
 
@@ -13328,7 +13234,7 @@ msgstr "Repostat de {reposter}"
 msgid "Reposted by you"
 msgstr "Repostat de dvs."
 
-#: src/lib/hooks/useNotificationHandler.ts:223
+#: src/lib/notifications/channels.ts:45
 #: src/screens/Settings/NotificationSettings/index.tsx:217
 #: src/screens/Settings/NotificationSettings/index.tsx:358
 msgid "Reposts"
@@ -13342,7 +13248,7 @@ msgstr "Repostări ascunse"
 msgid "Reposts of this post"
 msgstr "Repostări ale acestei postări"
 
-#: src/lib/hooks/useNotificationHandler.ts:265
+#: src/lib/notifications/channels.ts:51
 #: src/screens/Settings/NotificationSettings/index.tsx:254
 #: src/screens/Settings/NotificationSettings/index.tsx:376
 msgid "Reposts of your reposts"
@@ -13566,7 +13472,7 @@ msgstr "Revine la acasă"
 
 #: src/screens/ProfileList/components/ErrorScreen.tsx:39
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:577
-#: src/screens/VideoFeed/index.tsx:1357
+#: src/screens/VideoFeed/index.tsx:1417
 #: src/view/screens/NotFound.tsx:55
 msgid "Returns to previous page"
 msgstr "Revine la pagina anterioară"
@@ -13827,6 +13733,10 @@ msgstr "Derulați la mesajul la care s-a răspuns"
 msgid "Scroll to top"
 msgstr "Derulați până sus"
 
+#: src/screens/Atmosphere/ActivityTab/index.tsx:198
+msgid "Scroll to top and refresh"
+msgstr ""
+
 #: src/components/dialogs/SearchablePeopleList.tsx:692
 #: src/components/forms/SearchInput.tsx:57
 #: src/components/forms/SearchInput.tsx:59
@@ -13978,8 +13888,8 @@ msgstr "Vedeți postările #{tag} de la utilizator"
 
 #. Description of a feature flag (Post view counts)
 #: src/analytics/features/index.ts:154
-msgid "See how often your posts were seen."
-msgstr "Vedeți de câte ori au fost văzute postările dvs."
+msgid "See how often your posts were seen. No one else can see this number and it can be disabled from your content and media settings."
+msgstr ""
 
 #: src/components/FeedInterstitials.tsx:514
 #: src/components/FeedInterstitials.tsx:573
@@ -14008,8 +13918,8 @@ msgstr "Vedeți conturile sugerate"
 msgid "See this guide"
 msgstr "Vedeți acest ghid"
 
-#: src/screens/PostThread/components/PostViewCount.tsx:130
-#: src/screens/PostThread/components/PostViewCount.tsx:136
+#: src/screens/PostThread/components/PostViewCount.tsx:158
+#: src/screens/PostThread/components/PostViewCount.tsx:164
 #: src/screens/Settings/ContentAndMediaSettings.tsx:147
 #: src/screens/Settings/ContentAndMediaSettings.tsx:154
 msgid "See view counts on your posts"
@@ -14270,8 +14180,8 @@ msgstr "Trimiteți mesajul de pe telefonul dvs."
 msgid "Send verification email"
 msgstr "Trimitere e-mail de verificare"
 
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:75
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:80
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:124
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:129
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:183
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:192
 msgid "Send via chat"
@@ -14376,12 +14286,12 @@ msgstr "Setări pentru notificări pentru orice altceva"
 msgid "Settings for notifications for likes of your reposts"
 msgstr "Setări pentru notificări de aprecieri ale repostărilor dvs."
 
-#: src/screens/Messages/Settings.tsx:280
+#: src/screens/Messages/Settings.tsx:285
 #: src/screens/Settings/NotificationSettings/index.tsx:279
 msgid "Settings for notifications for new message requests"
 msgstr "Setări pentru notificări privind cererile de mesaje noi"
 
-#: src/screens/Messages/Settings.tsx:259
+#: src/screens/Messages/Settings.tsx:264
 #: src/screens/Settings/NotificationSettings/index.tsx:262
 msgid "Settings for notifications for new messages"
 msgstr "Setări pentru notificări privind mesaje noi"
@@ -14415,8 +14325,8 @@ msgstr "Activitate sexuală sau nuditate erotică."
 msgid "Sexually Suggestive"
 msgstr "Sugestiv Sexual"
 
-#: src/components/atmosphere/AtmosphereShareMenu.tsx:22
-#: src/components/atmosphere/useAtmosphereShareMenu.tsx:43
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:30
+#: src/components/atmosphere/AtmosphereShareMenu.tsx:92
 #: src/components/Link.tsx:449
 #: src/components/MediaPreview.tsx:243
 #: src/components/Post/Embed/ImageContextMenu.tsx:74
@@ -14462,7 +14372,7 @@ msgstr ""
 msgid "Share feedback"
 msgstr "Partajare feedback"
 
-#: src/screens/Atmosphere/index.tsx:113
+#: src/screens/Atmosphere/index.tsx:115
 msgid "Share feedback about the Atmosphere"
 msgstr ""
 
@@ -14592,7 +14502,7 @@ msgstr "Linkurile scurte nu pot fi adăugate. Folosiți linkul complet în schim
 #: src/components/moderation/ContentHider.tsx:319
 #: src/components/moderation/LabelPreference.tsx:145
 #: src/components/moderation/PostHider.tsx:137
-#: src/screens/Atmosphere/activity/components/ActivityContentHider.tsx:74
+#: src/screens/Atmosphere/ActivityTab/components/ActivityContentHider.tsx:74
 msgid "Show"
 msgstr "Afișare"
 
@@ -14619,8 +14529,8 @@ msgstr "Afișare text alternativ"
 #: src/features/liveNow/components/LiveStatusDialog.tsx:315
 #: src/features/liveNow/components/LiveStatusDialog.tsx:319
 #: src/screens/List/ListHiddenScreen.tsx:193
-#: src/screens/VideoFeed/index.tsx:856
-#: src/screens/VideoFeed/index.tsx:862
+#: src/screens/VideoFeed/index.tsx:914
+#: src/screens/VideoFeed/index.tsx:920
 msgid "Show anyway"
 msgstr "Afișați oricum"
 
@@ -14660,8 +14570,8 @@ msgstr "Afișare actualizări conversație de grup"
 msgid "Show item {0} of {count}"
 msgstr "Afișare elementul {0} din {count}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:285
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:295
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:240
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:251
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:646
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:648
 msgid "Show less like this"
@@ -14689,8 +14599,8 @@ msgstr "Afișați liste de utilizatori din care puteți selecta"
 msgid "Show more"
 msgstr "Afișați mai multe"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:270
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:280
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:224
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:235
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:638
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:640
 msgid "Show more like this"
@@ -14778,7 +14688,7 @@ msgid "Show when you’re live"
 msgstr "Afișați când sunteți în direct"
 
 #. placeholder {0}: tab.label
-#: src/screens/Atmosphere/AppsTab.tsx:145
+#: src/screens/Atmosphere/AppsTab/index.tsx:183
 msgid "Shows {0} apps"
 msgstr "Afișează {0} aplicații"
 
@@ -14786,10 +14696,6 @@ msgstr "Afișează {0} aplicații"
 #: src/screens/Notifications/components/TabPills.tsx:431
 msgid "Shows {0} notifications"
 msgstr "Afișează {0} notificări"
-
-#: src/screens/PostThread/components/PostViewCount.tsx:85
-msgid "Shows how view counts work"
-msgstr "Arată cum funcționează contorizarea vizualizărilor"
 
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:725
 msgid "Shows information about when this post was created"
@@ -14801,7 +14707,7 @@ msgstr "Afișează alte conturi la care vă puteți comuta"
 
 #: src/components/moderation/ContentHider.tsx:271
 #: src/components/moderation/PostHider.tsx:91
-#: src/screens/Atmosphere/activity/components/ActivityContentHider.tsx:42
+#: src/screens/Atmosphere/ActivityTab/components/ActivityContentHider.tsx:42
 msgid "Shows the content"
 msgstr "Afișează conținutul"
 
@@ -14874,14 +14780,14 @@ msgstr "Conectați-vă pentru a vizualiza postarea"
 #: src/screens/Settings/Settings.tsx:340
 #: src/screens/SignupQueued.tsx:99
 #: src/screens/SignupQueued.tsx:102
-#: src/screens/Takendown.tsx:89
+#: src/screens/Takendown.tsx:93
 #: src/view/shell/desktop/LeftNav.tsx:266
 #: src/view/shell/desktop/LeftNav.tsx:394
 #: src/view/shell/desktop/LeftNav.tsx:397
 msgid "Sign out"
 msgstr "Deconectare"
 
-#: src/screens/Takendown.tsx:92
+#: src/screens/Takendown.tsx:96
 msgid "Sign Out"
 msgstr "Deconectare"
 
@@ -14953,7 +14859,7 @@ msgstr "Omiteți introducerea și începeți să vă folosiți contul"
 msgid "Skip to next step"
 msgstr "Omiteți la pasul următor"
 
-#: src/components/Gallery/index.tsx:573
+#: src/components/Gallery/index.tsx:586
 msgid "slide"
 msgstr "glisare"
 
@@ -14970,7 +14876,7 @@ msgid "Smaller"
 msgstr "Mai mic"
 
 #. Share target on Android that opens the phone’s text messaging app
-#: src/components/ShareDialog/SharePlatformIcon.tsx:189
+#: src/components/ShareDialog/SharePlatformIcon.tsx:190
 msgid "SMS"
 msgstr "SMS"
 
@@ -14982,7 +14888,7 @@ msgstr "Amânare memento"
 msgid "So many thoughts, you should post one"
 msgstr "Atât de multe gânduri, ar trebui să postați măcar unul"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:14
+#: src/components/atmosphere/apps/categories.ts:14
 msgid "Social"
 msgstr "Sociale"
 
@@ -15205,7 +15111,7 @@ msgstr "Începeți conversația"
 msgid "Start chat with {displayName}"
 msgstr "Începeți conversația cu {displayName}"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:74
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:74
 msgid "Start exploring here"
 msgstr "Începeți să explorați aici"
 
@@ -15341,11 +15247,11 @@ msgid "Submit"
 msgstr "Trimitere"
 
 #: src/screens/ModerationInbox/Notice.tsx:480
-#: src/screens/Takendown.tsx:77
+#: src/screens/Takendown.tsx:81
 msgid "Submit appeal"
 msgstr "Depuneți contestație"
 
-#: src/screens/Takendown.tsx:81
+#: src/screens/Takendown.tsx:85
 msgid "Submit Appeal"
 msgstr "Depuneți contestație"
 
@@ -15367,8 +15273,8 @@ msgstr "Trimiteți raportul prin intermediul formularului pentru raportarea imag
 #. Button that subscribes to a publication
 #. Button that subscribes to a publication
 #. Subscribe to this labeler
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:358
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:373
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:546
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:566
 #: src/components/ProfileCard.tsx:704
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:433
 #: src/screens/ProfileList/components/SubscribeMenu.tsx:75
@@ -15386,8 +15292,8 @@ msgstr "Abonați-vă pe {0}"
 msgid "Subscribe to {publicationTitle} on {0}"
 msgstr "Abonați-vă la {publicationTitle} pe {0}"
 
-#. Menu item on an article. {title} is the name of the publication it was published in.
-#: src/components/atmosphere/StandardSite/Document.tsx:258
+#. Menu item. {title} is the name of a publication.
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:40
 msgid "Subscribe to {title}"
 msgstr "Abonați-vă la {title}"
 
@@ -15404,7 +15310,7 @@ msgstr "Abonați-vă la activitatea contului"
 msgid "Subscribe to Labeler"
 msgstr "Abonați-vă la Etichetator"
 
-#: src/components/atmosphere/StandardSite/Document.tsx:263
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:44
 msgid "Subscribe to publication"
 msgstr "Abonați-vă la publicare"
 
@@ -15418,17 +15324,26 @@ msgid "Subscribe to this list"
 msgstr "Abonați-vă la această listă"
 
 #. Currently subscribed to this labeler, click to unsubscribe
-#. Next to the name of a publication the viewer subscribes to
 #. On a button, once the viewer has subscribed to a publication
-#: src/components/atmosphere/StandardSite/Document.tsx:459
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:369
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:562
 #: src/components/ProfileCard.tsx:708
 msgid "Subscribed"
 msgstr "Abonat(ă)"
 
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:238
+msgctxt "toast"
+msgid "Subscribed"
+msgstr ""
+
 #. placeholder {0}: sanitizeDisplayName(profile.displayName || profile.handle)
 #: src/components/ProfileCard.tsx:690
 msgid "Subscribed to {0}"
+msgstr ""
+
+#. {title} is the name of a publication, e.g. a blog.
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:233
+msgctxt "toast"
+msgid "Subscribed to {title}"
 msgstr ""
 
 #: src/ageAssurance/components/RedirectOverlay.tsx:251
@@ -15812,12 +15727,12 @@ msgstr "Acel nume de utilizator este deja luat"
 msgid "That's all, folks!"
 msgstr "Asta-i tot, oameni buni!"
 
-#: src/screens/VideoFeed/index.tsx:1327
+#: src/screens/VideoFeed/index.tsx:1387
 msgid "That's everything!"
 msgstr "Asta e tot!"
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:162
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:168
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:162
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:168
 msgid "That's pretty neat"
 msgstr "E destul de tare"
 
@@ -15849,7 +15764,7 @@ msgstr "Aplicația va fi repornită"
 msgid "The appeal window has closed."
 msgstr "Perioada pentru contestații s-a încheiat."
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:179
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:178
 msgid "The Atmosphere is just getting started 😀"
 msgstr "Atmosphere abia începe 😀"
 
@@ -16091,7 +16006,7 @@ msgstr "A apărut o problemă la preluarea informațiilor dvs. de serviciu"
 msgid "There was an issue removing this feed. Please check your internet connection and try again."
 msgstr "A apărut o problemă la eliminarea acestui flux. Vă rugăm să vă verificați conexiunea la internet și să încercați din nou."
 
-#: src/screens/PostThread/components/PostViewCount.tsx:47
+#: src/screens/PostThread/components/PostViewCount.tsx:71
 #: src/screens/Settings/ContentAndMediaSettings.tsx:66
 msgid "There was an issue saving your preference. Please try again."
 msgstr ""
@@ -16227,7 +16142,7 @@ msgstr "Acest cont este blocat de una sau mai multe dintre listele dvs. de moder
 msgid "This action can be undone at any time."
 msgstr "Această acțiune poate fi anulată în orice moment."
 
-#: src/screens/Atmosphere/activity/components/ActivityRow.tsx:108
+#: src/screens/Atmosphere/ActivityTab/components/ActivityRow.tsx:98
 msgid "This activity can’t be shown right now."
 msgstr "Această activitate nu poate fi afișată acum."
 
@@ -16359,6 +16274,12 @@ msgstr "Această caracteristică nu este disponibilă când utilizați o parolă
 #: src/lib/strings/errors.ts:69
 msgid "This feature is not available while using an App Password. Please sign in with your main password."
 msgstr "Această caracteristică nu este disponibilă când utilizați o Parolă de Aplicație. Vă rugăm să vă conectați cu parola principală."
+
+#. Under the “Recommended for you” heading in the Activity feed, which follows the viewer’s activity.
+#: src/screens/Atmosphere/ActivityTab/components/FeedHint.tsx:42
+#: src/screens/Atmosphere/ActivityTab/index.tsx:317
+msgid "This feed is built from who you follow. Follow more to see their content here."
+msgstr ""
 
 #: src/view/com/posts/PostFeedErrorMessage.tsx:126
 msgid "This feed is currently receiving high traffic and is temporarily unavailable. Please try again later."
@@ -16609,7 +16530,7 @@ msgstr "Acest utilizator este nou aici. Apăsați pentru mai multe informații d
 msgid "This user isn't following anyone."
 msgstr "Acest utilizator nu urmărește pe nimeni."
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:416
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:453
 msgid "This video can’t be played on your device. Your browser or system may be missing the required video codecs (H.264/AAC)."
 msgstr "Acest videoclip nu poate fi redat pe dispozitivul dvs. Este posibil ca browserul sau sistemul dvs. să nu aibă codec-urile video necesare (H.264/AAC)."
 
@@ -16750,7 +16671,7 @@ msgstr ""
 msgid "Toggle to enable or disable adult content"
 msgstr "Comutați pentru a activa sau dezactiva conținutul pentru adulți"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:217
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:250
 msgid "Toggles the sound"
 msgstr "Comută sunetul"
 
@@ -16919,6 +16840,18 @@ msgstr "Tip:"
 
 #: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:71
 msgid "Typo? Second thoughts? Fix it without deleting and starting over."
+msgstr ""
+
+#. Tooltip shown when hovering the heart button on a photo gallery the viewer already favorited. Un-favoriting is like unliking a post. Keep it short; it names the action, not its state.
+#: src/components/atmosphere/LikeButton/index.tsx:115
+msgctxt "tooltip"
+msgid "Un-favorite"
+msgstr ""
+
+#. Tooltip shown when hovering the sparkle button on an article the viewer already recommended. Un-recommending is like unliking a post. Keep it short; it names the action, not its state.
+#: src/components/atmosphere/LikeButton/index.tsx:148
+msgctxt "tooltip"
+msgid "Un-recommend"
 msgstr ""
 
 #: src/components/dialogs/DeviceLocationRequestDialog.tsx:87
@@ -17090,7 +17023,7 @@ msgstr "Nu mai urmăriți pe {0}"
 msgid "Unfollow account"
 msgstr "Nu mai urmăriți contul"
 
-#: src/screens/VideoFeed/index.tsx:1044
+#: src/screens/VideoFeed/index.tsx:1103
 msgid "Unfollows the user"
 msgstr "Anulează urmărirea utilizatorului"
 
@@ -17145,7 +17078,7 @@ msgstr "Deblocați această conversație de grup"
 msgid "Unmute"
 msgstr "Dezamuțire"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:214
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:247
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx:96
 msgctxt "video"
 msgid "Unmute"
@@ -17237,13 +17170,13 @@ msgid "Unsnooze email reminder"
 msgstr "Anulați amânarea mementoului prin e-mail"
 
 #. Button that unsubscribes from a publication
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:354
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:542
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:431
 msgid "Unsubscribe"
 msgstr "Dezabonare"
 
-#. Menu item on an article. {title} is the name of the publication it was published in.
-#: src/components/atmosphere/StandardSite/Document.tsx:250
+#. Menu item. {title} is the name of a publication.
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:33
 msgid "Unsubscribe from {title}"
 msgstr "Dezabonare de la {title}"
 
@@ -17252,7 +17185,7 @@ msgstr "Dezabonare de la {title}"
 msgid "Unsubscribe from list"
 msgstr "Dezabonare de la listă"
 
-#: src/components/atmosphere/StandardSite/Document.tsx:255
+#: src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts:37
 msgid "Unsubscribe from publication"
 msgstr "Dezabonare de la publicare"
 
@@ -17261,9 +17194,20 @@ msgstr "Dezabonare de la publicare"
 msgid "Unsubscribe from this labeler"
 msgstr "Dezabonare de la acest etichetator"
 
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:246
+msgctxt "toast"
+msgid "Unsubscribed"
+msgstr ""
+
 #. placeholder {0}: sanitizeDisplayName(profile.displayName || profile.handle)
 #: src/components/ProfileCard.tsx:691
 msgid "Unsubscribed from {0}"
+msgstr ""
+
+#. {title} is the name of a publication, e.g. a blog.
+#: src/components/atmosphere/LikeButton/useAtmosphereLike.ts:241
+msgctxt "toast"
+msgid "Unsubscribed from {title}"
 msgstr ""
 
 #: src/screens/List/ListHiddenScreen.tsx:90
@@ -17433,7 +17377,7 @@ msgstr "Utilizați asta pentru a vă conecta la cealaltă aplicație împreună 
 msgid "Use your account email address, or another real email address you control, in case KWS or Bluesky needs to contact you."
 msgstr "Utilizați adresa dvs. de e-mail sau o altă adresă reală de e-mail pe care o controlați în cazul în care KWS sau Bluesky trebuie să vă contacteze."
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:63
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:63
 msgid "Use your Bluesky account to try apps for blogging, photos, livestreams and more. No starting over."
 msgstr "Utilizați-vă contul Bluesky pentru a încerca aplicații pentru blogging, fotografii, transmisiuni în direct și multe altele. Fără a o lua de la capăt."
 
@@ -17531,7 +17475,7 @@ msgstr "utilizatori urmăriți de <0>@{0}</0>"
 msgid "users following <0>@{0}</0>"
 msgstr "utilizatorii care urmăresc pe <0>@{0}</0>"
 
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:18
+#: src/components/atmosphere/apps/categories.ts:18
 msgid "Utils"
 msgstr "Utilitare"
 
@@ -17651,9 +17595,9 @@ msgstr "Versiune {0}"
 msgid "via starter pack <0/> <1>{name}</1>"
 msgstr "prin pachetul de pornire <0/> <1>{name}</1>"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:128
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:194
-#: src/screens/Atmosphere/components/AppCard/appCategories.ts:11
+#: src/components/atmosphere/apps/categories.ts:11
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:165
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:227
 msgid "Video"
 msgstr "Videoclip"
 
@@ -17671,7 +17615,7 @@ msgid "Video from {0}: {text}"
 msgstr "Videoclip de la {0}: {text}"
 
 #. placeholder {0}: sanitizeHandle( post.author.handle, '@', )
-#: src/screens/VideoFeed/index.tsx:1289
+#: src/screens/VideoFeed/index.tsx:1349
 msgid "Video from {0}. Tap to play or pause the video"
 msgstr "Videoclip de la {0}. Atingeți pentru a reda sau pentru a întrerupe videoclipul"
 
@@ -17680,15 +17624,15 @@ msgstr "Videoclip de la {0}. Atingeți pentru a reda sau pentru a întrerupe vid
 msgid "Video Games"
 msgstr "Jocuri video"
 
-#: src/screens/VideoFeed/index.tsx:1288
+#: src/screens/VideoFeed/index.tsx:1348
 msgid "Video is paused"
 msgstr "Redarea videoclipului este întreruptă"
 
-#: src/screens/VideoFeed/index.tsx:1288
+#: src/screens/VideoFeed/index.tsx:1348
 msgid "Video is playing"
 msgstr "Videoclipul se redă"
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:411
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:448
 msgid "Video not found."
 msgstr "Videoclipul nu a fost găsit."
 
@@ -17701,7 +17645,7 @@ msgid "Video uploaded"
 msgstr "Videoclip încărcat"
 
 #. placeholder {0}: embed.alt
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:128
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:165
 msgid "Video: {0}"
 msgstr "Videoclip: {0}"
 
@@ -17722,8 +17666,7 @@ msgstr "Vizualizare"
 
 #. placeholder {0}: view.source.title
 #. placeholder {0}: view.title
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:70
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:54
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:186
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:354
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:694
 msgid "View {0}"
@@ -17739,7 +17682,7 @@ msgstr "Vizualizați avatarul lui {0}"
 #. placeholder {0}: sanitizeDisplayName( post.author.displayName || post.author.handle, )
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:553
 #: src/screens/Search/components/SearchProfileCard.tsx:37
-#: src/screens/VideoFeed/index.tsx:1005
+#: src/screens/VideoFeed/index.tsx:1064
 msgid "View {0}'s profile"
 msgstr "Vizualizați profilul lui {0}"
 
@@ -17757,21 +17700,13 @@ msgstr "Vizualizați profilul utilizatorului {displayName}"
 msgid "View {publicationTitle}"
 msgstr "Vizualizare {publicationTitle}"
 
-#: src/screens/Atmosphere/components/AppCard/index.tsx:88
-msgid "View {title} profile"
-msgstr "Vizualizați profilul {title}"
-
 #: src/screens/Notifications/components/NotificationItem/Item/aggregate.tsx:127
 msgid "View all"
 msgstr "Vizualizați toate"
 
-#: src/screens/Atmosphere/activity/components/ActivitySentence.tsx:186
+#: src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx:159
 msgid "View all activity"
 msgstr "Vizualizați toată activitatea"
-
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:240
-msgid "View all apps"
-msgstr "Vizualizați toate aplicațiile"
 
 #: src/screens/Notifications/components/NotificationItem/kinds/profile.tsx:135
 msgid "View all followers"
@@ -17805,12 +17740,12 @@ msgstr "Vizualizați toate repostările repostate de {name}"
 msgid "View all support sites"
 msgstr "Vizualizați toate site-urile acceptate"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:155
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:139
 msgid "View article"
 msgstr "Vizualizați articolul"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:315
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:322
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:271
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:278
 msgid "View author profile"
 msgstr "Vizualizați profilul autorului"
 
@@ -17822,22 +17757,18 @@ msgstr "Vizualizați profilul utilizatorului blocat"
 msgid "View blogpost for more details"
 msgstr "Vizualizați postarea pe blog pentru mai multe detalii"
 
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:124
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:134
-msgid "View Bluesky profile"
-msgstr "Vizualizați profilul Bluesky"
-
 #: src/screens/Log.tsx:72
 msgid "View debug entry"
 msgstr "Vizualizați intrarea de depanare"
 
-#: src/screens/VideoFeed/index.tsx:884
-#: src/screens/VideoFeed/index.tsx:902
+#: src/screens/VideoFeed/index.tsx:942
+#: src/screens/VideoFeed/index.tsx:960
 msgid "View details"
 msgstr "Vizualizare detalii"
 
 #. placeholder {0}: app.title
-#: src/screens/Atmosphere/components/AppCard/AppCardCompact.tsx:39
+#: src/components/atmosphere/apps/AppFeaturedCard.tsx:115
+#: src/components/atmosphere/apps/AppListCard.tsx:54
 msgid "View details for {0}"
 msgstr "Vizualizați detalii pentru {0}"
 
@@ -17887,10 +17818,6 @@ msgstr "Vizualizați informații despre aceste etichete"
 msgid "View likes"
 msgstr ""
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:185
-msgid "View livestream"
-msgstr "Vizualizați transmisiune în direct"
-
 #: src/components/interstitials/TrendingVideos.tsx:201
 #: src/components/interstitials/TrendingVideos.tsx:223
 #: src/screens/Search/modules/ExploreTrendingVideos.tsx:193
@@ -17898,7 +17825,8 @@ msgstr "Vizualizați transmisiune în direct"
 msgid "View more"
 msgstr "Vedeți mai multe"
 
-#: src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx:241
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:204
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:205
 msgid "View more apps"
 msgstr ""
 
@@ -17908,11 +17836,11 @@ msgstr "Vizualizați mai multe videoclipuri în tendințe"
 
 #. Menu item that opens a photo gallery in the app it was posted with, e.g. “View on Grain”
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:165
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:149
 msgid "View on {0}"
 msgstr "Vizualizați pe {0}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:170
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:154
 msgid "View photo"
 msgstr "Vizualizați fotografia"
 
@@ -17920,10 +17848,11 @@ msgstr "Vizualizați fotografia"
 msgid "View post"
 msgstr "Vizualizare postare"
 
+#: src/components/atmosphere/apps/AppDialog.tsx:125
+#: src/components/atmosphere/apps/AppDialog.tsx:135
 #: src/components/ProfileHoverCard/index.web.tsx:499
 #: src/components/ProfileHoverCard/index.web.tsx:518
 #: src/components/ProfileHoverCard/index.web.tsx:545
-#: src/screens/Atmosphere/components/AppCard/index.tsx:96
 #: src/view/com/posts/PostFeedErrorMessage.tsx:181
 #: src/view/com/util/PostMeta.tsx:100
 #: src/view/com/util/PostMeta.tsx:128
@@ -17934,19 +17863,12 @@ msgstr "Vizualizați profilul"
 msgid "View profile banner"
 msgstr "Vizualizați bannerul profilului"
 
-#: src/components/atmosphere/PhotoCard/index.tsx:332
-#: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:93
-#: src/components/atmosphere/StandardSite/Document.tsx:313
-#: src/components/atmosphere/StandardSite/DocumentListItem.tsx:140
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:243
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:92
-#: src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx:213
+#: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:214
 msgid "View profile of {handle}"
 msgstr "Vizualizați profilul utilizatorului {handle}"
 
-#: src/components/atmosphere/AtmosphereCardMenu.tsx:178
-#: src/components/atmosphere/StandardSite/PublicationCard.tsx:70
-#: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:54
+#: src/components/atmosphere/AtmosphereCardMenu.tsx:162
+#: src/components/atmosphere/standardSite/PublicationCard.tsx:186
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:354
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:470
 #: src/components/Post/Embed/StandardSiteEmbed/index.tsx:501
@@ -18007,8 +17929,8 @@ msgid "View your feeds and explore more"
 msgstr "Vizualizați-vă fluxurile și explorați mai multe"
 
 #: src/screens/Moderation/index.tsx:293
-#: src/screens/Takendown.tsx:232
-#: src/screens/Takendown.tsx:240
+#: src/screens/Takendown.tsx:236
+#: src/screens/Takendown.tsx:244
 msgid "View your moderation inbox"
 msgstr "Vizualizați inboxul dvs. de moderare"
 
@@ -18063,13 +17985,9 @@ msgid "Visit site on {0}"
 msgstr "Vizitați site-ul pe {0}"
 
 #. placeholder {0}: app.title
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:108
+#: src/components/atmosphere/apps/AppDialog.tsx:109
 msgid "Visit the {0} website"
 msgstr "Vizitați site-ul {0}"
-
-#: src/screens/Atmosphere/components/AppCard/index.tsx:72
-msgid "Visit the {title} website"
-msgstr "Vizitați site-ul {title}"
 
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx:80
 msgid "Volume"
@@ -18373,8 +18291,7 @@ msgstr "Am luat măsuri asupra contului dvs. pentru încălcarea Regulilor Comun
 msgid "We’ve taken action on your account. See your notices for details."
 msgstr "Am luat măsuri asupra contului dvs. Consultați notificările pentru detalii."
 
-#: src/screens/Atmosphere/components/AppCard/AppDialog.tsx:116
-#: src/screens/Atmosphere/components/AppCard/index.tsx:80
+#: src/components/atmosphere/apps/AppDialog.tsx:117
 msgid "Website"
 msgstr "Site web"
 
@@ -18387,12 +18304,12 @@ msgstr ""
 msgid "Welcome back!"
 msgstr "Bine ați revenit!"
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:136
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:145
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:136
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:145
 msgid "Welcome to the Atmosphere!"
 msgstr "Bun venit pe Atmosferă!"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:97
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:96
 msgid "Welcome to the social internet 😀"
 msgstr "Bun venit pe internetul social 😀"
 
@@ -18408,8 +18325,8 @@ msgstr "Care sunt interesele dvs.?"
 msgid "What do you want to call your Starter Pack?"
 msgstr "Cum doriți să vă numiți pachetul de pornire?"
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:34
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:48
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:34
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:48
 msgid "What is the Atmosphere?"
 msgstr "Ce este Atmosfera?"
 
@@ -18469,7 +18386,7 @@ msgstr "Hopa!"
 msgid "Whoops! Trending videos failed to load."
 msgstr "Hopa! Nu s-au încărcat videoclipurile în tendințe."
 
-#: src/screens/Takendown.tsx:170
+#: src/screens/Takendown.tsx:174
 msgid "Why are you appealing?"
 msgstr "De ce faceți contestație?"
 
@@ -18727,12 +18644,8 @@ msgstr "Puteți renunța întotdeauna și șterge datele dvs."
 msgid "You can appeal once per decision. A different moderator will review the appeal."
 msgstr "Puteți face contestație o singură dată pentru fiecare decizie. Un alt moderator va analiza contestația."
 
-#: src/lib/hooks/useNotificationHandler.ts:192
-msgid "You can choose whether chat notifications have sound in the chat settings within the app"
-msgstr "Puteți alege dacă notificările de conversații să aibă sunet în setările de conversație în cadrul aplicației"
-
-#: src/screens/Messages/Settings.tsx:165
-#: src/screens/Messages/Settings.tsx:216
+#: src/screens/Messages/Settings.tsx:170
+#: src/screens/Messages/Settings.tsx:221
 msgid "You can continue ongoing conversations regardless of which setting you choose."
 msgstr "Puteți continua conversațiile în curs, indiferent de setarea pe care o alegeți."
 
@@ -18961,7 +18874,7 @@ msgstr "V-ați alăturat la Bluesky folosind un pachet de pornire cu {timeAgoStr
 msgid "You joined Bluesky using a Starter Pack just now"
 msgstr "V-ați alăturat la Bluesky folosind un pachet de pornire chiar acum"
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:148
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:148
 msgid "You just interacted with content made outside the Bluesky app, without leaving Bluesky. How neat is that?"
 msgstr "Tocmai ați interacționat cu conținut creat în afara aplicației Bluesky, fără să părăsiți Bluesky. Ce tare, nu?"
 
@@ -19125,7 +19038,7 @@ msgstr "Veți începe să primiți notificări pentru {0}!"
 msgid "You'll stay updated with these feeds"
 msgstr "Veți rămâne la zi cu aceste fluxuri"
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:299
+#: src/screens/Atmosphere/ActivityTab/index.tsx:316
 msgid "You’re all caught up"
 msgstr "Sunteți la zi"
 
@@ -19200,7 +19113,7 @@ msgstr "Ați atins limita zilnică pentru încărcări de videoclipuri (prea mul
 msgid "You've reached your daily limit for video uploads (too many videos)"
 msgstr "Ați atins limita zilnică pentru încărcări de videoclipuri (prea multe videoclipuri)"
 
-#: src/screens/VideoFeed/index.tsx:1336
+#: src/screens/VideoFeed/index.tsx:1396
 msgid "You've run out of videos to watch. Maybe it's a good time to take a break?"
 msgstr "Ați rămas fără videoclipuri de vizionat. Poate e un moment bun pentru a face o pauză?"
 
@@ -19227,7 +19140,7 @@ msgid "Your account has been deleted, see ya! ✌️"
 msgstr "Contul dvs. a fost șters, pe curând! ✌️"
 
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:76
-#: src/screens/Takendown.tsx:143
+#: src/screens/Takendown.tsx:147
 msgid "Your account has been suspended"
 msgstr "Contul dumneavoastră a fost suspendat"
 
@@ -19299,7 +19212,7 @@ msgstr "Notificările contului dvs."
 msgid "Your account repository, containing all public data records, can be downloaded as a \"CAR\" file. This file does not include media embeds, such as images, or your private data, which must be fetched separately."
 msgstr "Repozitoriul contului dvs., care conține toate înregistrările de date publice, poate fi descărcat ca fișier „CAR”. Acest fișier nu include încorporările media, cum ar fi imaginile sau datele dvs. private, care trebuiesc preluate separat."
 
-#: src/screens/Takendown.tsx:211
+#: src/screens/Takendown.tsx:215
 msgid "Your account was found to be in violation of the <0>Bluesky Social Terms of Service</0>. You have been sent an email outlining the specific violation and suspension period, if applicable. You can appeal this decision if you believe it was made in error."
 msgstr "Contul dvs. a fost găsit încălcând <0>Termenii de Serviciu a Bluesky Social</0>. Vi s-a trimis un e-mail în care se indică perioada de încălcare specifică și de suspendare, dacă este cazul. Puteți contesta această decizie dacă credeți că a fost luată din greșeală."
 
@@ -19322,7 +19235,7 @@ msgstr "Contul dvs. a fost suspendat pentru {hours, plural, one {o oră} few {# 
 msgid "Your appeal has been submitted and is awaiting review."
 msgstr "Contestația dvs. a fost trimisă și așteaptă să fie analizată."
 
-#: src/screens/Takendown.tsx:151
+#: src/screens/Takendown.tsx:155
 msgid "Your appeal has been submitted. If your appeal succeeds, you will receive an email."
 msgstr "Contestația dvs. a fost trimisă. Dacă contestația dvs. este acceptată, veți primi un e-mail."
 
@@ -19386,9 +19299,9 @@ msgstr "E-mailul dvs. pare a fi nevalid."
 msgid "Your email has not yet been verified. Please verify your email in order to enjoy all the features of Bluesky."
 msgstr "E-mailul dvs. nu a fost încă verificat. Vă rugăm să vă verificați adresa de e-mail pentru a vă bucura de toate caracteristicile Bluesky."
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:127
-msgid "Your favorite is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
-msgstr "Această apreciere este salvată în contul dvs., nu pe Bluesky. Alte aplicații o pot vedea și o pot folosi pentru a oferi experiențe plăcute tuturor utilizatorilor.(A nu se confunda cu aprecierile de pe Bluesky, acestea sunt diferite!)"
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:127
+msgid "Your favorite is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
+msgstr ""
 
 #: src/screens/Settings/ViewTailorSettings/FeedLikesSection.tsx:50
 #: src/screens/Settings/ViewTailorSettings/FeedLikesSection.tsx:63
@@ -19519,9 +19432,9 @@ msgstr "Profilul, postările, fluxurile și listele dvs. nu vor mai fi vizibile 
 msgid "Your pronouns show next to your handle on your profile."
 msgstr "Pronumele dvs. apar lângă numele de utilizator pe profilul dvs."
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:124
-msgid "Your recommendation is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
-msgstr "Această recomandare este salvată în contul dvs., nu pe Bluesky. Alte aplicații o pot vedea și o pot folosi pentru a oferi experiențe plăcute tuturor utilizatorilor."
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:124
+msgid "Your recommendation is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
+msgstr ""
 
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:91
 msgid "Your removed post has been restored"
@@ -19558,13 +19471,13 @@ msgstr "Notificări pentru rapoartele dvs."
 msgid "Your selected interests help us serve you content you care about."
 msgstr "Interesele dvs. selectate ne ajută să vă oferim conținut care vă interesează."
 
-#: src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx:68
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:68
 msgid "Your stuff stays yours"
 msgstr "Lucrurile dvs. rămân ale dvs."
 
-#: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:130
-msgid "Your subscription is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
-msgstr "Acest abonament este salvat în contul dvs., nu pe Bluesky. Alte aplicații o pot vedea și o pot folosi pentru a oferi experiențe plăcute tuturor utilizatorilor."
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:130
+msgid "Your subscription is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
+msgstr ""
 
 #: src/view/com/composer/Composer.tsx:1664
 msgid "Your thread has empty posts that will be skipped. The remaining posts will be published as a thread."
