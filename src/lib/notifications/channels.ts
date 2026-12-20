@@ -20,7 +20,25 @@ export const CHAT_CHANNEL_ID = 'chat'
  * {@link CHAT_CHANNEL_ID}, whose sound users can change in system settings.
  */
 const LEGACY_CHAT_CHANNEL_IDS = ['chat-messages', 'chat-messages-muted']
+/**
+ * Deleting a group deletes the channels in it, so this ID must never be
+ * reused for a group.
+ */
 const LEGACY_CHAT_CHANNEL_GROUP_ID = 'chat'
+
+/**
+ * expo's fallback channel, for pushes whose channel doesn't exist. It's also
+ * FCM's default channel (`defaultChannel` in app.config.js), so the FCM SDK
+ * uses it for the pushes it shows itself, rather than making a second
+ * "Miscellaneous" channel. FCM only uses it if it exists, so create it up
+ * front rather than waiting for expo to create it on first use.
+ */
+const FALLBACK_CHANNEL_ID = 'expo_notifications_fallback_notification_channel'
+const LEGACY_FCM_FALLBACK_CHANNEL_ID = 'fcm_fallback_notification_channel'
+
+const MESSAGES_GROUP_ID = 'messages'
+const ACTIVITY_GROUP_ID = 'activity'
+const MODERATION_GROUP_ID = 'moderation'
 
 /**
  * Creates the app's Android notification channels, or updates their names if
@@ -34,12 +52,9 @@ export function useNotificationChannels() {
   useEffect(() => {
     if (!IS_ANDROID) return
 
-    setUpChatChannel(l`Chat messages`).catch(error => {
-      logger.error('useNotificationChannels: failed to set up chat channel', {
-        safeMessage: error,
-      })
-    })
-
+    const messagesGroup = l`Messages`
+    const chatChannel = l`Chat messages`
+    const activityGroup = l`Activity`
     const socialChannels: [NotificationReason, string][] = [
       ['like', l`Likes`],
       ['repost', l`Reposts`],
@@ -51,26 +66,65 @@ export function useNotificationChannels() {
       ['repost-via-repost', l`Reposts of your reposts`],
       ['subscribed-post', l`Activity from others`],
     ]
-    for (const [id, name] of socialChannels) {
-      void Notifications.setNotificationChannelAsync(id, {
-        name,
+    const moderationGroup = l`Moderation`
+    const moderationChannel = l`Moderation updates`
+    const fallbackChannel = l`Miscellaneous`
+
+    /*
+     * Android 17 collapses every channel that isn't in a group into a single
+     * "Other" section, so give each channel a group. Create the group first:
+     * if it doesn't exist yet, expo creates it with the ID as its name.
+     */
+    Promise.all([
+      Notifications.setNotificationChannelGroupAsync(MESSAGES_GROUP_ID, {
+        name: messagesGroup,
+      }).then(() => setUpChatChannel(chatChannel)),
+      Notifications.setNotificationChannelGroupAsync(ACTIVITY_GROUP_ID, {
+        name: activityGroup,
+      }).then(() =>
+        Promise.all(
+          socialChannels.map(([id, name]) =>
+            Notifications.setNotificationChannelAsync(id, {
+              name,
+              groupId: ACTIVITY_GROUP_ID,
+              importance: Notifications.AndroidImportance.HIGH,
+            }),
+          ),
+        ),
+      ),
+      Notifications.setNotificationChannelGroupAsync(MODERATION_GROUP_ID, {
+        name: moderationGroup,
+      }).then(() =>
+        Notifications.setNotificationChannelAsync(
+          'moderation-inbox' satisfies NotificationReason,
+          {
+            name: moderationChannel,
+            groupId: MODERATION_GROUP_ID,
+            importance: Notifications.AndroidImportance.HIGH,
+            showBadge: false,
+          },
+        ),
+      ),
+      Notifications.setNotificationChannelAsync(FALLBACK_CHANNEL_ID, {
+        name: fallbackChannel,
         importance: Notifications.AndroidImportance.HIGH,
+      }).then(() =>
+        Notifications.deleteNotificationChannelAsync(
+          LEGACY_FCM_FALLBACK_CHANNEL_ID,
+        ),
+      ),
+    ]).catch(error => {
+      logger.error('useNotificationChannels: failed to set up channels', {
+        safeMessage: error,
       })
-    }
-    void Notifications.setNotificationChannelAsync(
-      'moderation-inbox' satisfies NotificationReason,
-      {
-        name: l`Moderation updates`,
-        importance: Notifications.AndroidImportance.HIGH,
-        showBadge: false,
-      },
-    )
+    })
   }, [l])
 }
 
 async function setUpChatChannel(name: string) {
   await Notifications.setNotificationChannelAsync(CHAT_CHANNEL_ID, {
     name,
+    groupId: MESSAGES_GROUP_ID,
     importance: Notifications.AndroidImportance.HIGH,
     sound: 'dm.mp3',
     enableVibrate: true,

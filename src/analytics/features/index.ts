@@ -158,23 +158,6 @@ export function getFeatureDescription(feature: Features, i18n: I18n) {
           }),
         ),
       }
-    case Features.PostEditingEnable:
-      return {
-        key: feature,
-        name: i18n._(
-          msg({
-            message: 'Edit posts',
-            comment: 'Name for a feature flag',
-          }),
-        ),
-        description: i18n._(
-          msg({
-            message:
-              'Fix a typo or add alt text in the first five minutes after posting.',
-            comment: 'Description of a feature flag (Edit posts)',
-          }),
-        ),
-      }
     case Features.WebListVirtualizationEnable:
       // Only the web List is affected; native lists are already virtualized
       if (!env.IS_WEB) return null
@@ -192,6 +175,25 @@ export function getFeatureDescription(feature: Features, i18n: I18n) {
               'Feeds and lists keep only nearby posts in the page, so performance stays steady however far you scroll.',
             comment:
               'Description of a feature flag (Feed rendering improvements)',
+          }),
+        ),
+      }
+    case Features.NativeMenusEnable:
+      // Web always renders `InlineMenu` as a dropdown
+      if (env.IS_WEB) return null
+      return {
+        key: feature,
+        name: i18n._(
+          msg({
+            message: 'Native menus',
+            comment: 'Name for a feature flag',
+          }),
+        ),
+        description: i18n._(
+          msg({
+            message:
+              'Some menus open as your phone’s own menus, right next to the button you tapped, instead of sliding up from the bottom of the screen.',
+            comment: 'Description of a feature flag (Native menus)',
           }),
         ),
       }

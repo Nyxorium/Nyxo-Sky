@@ -136,12 +136,12 @@ msgstr ""
 #. placeholder {0}: option.voteCount
 #. placeholder {1}: option.text
 #. placeholder {2}: option.text
-#: src/features/polls/PollCard.tsx:95
+#: src/features/polls/PollCard.tsx:101
 msgid "{0, plural, one {{1}, {percentLabel}, # vote} other {{2}, {percentLabel}, # votes}}"
 msgstr ""
 
 #. placeholder {0}: poll.totalVotes
-#: src/features/polls/PollCard.tsx:165
+#: src/features/polls/PollCard.tsx:172
 msgid "{0, plural, one {{formattedVotes} vote} other {{formattedVotes} votes}}"
 msgstr ""
 
@@ -156,6 +156,8 @@ msgid "{0, plural, one {# content label} other {# content labels}}"
 msgstr ""
 
 #. placeholder {0}: diff.value
+#. placeholder {0}: duration / DAY
+#: src/features/polls/PollDurationDialog.tsx:28
 #: src/lib/hooks/useTimeAgo.ts:169
 msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# päivä} other {# päivää}}"
@@ -181,6 +183,8 @@ msgid "{0, plural, one {# friend found!} other {# friends found!}}"
 msgstr ""
 
 #. placeholder {0}: diff.value
+#. placeholder {0}: duration / HOUR
+#: src/features/polls/PollDurationDialog.tsx:27
 #: src/lib/hooks/useTimeAgo.ts:159
 msgid "{0, plural, one {# hour} other {# hours}}"
 msgstr "{0, plural, one {# tunti} other {# tuntia}}"
@@ -766,7 +770,7 @@ msgstr ""
 msgid "{date} at {time}"
 msgstr ""
 
-#: src/features/polls/PollCard.tsx:204
+#: src/features/polls/PollCard.tsx:241
 msgid "{daysLeft, plural, one {# day left} other {# days left}}"
 msgstr ""
 
@@ -844,7 +848,7 @@ msgstr ""
 msgid "{hours, plural, one {# hour} other {# hours}}"
 msgstr ""
 
-#: src/features/polls/PollCard.tsx:207
+#: src/features/polls/PollCard.tsx:244
 msgid "{hoursLeft, plural, one {# hour left} other {# hours left}}"
 msgstr ""
 
@@ -924,7 +928,7 @@ msgstr ""
 msgid "{likeCount, plural, one {{count} recommendation} other {{count} recommendations}}"
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:292
+#: src/screens/Post/PostEditHistory.tsx:277
 msgid "{likeCount, plural, one {# like} other {# likes}}"
 msgstr ""
 
@@ -1124,7 +1128,7 @@ msgstr ""
 msgid "{rank}."
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:216
+#: src/features/polls/PollEditor.tsx:475
 msgid "{remaining, plural, one {# character left} other {# characters left}}"
 msgstr ""
 
@@ -1148,11 +1152,11 @@ msgstr ""
 msgid "{replierDisplayName} replied to you"
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:280
+#: src/screens/Post/PostEditHistory.tsx:265
 msgid "{replyCount, plural, one {# reply} other {# replies}}"
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:286
+#: src/screens/Post/PostEditHistory.tsx:271
 msgid "{repostCount, plural, one {# repost} other {# reposts}}"
 msgstr ""
 
@@ -1208,7 +1212,7 @@ msgstr ""
 
 #. Prefilled subject line when sharing a profile to email or Reddit
 #. placeholder {0}: profile.handle
-#: src/view/com/profile/ProfileMenu.tsx:670
+#: src/view/com/profile/ProfileMenu.tsx:638
 msgid "@{0} on Bluesky"
 msgstr ""
 
@@ -1534,31 +1538,8 @@ msgstr ""
 msgid "A new code has been sent"
 msgstr ""
 
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:95
-msgid "A new form of verification"
-msgstr ""
-
 #: src/components/dms/MessageItem.tsx:836
 msgid "A reply to a message sent before you joined"
-msgstr ""
-
-#. Contains a post that originally appeared in English. Consider translating the post text if it makes sense in your language, and noting that the post was translated from English.
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:147
-msgid "A screenshot of a post from @esb.lol, showing the user is currently livestreaming content on Twitch. The post reads: \"Hello! I'm live on Twitch, and I'm testing Bluesky's latest feature too!\""
-msgstr ""
-
-#. Contains a post that originally appeared in English. Consider translating the post text if it makes sense in your language, and noting that the post was translated from English.
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:121
-msgid "A screenshot of a post with a new button next to the share button that allows you to save the post to your bookmarks. The post is from @jcsalterego.bsky.social and reads \"inventing a saturday that immediately follows monday\"."
-msgstr ""
-
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:114
-msgid "A screenshot of a profile page with a bell icon next to the follow button, indicating the new activity notifications feature."
-msgstr ""
-
-#. Contains a post that originally appeared in English. Consider translating the post text if it makes sense in your language, and noting that the post was translated from English.
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:98
-msgid "A screenshot of the post composer with a new button next to the post button that says \"Drafts\", with a rainbow firework effect. Below, the text in the composer reads \"Hey, did you hear the news? Bluesky has drafts now!!!\"."
 msgstr ""
 
 #: src/components/dms/dialogs/NewChatDialog.tsx:102
@@ -1773,13 +1754,14 @@ msgstr ""
 msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr ""
 
+#: src/lib/notifications/channels.ts:57
 #: src/Navigation.tsx:218
 #: src/screens/Atmosphere/ActivityList/index.tsx:53
 #: src/screens/Atmosphere/index.tsx:64
 msgid "Activity"
 msgstr ""
 
-#: src/lib/notifications/channels.ts:52
+#: src/lib/notifications/channels.ts:67
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:105
 #: src/screens/Settings/NotificationSettings/index.tsx:228
 msgid "Activity from others"
@@ -1815,7 +1797,8 @@ msgstr "Lisää sisältövaroitus"
 msgid "Add a link"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:63
+#: src/features/polls/PollEditor.tsx:211
+#: src/features/polls/PollEditor.tsx:231
 msgid "Add a question to your poll."
 msgstr ""
 
@@ -1855,11 +1838,11 @@ msgstr "Lisää tekstivastine (valinnainen)"
 msgid "Add another account"
 msgstr "Lisää toinen tili"
 
-#: src/view/com/composer/Composer.tsx:1724
+#: src/view/com/composer/Composer.tsx:1782
 msgid "Add another post"
 msgstr "Lisää toinen julkaisu"
 
-#: src/view/com/composer/Composer.tsx:2455
+#: src/view/com/composer/Composer.tsx:2521
 msgid "Add another post to thread"
 msgstr ""
 
@@ -1940,7 +1923,7 @@ msgstr "Lisää mykistettyjä sanoja ja tunnisteita"
 msgid "Add NSFW labels to this account"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:142
+#: src/features/polls/PollEditor.tsx:354
 msgid "Add option"
 msgstr ""
 
@@ -1964,7 +1947,7 @@ msgstr ""
 msgid "Add poll"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:134
+#: src/features/polls/PollEditor.tsx:337
 msgid "Add poll option"
 msgstr ""
 
@@ -2013,8 +1996,8 @@ msgstr "Lisää seuraava DNS-tietue verkkotunnukseesi:"
 msgid "Add this feed to your feeds"
 msgstr "Lisää tämä syöte syötteisiisi"
 
-#: src/view/com/profile/ProfileMenu.tsx:420
-#: src/view/com/profile/ProfileMenu.tsx:423
+#: src/view/com/profile/ProfileMenu.tsx:409
+#: src/view/com/profile/ProfileMenu.tsx:411
 msgid "Add to lists"
 msgstr "Lisää listoihin"
 
@@ -2029,8 +2012,8 @@ msgid "Add to saved posts ({saves})"
 msgstr ""
 
 #: src/components/dialogs/StarterPackDialog.tsx:178
-#: src/view/com/profile/ProfileMenu.tsx:411
-#: src/view/com/profile/ProfileMenu.tsx:414
+#: src/view/com/profile/ProfileMenu.tsx:400
+#: src/view/com/profile/ProfileMenu.tsx:403
 msgid "Add to Starter Packs"
 msgstr ""
 
@@ -2296,7 +2279,7 @@ msgstr "Tekstivastine"
 msgid "Alt text describes images for blind and low-vision users, and helps give context to everyone."
 msgstr "Tekstivastine kuvailee kuvia sokeille ja heikkonäköisille käyttäjille sekä lisää kontekstia kaikille."
 
-#: src/screens/Post/PostEditHistory.tsx:223
+#: src/screens/Post/PostEditHistory.tsx:208
 msgid "ALT text edited"
 msgstr ""
 
@@ -2399,15 +2382,10 @@ msgstr ""
 msgid "An estimate of how many times people saw your post on Bluesky. No one else can see this number."
 msgstr ""
 
-#: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:79
-msgid "An illustration depicting user avatars flowing from a contact book into the Bluesky app"
-msgstr ""
-
 #: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:45
 msgid "An illustration of several Bluesky posts alongside repost, like, and comment icons"
 msgstr ""
 
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:87
 #: src/components/verification/VerifierDialog.tsx:91
 msgid "An illustration showing that Bluesky selects trusted verifiers, and trusted verifiers in turn verify individual user accounts."
 msgstr ""
@@ -2439,12 +2417,8 @@ msgstr ""
 msgid "An issue occurred, please try again."
 msgstr "Ilmeni ongelma. Yritä uudelleen."
 
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:122
-msgid "An mockup of a iPhone showing the Bluesky app open to the profile of a verified user with a blue checkmark next to their display name."
-msgstr ""
-
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:51
-msgid "An open network of connected apps. Bluesky is one of them, so you’re already part of it!"
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:53
+msgid "An open network of connected apps. Bluesky is one of them, so you’re already part of it! Welcome to the social internet :)"
 msgstr ""
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:163
@@ -2475,10 +2449,6 @@ msgstr "Animoitu GIF"
 
 #: src/components/PolicyUpdateOverlay/Badge.tsx:33
 msgid "Announcement"
-msgstr ""
-
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:39
-msgid "Announcing verification on Bluesky"
 msgstr ""
 
 #. Placeholder text for a date picker
@@ -2611,8 +2581,8 @@ msgstr ""
 msgid "Appeal label"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:614
-#: src/view/com/profile/ProfileMenu.tsx:619
+#: src/view/com/profile/ProfileMenu.tsx:584
+#: src/view/com/profile/ProfileMenu.tsx:588
 msgid "Appeal labels"
 msgstr ""
 
@@ -2770,7 +2740,7 @@ msgstr "Haluatko varmasti poistaa tämän syötteistäsi?"
 msgid "Are you sure you want to rescind your request to join {0}?"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1864
+#: src/view/com/composer/Composer.tsx:1922
 msgid "Are you sure you'd like to discard this post?"
 msgstr "Haluatko varmasti hylätä tämän julkaisun?"
 
@@ -2804,7 +2774,7 @@ msgstr ""
 
 #. Accessibility label for a preview of the article the viewer just recommended. {title} is its title, written by its author.
 #. placeholder {0}: subject.view.title
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:199
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:281
 msgid "Article: {0}"
 msgstr ""
 
@@ -2818,7 +2788,7 @@ msgid "As image"
 msgstr ""
 
 #. Post composer placeholder when a poll is attached
-#: src/view/com/composer/Composer.tsx:1717
+#: src/view/com/composer/Composer.tsx:1775
 msgid "Ask a question…"
 msgstr ""
 
@@ -3062,12 +3032,7 @@ msgstr ""
 msgid "Beta"
 msgstr ""
 
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:99
-msgid "Beta Feature"
-msgstr ""
-
 #: src/Navigation.tsx:577
-#: src/screens/Post/PostEditHistory.tsx:69
 #: src/screens/Settings/BetaFeaturesSettings.tsx:118
 #: src/screens/Settings/Settings.tsx:290
 #: src/screens/Settings/Settings.tsx:293
@@ -3121,8 +3086,8 @@ msgstr ""
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:811
 #: src/screens/Messages/components/RequestButtons.tsx:154
 #: src/screens/Messages/components/RequestButtons.tsx:156
-#: src/view/com/profile/ProfileMenu.tsx:538
-#: src/view/com/profile/ProfileMenu.tsx:545
+#: src/view/com/profile/ProfileMenu.tsx:517
+#: src/view/com/profile/ProfileMenu.tsx:523
 msgid "Block account"
 msgstr "Estä tili"
 
@@ -3231,6 +3196,11 @@ msgstr ""
 msgid "bloomscrolling booksky"
 msgstr ""
 
+#: src/features/polls/PollColorBar.tsx:41
+msgctxt "Poll color"
+msgid "Blue"
+msgstr ""
+
 #: src/components/dialogs/AppviewDialog.tsx:70
 #: src/components/dialogs/ServerInput.tsx:153
 #: src/components/dialogs/ServerInput.tsx:155
@@ -3278,10 +3248,6 @@ msgstr "Bluesky on parempi kavereiden kanssa!"
 msgid "Bluesky is more fun with friends"
 msgstr ""
 
-#: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:108
-msgid "Bluesky is more fun with friends! Import your contacts to see who’s already here."
-msgstr ""
-
 #: src/components/contacts/screens/ViewMatches.tsx:323
 msgid "Bluesky is more fun with friends. Do you want to invite some of yours? <0/>"
 msgstr ""
@@ -3314,10 +3280,6 @@ msgstr "Bluesky valitsee joukon suositeltuja tilejä verkostosi käyttäjistä."
 
 #: src/screens/Settings/components/PwiOptOut.tsx:102
 msgid "Bluesky will not show your account to logged-out users and will ask other apps to do the same. Other apps may not honor this request. It doesn't make your account private."
-msgstr ""
-
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:137
-msgid "Bluesky will proactively verify notable and authentic accounts."
 msgstr ""
 
 #: src/screens/Settings/AppIconSettings/index.tsx:120
@@ -3397,7 +3359,7 @@ msgstr ""
 msgid "Browse topic {displayName}"
 msgstr "Selaa aihetta {displayName}"
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:69
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:71
 msgid "Built on the AT Protocol, so your identity, connections and posts aren’t locked inside one platform."
 msgstr ""
 
@@ -3546,8 +3508,8 @@ msgstr ""
 #: src/screens/Settings/Settings.tsx:341
 #: src/screens/Takendown.tsx:107
 #: src/screens/Takendown.tsx:110
-#: src/view/com/composer/Composer.tsx:1958
-#: src/view/com/composer/Composer.tsx:1969
+#: src/view/com/composer/Composer.tsx:2024
+#: src/view/com/composer/Composer.tsx:2035
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:44
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:53
 #: src/view/shell/desktop/LeftNav.tsx:267
@@ -3584,7 +3546,7 @@ msgstr ""
 #: src/components/PostControls/index.tsx:193
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:69
 #: src/state/shell/composer/index.tsx:145
-#: src/view/com/composer/Composer.tsx:422
+#: src/view/com/composer/Composer.tsx:429
 msgid "Cannot interact with a blocked user"
 msgstr "Estetyn käyttäjän kanssa ei voi olla vuorovaikutuksessa"
 
@@ -3727,6 +3689,10 @@ msgstr ""
 msgid "Changes to the Starter Pack will not be reflected in the list after creation. The list will be an independent copy."
 msgstr ""
 
+#: src/features/polls/PollEditor.tsx:432
+msgid "Changes where this option appears in the poll"
+msgstr ""
+
 #: src/components/Gallery/Storybook.tsx:557
 msgid "Changing content"
 msgstr ""
@@ -3767,7 +3733,7 @@ msgstr ""
 msgid "Chat locked"
 msgstr ""
 
-#: src/lib/notifications/channels.ts:37
+#: src/lib/notifications/channels.ts:56
 msgid "Chat messages"
 msgstr ""
 
@@ -3809,8 +3775,8 @@ msgstr ""
 #: src/Navigation.tsx:695
 #: src/screens/Messages/ChatList.tsx:97
 #: src/screens/Messages/ChatList.tsx:101
-#: src/screens/Messages/ChatList.tsx:671
-#: src/screens/Messages/ChatList.tsx:681
+#: src/screens/Messages/ChatList.tsx:670
+#: src/screens/Messages/ChatList.tsx:679
 #: src/screens/Messages/Settings.tsx:53
 msgid "Chat settings"
 msgstr "Chatin asetukset"
@@ -3870,6 +3836,14 @@ msgstr ""
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:164
 msgid "Child Sexual Abuse Material (CSAM)"
+msgstr ""
+
+#: src/features/polls/PollColorBar.tsx:55
+msgid "Choose a color for this poll"
+msgstr ""
+
+#: src/features/polls/PollDurationDialog.tsx:167
+msgid "Choose a time in the future."
 msgstr ""
 
 #: src/screens/Onboarding/StepInterests/index.tsx:79
@@ -4073,16 +4047,6 @@ msgstr "Napsauta tästä yrittääksesi uudelleen epäonnistunutta viestin lähe
 #: src/components/dialogs/lists/UserAddRemoveListsDialog.tsx:147
 #: src/components/dialogs/NewskieDialog/index.tsx:154
 #: src/components/dialogs/NewskieDialog/index.tsx:160
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:160
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:169
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:165
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:173
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:140
-#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:78
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:179
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:188
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:192
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:200
 #: src/components/dialogs/SearchablePeopleList.tsx:365
 #: src/components/dialogs/StarterPackDialog.tsx:181
 #: src/components/dms/AddMembersFlow.tsx:384
@@ -4165,13 +4129,13 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
-#: src/features/polls/PollCard.tsx:175
 #: src/features/polls/PollCard.tsx:182
-#: src/features/polls/PollCard.tsx:192
+#: src/features/polls/PollCard.tsx:191
+#: src/features/polls/PollCard.tsx:201
 msgid "Close poll"
 msgstr ""
 
-#: src/features/polls/PollCard.tsx:190
+#: src/features/polls/PollCard.tsx:199
 msgid "Close poll?"
 msgstr ""
 
@@ -4195,7 +4159,7 @@ msgstr "Sulje tämä valintaikkuna"
 msgid "Closes password update alert"
 msgstr "Sulkee salasanan päivityshälytyksen"
 
-#: src/view/com/composer/Composer.tsx:1967
+#: src/view/com/composer/Composer.tsx:2033
 msgid "Closes post composer and discards post draft"
 msgstr ""
 
@@ -4258,7 +4222,7 @@ msgid "Compose new post"
 msgstr "Laadi uusi julkaisu"
 
 #. placeholder {0}: MAX_GRAPHEME_LENGTH || 0
-#: src/view/com/composer/Composer.tsx:1825
+#: src/view/com/composer/Composer.tsx:1883
 msgid "Compose posts up to {0, plural, other {# characters}} in length"
 msgstr ""
 
@@ -4266,11 +4230,11 @@ msgstr ""
 msgid "Compose reply"
 msgstr "Laadi vastaus"
 
-#: src/view/com/composer/Composer.tsx:2845
+#: src/view/com/composer/Composer.tsx:2911
 msgid "Compressing GIF..."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2847
+#: src/view/com/composer/Composer.tsx:2913
 msgid "Compressing video..."
 msgstr "Pakataan videota…"
 
@@ -4561,8 +4525,8 @@ msgstr "Kopioi sovellussalasana"
 msgid "Copy article AT URI"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:588
-#: src/view/com/profile/ProfileMenu.tsx:591
+#: src/view/com/profile/ProfileMenu.tsx:563
+#: src/view/com/profile/ProfileMenu.tsx:565
 msgid "Copy at:// URI"
 msgstr ""
 
@@ -4577,8 +4541,8 @@ msgid "Copy code"
 msgstr "Kopioi koodi"
 
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:504
-#: src/view/com/profile/ProfileMenu.tsx:597
-#: src/view/com/profile/ProfileMenu.tsx:600
+#: src/view/com/profile/ProfileMenu.tsx:570
+#: src/view/com/profile/ProfileMenu.tsx:572
 msgid "Copy DID"
 msgstr "Kopioi DID"
 
@@ -4619,8 +4583,8 @@ msgstr "Kopioi listan linkki"
 msgid "Copy link to post"
 msgstr "Kopioi julkaisun linkki"
 
-#: src/view/com/profile/ProfileMenu.tsx:339
-#: src/view/com/profile/ProfileMenu.tsx:351
+#: src/view/com/profile/ProfileMenu.tsx:338
+#: src/view/com/profile/ProfileMenu.tsx:350
 msgid "Copy link to profile"
 msgstr ""
 
@@ -4788,7 +4752,7 @@ msgstr ""
 msgid "Couldn’t load more posts. Try again"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:414
+#: src/view/com/composer/Composer.tsx:421
 msgid "Couldn’t load the post to quote"
 msgstr ""
 
@@ -5026,6 +4990,11 @@ msgstr ""
 msgid "Custom"
 msgstr "Mukautettu"
 
+#: src/features/polls/PollDurationDialog.tsx:138
+#: src/features/polls/PollDurationDialog.tsx:141
+msgid "Custom date and time"
+msgstr ""
+
 #: src/components/dialogs/Embed.tsx:141
 msgid "Customization options"
 msgstr ""
@@ -5099,6 +5068,11 @@ msgstr ""
 #: src/screens/Settings/AppearanceSettings.tsx:186
 msgid "Default"
 msgstr "Oletus"
+
+#: src/features/polls/PollColorBar.tsx:36
+msgctxt "Poll color"
+msgid "Default"
+msgstr ""
 
 #: src/screens/Settings/AppIconSettings/index.tsx:73
 msgid "Default icons"
@@ -5177,7 +5151,7 @@ msgstr "Poista tilini"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:849
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:851
-#: src/view/com/composer/Composer.tsx:1837
+#: src/view/com/composer/Composer.tsx:1895
 msgid "Delete post"
 msgstr "Poista julkaisu"
 
@@ -5373,9 +5347,9 @@ msgstr "Poissa käytöstä"
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:102
 #: src/features/editPost/EditPostComposer.tsx:445
 #: src/screens/Profile/Header/EditProfileDialog.tsx:114
-#: src/view/com/composer/Composer.tsx:1602
-#: src/view/com/composer/Composer.tsx:1653
-#: src/view/com/composer/Composer.tsx:1871
+#: src/view/com/composer/Composer.tsx:1655
+#: src/view/com/composer/Composer.tsx:1706
+#: src/view/com/composer/Composer.tsx:1929
 #: src/view/com/composer/drafts/DraftItem.tsx:269
 #: src/view/com/composer/drafts/DraftsButton.tsx:137
 msgid "Discard"
@@ -5387,14 +5361,14 @@ msgstr "Hylkää"
 msgid "Discard changes?"
 msgstr "Hylätäänkö muutokset?"
 
-#: src/view/com/composer/Composer.tsx:1600
+#: src/view/com/composer/Composer.tsx:1653
 #: src/view/com/composer/drafts/DraftItem.tsx:262
 #: src/view/com/composer/drafts/DraftsButton.tsx:97
 msgid "Discard draft?"
 msgstr "Hylätäänkö luonnos?"
 
-#: src/view/com/composer/Composer.tsx:1617
-#: src/view/com/composer/Composer.tsx:1863
+#: src/view/com/composer/Composer.tsx:1670
+#: src/view/com/composer/Composer.tsx:1921
 msgid "Discard post?"
 msgstr "Hylätäänkö julkaisu?"
 
@@ -5408,7 +5382,7 @@ msgctxt "feed-name"
 msgid "Discover"
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:75
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:77
 msgid "Discover apps, see what people are making, and keep up with people you follow."
 msgstr ""
 
@@ -5434,11 +5408,7 @@ msgstr "Löydä uusia syötteitä"
 msgid "Dismiss"
 msgstr "Hylkää"
 
-#: src/components/contacts/FindContactsBannerNUX.tsx:80
-msgid "Dismiss banner"
-msgstr ""
-
-#: src/view/com/composer/Composer.tsx:2787
+#: src/view/com/composer/Composer.tsx:2853
 msgid "Dismiss error"
 msgstr "Hylkää virhe"
 
@@ -5536,10 +5506,11 @@ msgstr ""
 #: src/components/dialogs/ServerInput.tsx:248
 #: src/components/dms/AfterReportConversationDialog.tsx:168
 #: src/components/dms/AfterReportDialog.tsx:149
-#: src/components/forms/DateField/index.tsx:136
-#: src/components/forms/DateField/index.tsx:153
+#: src/components/forms/DateField/index.tsx:130
+#: src/components/forms/DateField/index.tsx:147
 #: src/features/inviteFriends/InviteFriendsDialogInner.tsx:156
 #: src/features/inviteFriends/InviteFriendsDialogInner.tsx:162
+#: src/features/polls/PollDurationDialog.tsx:185
 #: src/lib/media/picker.tsx:37
 #: src/screens/Login/components/HostingProviderDialog.tsx:253
 #: src/screens/Login/components/HostingProviderDialog.tsx:255
@@ -5614,7 +5585,6 @@ msgstr ""
 msgid "Draft duplicated"
 msgstr ""
 
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:120
 #: src/view/com/composer/drafts/DraftsButton.tsx:71
 #: src/view/com/composer/drafts/DraftsButton.tsx:80
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:230
@@ -5743,7 +5713,7 @@ msgstr ""
 
 #: src/components/PostEditedIndicator.tsx:133
 #: src/components/PostEditedIndicator.tsx:136
-#: src/screens/Post/PostEditHistory.tsx:64
+#: src/screens/Post/PostEditHistory.tsx:59
 msgid "Edit history"
 msgstr ""
 
@@ -5790,8 +5760,8 @@ msgstr ""
 msgid "Edit list details"
 msgstr "Muokkaa listan tietoja"
 
-#: src/view/com/profile/ProfileMenu.tsx:434
-#: src/view/com/profile/ProfileMenu.tsx:448
+#: src/view/com/profile/ProfileMenu.tsx:421
+#: src/view/com/profile/ProfileMenu.tsx:435
 msgid "Edit live status"
 msgstr ""
 
@@ -5842,15 +5812,6 @@ msgstr ""
 msgid "Edit post, {0} left"
 msgstr ""
 
-#. Name for a feature flag
-#: src/analytics/features/index.ts:165
-msgid "Edit posts"
-msgstr ""
-
-#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:68
-msgid "Edit Posts"
-msgstr ""
-
 #: src/screens/Profile/Header/EditProfileDialog.tsx:384
 #: src/screens/Profile/Header/EditProfileDialog.tsx:391
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:382
@@ -5898,7 +5859,7 @@ msgstr ""
 #: src/components/Post/Edited.tsx:56
 #: src/components/Post/Edited.tsx:102
 #: src/components/PostEditedIndicator.tsx:71
-#: src/screens/Post/PostEditHistory.tsx:98
+#: src/screens/Post/PostEditHistory.tsx:83
 msgid "Edited"
 msgstr ""
 
@@ -6063,11 +6024,19 @@ msgstr ""
 msgid "End card"
 msgstr ""
 
+#: src/features/polls/EndDatePicker/index.android.tsx:32
+msgid "End date: {dateText}"
+msgstr ""
+
 #: src/screens/Profile/Sections/Feed.tsx:135
 msgid "End of feed"
 msgstr "Syötteen loppu"
 
-#: src/features/polls/PollCard.tsx:176
+#: src/features/polls/EndDatePicker/index.android.tsx:42
+msgid "End time: {timeText}"
+msgstr ""
+
+#: src/features/polls/PollCard.tsx:183
 msgid "Ends voting now and shows the final results"
 msgstr ""
 
@@ -6152,7 +6121,7 @@ msgstr ""
 msgid "Equal-height cards"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2865
+#: src/view/com/composer/Composer.tsx:2931
 #: src/view/com/util/error/ErrorScreen.tsx:40
 msgid "Error"
 msgstr "Virhe"
@@ -6194,7 +6163,7 @@ msgstr ""
 msgid "Events"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:70
+#: src/features/polls/PollEditor.tsx:220
 msgid "Every poll option needs text."
 msgstr ""
 
@@ -6627,7 +6596,7 @@ msgstr ""
 msgid "Failed to resolve location. Please try again."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:807
+#: src/view/com/composer/Composer.tsx:814
 msgid "Failed to save draft"
 msgstr ""
 
@@ -6812,7 +6781,7 @@ msgid "Feed menu"
 msgstr "Syötteen valikko"
 
 #. Name for a feature flag
-#: src/analytics/features/index.ts:184
+#: src/analytics/features/index.ts:167
 msgid "Feed rendering improvements"
 msgstr ""
 
@@ -6851,7 +6820,7 @@ msgid "Feeds ✨"
 msgstr ""
 
 #. Description of a feature flag (Feed rendering improvements)
-#: src/analytics/features/index.ts:190
+#: src/analytics/features/index.ts:173
 msgid "Feeds and lists keep only nearby posts in the page, so performance stays steady however far you scroll."
 msgstr ""
 
@@ -6915,26 +6884,13 @@ msgctxt "search"
 msgid "Filters"
 msgstr ""
 
-#: src/features/polls/PollCard.tsx:170
+#: src/features/polls/PollCard.tsx:177
 msgid "Final results"
 msgstr ""
 
 #: src/screens/Onboarding/StepFinished/index.tsx:341
 msgid "Finalizing"
 msgstr "Viimeistely"
-
-#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:83
-msgctxt "edit posts announcement"
-msgid "Finally"
-msgstr ""
-
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:146
-msgid "Finally!"
-msgstr ""
-
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:156
-msgid "Finally! Keep track of posts that matter to you. Save them to revisit anytime."
-msgstr ""
 
 #: src/lib/interests.ts:60
 msgid "Finance"
@@ -6991,10 +6947,6 @@ msgstr ""
 msgid "Find some friends to start getting notifications!"
 msgstr ""
 
-#: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:98
-msgid "Find your friends"
-msgstr ""
-
 #: src/screens/Onboarding/StepFindContactsIntro/index.tsx:44
 #: src/screens/Settings/FindContactsSettings.tsx:137
 msgid "Find your friends on Bluesky by verifying your phone number and matching with your contacts. We protect your information and you control what happens next. <0>Learn more</0>"
@@ -7011,11 +6963,6 @@ msgstr ""
 #: src/screens/StarterPack/Wizard/index.tsx:205
 msgid "Finish"
 msgstr "Valmis"
-
-#. Description of a feature flag (Edit posts)
-#: src/analytics/features/index.ts:171
-msgid "Fix a typo or add alt text in the first five minutes after posting."
-msgstr ""
 
 #: src/components/contacts/components/OTPInput.tsx:55
 msgid "Focus code input"
@@ -7074,8 +7021,8 @@ msgstr ""
 msgid "Follow 7 accounts"
 msgstr "Seuraa 7:ää tiliä"
 
-#: src/view/com/profile/ProfileMenu.tsx:388
-#: src/view/com/profile/ProfileMenu.tsx:399
+#: src/view/com/profile/ProfileMenu.tsx:381
+#: src/view/com/profile/ProfileMenu.tsx:389
 msgid "Follow account"
 msgstr "Seuraa tiliä"
 
@@ -7336,7 +7283,7 @@ msgstr ""
 
 #. Accessibility label for a preview of the photo gallery the viewer just favorited. {title} is its title, written by its author.
 #. placeholder {0}: view.title
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:215
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:297
 msgid "Gallery: {0}"
 msgstr ""
 
@@ -7472,10 +7419,6 @@ msgctxt "moderation-inbox-setting"
 msgid "Get notified when a label is added to your account and posts."
 msgstr ""
 
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:139
-msgid "Get notified when someone posts"
-msgstr ""
-
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:71
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:81
 #: src/screens/Messages/components/InviteLinkDialog.tsx:217
@@ -7493,7 +7436,7 @@ msgstr ""
 msgid "GIF"
 msgstr "GIF"
 
-#: src/view/com/composer/Composer.tsx:2870
+#: src/view/com/composer/Composer.tsx:2936
 msgid "GIF uploaded"
 msgstr ""
 
@@ -7549,8 +7492,8 @@ msgstr "Palaa edelliseen vaiheeseen"
 msgid "Go home"
 msgstr "Palaa kotinäkymään"
 
-#: src/view/com/profile/ProfileMenu.tsx:435
-#: src/view/com/profile/ProfileMenu.tsx:450
+#: src/view/com/profile/ProfileMenu.tsx:422
+#: src/view/com/profile/ProfileMenu.tsx:436
 msgid "Go live"
 msgstr ""
 
@@ -7561,8 +7504,8 @@ msgstr ""
 msgid "Go Live"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:432
-#: src/view/com/profile/ProfileMenu.tsx:446
+#: src/view/com/profile/ProfileMenu.tsx:419
+#: src/view/com/profile/ProfileMenu.tsx:433
 msgid "Go live (disabled)"
 msgstr ""
 
@@ -7625,8 +7568,10 @@ msgstr ""
 msgid "Going live is currently disabled for your account"
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:80
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:86
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:82
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:88
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:156
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:162
 #: src/screens/PostThread/components/PostViewCount.tsx:172
 #: src/screens/PostThread/components/PostViewCount.tsx:177
 #: src/screens/Profile/components/GermButton.tsx:292
@@ -7648,6 +7593,11 @@ msgstr "Graafinen media"
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:136
 msgid "Graphic violent content"
+msgstr ""
+
+#: src/features/polls/PollColorBar.tsx:40
+msgctxt "Poll color"
+msgid "Green"
 msgstr ""
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:168
@@ -7893,8 +7843,8 @@ msgstr "Piilota vastaus kaikilta"
 msgid "Hide reply for me"
 msgstr "Piilota vastaus minulta"
 
-#: src/view/com/profile/ProfileMenu.tsx:490
-#: src/view/com/profile/ProfileMenu.tsx:497
+#: src/view/com/profile/ProfileMenu.tsx:475
+#: src/view/com/profile/ProfileMenu.tsx:481
 msgid "Hide reposts in feeds"
 msgstr ""
 
@@ -8203,18 +8153,8 @@ msgstr ""
 msgid "Import contacts"
 msgstr ""
 
-#: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:116
-#: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:127
-msgid "Import Contacts"
-msgstr ""
-
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:83
 msgid "Import contacts or invite your friends"
-msgstr ""
-
-#: src/components/contacts/FindContactsBannerNUX.tsx:33
-#: src/components/contacts/FindContactsBannerNUX.tsx:74
-msgid "Import contacts to find your friends"
 msgstr ""
 
 #. placeholder {0}: i18n.date(new Date(syncedAt), { dateStyle: 'long', })
@@ -8369,26 +8309,6 @@ msgstr ""
 msgid "Intro card"
 msgstr ""
 
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:33
-msgid "Introducing activity notifications"
-msgstr ""
-
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:49
-msgid "Introducing drafts"
-msgstr ""
-
-#: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:56
-msgid "Introducing finding friends via contacts"
-msgstr ""
-
-#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:45
-msgid "Introducing post editing"
-msgstr ""
-
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:38
-msgid "Introducing saved posts AKA bookmarks"
-msgstr ""
-
 #: src/screens/Login/LoginForm.tsx:152
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:80
 msgid "Invalid 2FA confirmation code."
@@ -8534,7 +8454,7 @@ msgid "It's just you right now! Add more people to your starter pack by searchin
 msgstr "Vain sinä olet nyt tässä! Lisää muita käyttäjiä aloituspakettiisi yllä olevalla haulla."
 
 #. placeholder {0}: videoState.jobId
-#: src/view/com/composer/Composer.tsx:2806
+#: src/view/com/composer/Composer.tsx:2872
 msgid "Job ID: {0}"
 msgstr "Työpaikan tunnus: {0}"
 
@@ -8578,8 +8498,8 @@ msgstr ""
 msgid "Journalism"
 msgstr "Journalismi"
 
-#: src/view/com/composer/Composer.tsx:1651
-#: src/view/com/composer/Composer.tsx:1666
+#: src/view/com/composer/Composer.tsx:1704
+#: src/view/com/composer/Composer.tsx:1719
 #: src/view/com/composer/drafts/DraftsButton.tsx:135
 msgid "Keep editing"
 msgstr ""
@@ -8667,7 +8587,7 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:230
+#: src/screens/Post/PostEditHistory.tsx:215
 msgid "Language changed"
 msgstr ""
 
@@ -8852,7 +8772,7 @@ msgstr ""
 msgid "left to go."
 msgstr "jäljellä."
 
-#: src/features/polls/PollCard.tsx:209
+#: src/features/polls/PollCard.tsx:246
 msgid "Less than an hour left"
 msgstr ""
 
@@ -8965,14 +8885,14 @@ msgstr ""
 msgid "Liked by {likeCount, plural, one {# user} other {# users}}"
 msgstr "Tykännyt {likeCount, plural, one {# käyttäjä} other {# käyttäjää}}"
 
-#: src/lib/notifications/channels.ts:44
+#: src/lib/notifications/channels.ts:59
 #: src/screens/Settings/NotificationSettings/index.tsx:162
 #: src/screens/Settings/NotificationSettings/index.tsx:317
 #: src/view/screens/Profile.tsx:298
 msgid "Likes"
 msgstr "Tykkäykset"
 
-#: src/lib/notifications/channels.ts:50
+#: src/lib/notifications/channels.ts:65
 #: src/screens/Settings/NotificationSettings/index.tsx:241
 #: src/screens/Settings/NotificationSettings/index.tsx:367
 msgid "Likes of your reposts"
@@ -8986,8 +8906,8 @@ msgstr "Tämän julkaisun tykkäykset"
 msgid "Limited profile"
 msgstr ""
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:49
-#: src/screens/PostThread/components/HeaderDropdown.tsx:54
+#: src/screens/PostThread/components/HeaderDropdown.tsx:43
+#: src/screens/PostThread/components/HeaderDropdown.tsx:44
 msgid "Linear"
 msgstr "Lineaarisesti"
 
@@ -9232,11 +9152,11 @@ msgid "Load new notifications"
 msgstr "Lataa uusia ilmoituksia"
 
 #: src/components/NewPostsPill/index.tsx:168
-#: src/features/followingV2/home/FeedPage.tsx:181
+#: src/features/followingV2/home/FeedPage.tsx:198
 #: src/screens/CustomFeed/index.tsx:208
 #: src/screens/Profile/Sections/Feed.tsx:121
 #: src/screens/ProfileList/FeedSection.tsx:113
-#: src/view/com/feeds/FeedPage.tsx:184
+#: src/view/com/feeds/FeedPage.tsx:201
 msgid "Load new posts"
 msgstr "Lataa uusia julkaisuja"
 
@@ -9428,7 +9348,7 @@ msgstr ""
 msgid "Mark all as read"
 msgstr ""
 
-#: src/screens/Messages/ChatList.tsx:655
+#: src/screens/Messages/ChatList.tsx:656
 #: src/screens/Messages/ChatList.tsx:659
 #: src/view/shell/bottom-bar/BottomBar.tsx:469
 #: src/view/shell/bottom-bar/BottomBar.tsx:473
@@ -9439,8 +9359,8 @@ msgstr ""
 msgid "Mark all reports as read"
 msgstr ""
 
-#: src/screens/Messages/ChatList.tsx:663
-#: src/screens/Messages/ChatList.tsx:667
+#: src/screens/Messages/ChatList.tsx:662
+#: src/screens/Messages/ChatList.tsx:666
 #: src/view/shell/bottom-bar/BottomBar.tsx:477
 #: src/view/shell/bottom-bar/BottomBar.tsx:481
 msgid "Mark all requests as read"
@@ -9530,7 +9450,7 @@ msgstr ""
 msgid "mentioned users"
 msgstr "mainitut käyttäjät"
 
-#: src/lib/notifications/channels.ts:47
+#: src/lib/notifications/channels.ts:62
 #: src/screens/Settings/NotificationSettings/index.tsx:195
 #: src/screens/Settings/NotificationSettings/index.tsx:342
 msgid "Mentions"
@@ -9604,6 +9524,7 @@ msgstr ""
 msgid "Message options"
 msgstr ""
 
+#: src/lib/notifications/channels.ts:55
 #: src/Navigation.tsx:1065
 msgid "Messages"
 msgstr "Viestit"
@@ -9626,6 +9547,7 @@ msgstr ""
 msgid "Minor harassment or bullying"
 msgstr ""
 
+#: src/lib/notifications/channels.ts:71
 #: src/screens/Settings/MiscellaneousSettings.tsx:96
 #: src/screens/Settings/Settings.tsx:268
 #: src/screens/Settings/Settings.tsx:271
@@ -9652,6 +9574,7 @@ msgstr ""
 msgid "Mod inbox settings"
 msgstr ""
 
+#: src/lib/notifications/channels.ts:69
 #: src/Navigation.tsx:228
 #: src/screens/Moderation/index.tsx:102
 msgid "Moderation"
@@ -9726,7 +9649,7 @@ msgstr "Moderointitilat"
 msgid "Moderation tools"
 msgstr "Moderointityökalut"
 
-#: src/lib/notifications/channels.ts:63
+#: src/lib/notifications/channels.ts:70
 msgid "Moderation updates"
 msgstr ""
 
@@ -9761,6 +9684,10 @@ msgstr "Lisää valintoja"
 msgid "More ways to share"
 msgstr ""
 
+#: src/features/polls/PollEditor.tsx:436
+msgid "Move down"
+msgstr ""
+
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:64
 msgid "Move earlier"
 msgstr ""
@@ -9775,6 +9702,15 @@ msgstr ""
 
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:65
 msgid "Move later"
+msgstr ""
+
+#: src/features/polls/PollEditor.tsx:435
+msgid "Move up"
+msgstr ""
+
+#. placeholder {0}: to + 1
+#: src/features/polls/PollEditor.tsx:172
+msgid "Moved to position {0}"
 msgstr ""
 
 #: src/lib/interests.ts:64
@@ -9803,8 +9739,8 @@ msgstr ""
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:792
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:798
-#: src/view/com/profile/ProfileMenu.tsx:514
-#: src/view/com/profile/ProfileMenu.tsx:521
+#: src/view/com/profile/ProfileMenu.tsx:497
+#: src/view/com/profile/ProfileMenu.tsx:503
 msgid "Mute account"
 msgstr "Mykistä tili"
 
@@ -9926,6 +9862,11 @@ msgstr ""
 msgid "Name"
 msgstr "Nimi"
 
+#. Name for a feature flag
+#: src/analytics/features/index.ts:187
+msgid "Native menus"
+msgstr ""
+
 #: src/screens/Settings/ViewTailorSettings/index.tsx:128
 msgid "Native tailors"
 msgstr ""
@@ -10021,14 +9962,7 @@ msgstr ""
 msgid "New email address"
 msgstr ""
 
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:75
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:74
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:85
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:66
-msgid "New Feature"
-msgstr ""
-
-#: src/lib/notifications/channels.ts:49
+#: src/lib/notifications/channels.ts:64
 #: src/screens/Settings/NotificationSettings/index.tsx:173
 #: src/screens/Settings/NotificationSettings/index.tsx:326
 msgid "New followers"
@@ -10088,9 +10022,9 @@ msgstr "Uusi salasana"
 msgid "New post"
 msgstr "Uusi julkaisu"
 
-#: src/features/followingV2/home/FeedPage.tsx:192
+#: src/features/followingV2/home/FeedPage.tsx:209
 #: src/screens/Notifications/index.tsx:87
-#: src/view/com/feeds/FeedPage.tsx:195
+#: src/view/com/feeds/FeedPage.tsx:212
 #: src/view/shell/desktop/LeftNav.tsx:661
 msgctxt "action"
 msgid "New post"
@@ -10145,8 +10079,8 @@ msgstr ""
 msgid "New user info dialog"
 msgstr "Käyttäjän uusien tietojen valintaikkuna"
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:95
-#: src/screens/PostThread/components/HeaderDropdown.tsx:100
+#: src/screens/PostThread/components/HeaderDropdown.tsx:65
+#: src/screens/PostThread/components/HeaderDropdown.tsx:67
 #: src/screens/Settings/ThreadPreferences.tsx:73
 #: src/screens/Settings/ThreadPreferences.tsx:76
 msgid "Newest replies first"
@@ -10364,7 +10298,7 @@ msgstr "Vain tekijä voi lainata tätä julkaisua."
 msgid "No one can send messages"
 msgstr ""
 
-#: src/features/polls/PollCard.tsx:191
+#: src/features/polls/PollCard.tsx:200
 msgid "No one will be able to vote once it’s closed. Everyone will be able to see the final results."
 msgstr ""
 
@@ -10547,11 +10481,7 @@ msgstr ""
 msgid "Not Found"
 msgstr "Ei löydy"
 
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:131
-msgid "Not ready to hit post? Keep your best ideas in Drafts until the timing is just right."
-msgstr ""
-
-#: src/view/com/profile/ProfileMenu.tsx:683
+#: src/view/com/profile/ProfileMenu.tsx:651
 msgid "Note about sharing"
 msgstr "Huomio jakamisesta"
 
@@ -10676,8 +10606,8 @@ msgstr ""
 msgid "Okay"
 msgstr "Selvä"
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:85
-#: src/screens/PostThread/components/HeaderDropdown.tsx:90
+#: src/screens/PostThread/components/HeaderDropdown.tsx:59
+#: src/screens/PostThread/components/HeaderDropdown.tsx:61
 #: src/screens/Settings/ThreadPreferences.tsx:65
 #: src/screens/Settings/ThreadPreferences.tsx:68
 msgid "Oldest replies first"
@@ -10710,7 +10640,7 @@ msgstr "Käyttöönoton nollaus"
 msgid "One"
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:62
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:64
 msgid "One account, many apps"
 msgstr ""
 
@@ -10724,11 +10654,11 @@ msgstr ""
 msgid "One of the selected recipients has blocked you and cannot be messaged."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1025
+#: src/view/com/composer/Composer.tsx:1032
 msgid "One or more GIFs is missing alt text."
 msgstr "Ainakin yhdeltä GIF-animaatiolta puuttuu tekstivastine."
 
-#: src/view/com/composer/Composer.tsx:1022
+#: src/view/com/composer/Composer.tsx:1029
 msgid "One or more images is missing alt text."
 msgstr "Ainakin yhdeltä kuvalta puuttuu tekstivastine."
 
@@ -10740,11 +10670,11 @@ msgstr ""
 msgid "One or more of your selected files are too large. Maximum size is {VIDEO_MAX_SIZE_MB} MB."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:818
+#: src/view/com/composer/Composer.tsx:825
 msgid "One or more posts are too long to save as a draft. {MAX_DRAFT_GRAPHEME_LENGTH, plural, one {The maximum number of characters is # character.} other {The maximum number of characters is # characters.}}"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1032
+#: src/view/com/composer/Composer.tsx:1039
 msgid "One or more videos is missing alt text."
 msgstr "Ainakin yhdeltä videolta puuttuu tekstivastine."
 
@@ -10761,7 +10691,7 @@ msgstr "Vain {0} voi vastata."
 #. placeholder {0}: result.accepted.length
 #. placeholder {1}: next.length
 #. placeholder {2}: next.length
-#: src/view/com/composer/Composer.tsx:248
+#: src/view/com/composer/Composer.tsx:250
 msgid "Only {0} of {1} {2, plural, one {image} other {images}} added; limit is {MAX_GALLERY_IMAGES}"
 msgstr ""
 
@@ -10892,7 +10822,7 @@ msgid "Open drawer menu"
 msgstr "Avaa alavalikko"
 
 #: src/screens/Messages/components/MessageComposer.tsx:268
-#: src/view/com/composer/Composer.tsx:2432
+#: src/view/com/composer/Composer.tsx:2498
 msgid "Open emoji picker"
 msgstr "Avaa emojinvalitsin"
 
@@ -10937,8 +10867,8 @@ msgstr ""
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:167
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:157
 #: src/features/inviteFriends/InviteFriendsDialogInner.tsx:169
-#: src/view/com/profile/ProfileMenu.tsx:359
-#: src/view/com/profile/ProfileMenu.tsx:362
+#: src/view/com/profile/ProfileMenu.tsx:358
+#: src/view/com/profile/ProfileMenu.tsx:360
 msgid "Open in Bluesky"
 msgstr ""
 
@@ -11058,6 +10988,10 @@ msgstr ""
 msgid "Opens {displayName} feed"
 msgstr ""
 
+#: src/features/polls/EndDatePicker/index.android.tsx:33
+msgid "Opens a date picker"
+msgstr ""
+
 #: src/view/com/composer/labels/LabelsBtn.tsx:78
 msgid "Opens a dialog to add a content warning to your post"
 msgstr "Avaa valintaikkunan sisältövaroituksen lisäämiseksi julkaisuusi"
@@ -11093,6 +11027,10 @@ msgstr ""
 
 #: src/components/ShareDialog/ShareSheet.tsx:443
 msgid "Opens a list of people and chats to send it to"
+msgstr ""
+
+#: src/features/polls/EndDatePicker/index.android.tsx:43
+msgid "Opens a time picker"
 msgstr ""
 
 #: src/screens/Log.tsx:74
@@ -11183,6 +11121,10 @@ msgstr ""
 msgid "Opens the original and edited versions of this post"
 msgstr ""
 
+#: src/features/polls/PollEditor.tsx:249
+msgid "Opens the poll duration picker"
+msgstr ""
+
 #: src/view/com/feeds/ComposerPrompt.tsx:162
 msgid "Opens the post composer"
 msgstr ""
@@ -11197,10 +11139,6 @@ msgstr "Avaa tämän profiilin"
 
 #: src/screens/PostThread/components/PostViewCount.tsx:109
 msgid "Opens view count information and settings"
-msgstr ""
-
-#: src/screens/Post/PostEditHistory.tsx:70
-msgid "Opens your beta features settings"
 msgstr ""
 
 #: src/screens/Messages/Settings.tsx:337
@@ -11243,7 +11181,7 @@ msgstr ""
 msgid "Opted out of this Starter Pack"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:192
+#: src/features/polls/PollEditor.tsx:450
 msgid "Option {position}"
 msgstr ""
 
@@ -11259,7 +11197,12 @@ msgstr "Tai jatka toisella tilillä."
 msgid "Or, sign in to one of your other accounts."
 msgstr "Tai kirjaudu sisään toisella tililläsi."
 
-#: src/screens/Post/PostEditHistory.tsx:96
+#: src/features/polls/PollColorBar.tsx:39
+msgctxt "Poll color"
+msgid "Orange"
+msgstr ""
+
+#: src/screens/Post/PostEditHistory.tsx:81
 #: src/screens/Settings/MiscellaneousSettings.tsx:118
 msgid "Original"
 msgstr ""
@@ -11574,6 +11517,11 @@ msgstr "Kiinnitä kotinäkymään"
 msgid "Pin to your profile"
 msgstr "Kiinnitä profiiliisi"
 
+#: src/features/polls/PollColorBar.tsx:38
+msgctxt "Poll color"
+msgid "Pink"
+msgstr ""
+
 #: src/view/com/posts/PostFeedReason.tsx:118
 msgid "Pinned"
 msgstr "Kiinnitetty"
@@ -11806,19 +11754,49 @@ msgstr ""
 msgid "Politics"
 msgstr "Politiikka"
 
-#: src/features/polls/PollEditor.tsx:88
-msgid "Poll ends in <0>1 day</0>"
+#: src/features/polls/PollColorBar.tsx:54
+msgid "Poll color"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:191
+#: src/features/polls/PollDurationDialog.tsx:101
+#: src/features/polls/PollDurationDialog.tsx:105
+#: src/features/polls/PollDurationDialog.tsx:109
+msgid "Poll duration"
+msgstr ""
+
+#: src/features/polls/EndDatePicker/index.web.tsx:68
+msgid "Poll end date and time"
+msgstr ""
+
+#. placeholder {0}: formatDateTime(i18n, poll.end.endsAt, { dateStyle: 'medium', timeStyle: 'short', })
+#: src/features/polls/PollEditor.tsx:127
+msgid "Poll ends {0}"
+msgstr ""
+
+#. placeholder {0}: formatDateTime(i18n, poll.end.endsAt, { dateStyle: 'medium', timeStyle: 'short', })
+#: src/features/polls/PollEditor.tsx:265
+msgid "Poll ends <0>{0}</0>"
+msgstr ""
+
+#. placeholder {0}: formatPollDuration(poll.end.duration)
+#: src/features/polls/PollEditor.tsx:126
+msgid "Poll ends in {0}"
+msgstr ""
+
+#. placeholder {0}: formatPollDuration(poll.end.duration)
+#: src/features/polls/PollEditor.tsx:258
+msgid "Poll ends in <0>{0}</0>"
+msgstr ""
+
+#: src/features/polls/PollEditor.tsx:449
 msgid "Poll option {position}"
 msgstr ""
 
-#: src/features/polls/PollCard.tsx:76
+#: src/features/polls/PollCard.tsx:82
 msgid "Poll options"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1638
+#: src/view/com/composer/Composer.tsx:1691
 #: src/view/com/composer/drafts/DraftsButton.tsx:123
 msgid "Polls aren’t saved in drafts."
 msgstr ""
@@ -11854,7 +11832,7 @@ msgstr ""
 msgid "Post"
 msgstr "Julkaise"
 
-#: src/view/com/composer/Composer.tsx:2035
+#: src/view/com/composer/Composer.tsx:2101
 msgctxt "action"
 msgid "Post"
 msgstr "Julkaise"
@@ -11886,12 +11864,12 @@ msgctxt "notifications tab"
 msgid "Post alerts"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2033
+#: src/view/com/composer/Composer.tsx:2099
 msgctxt "action"
 msgid "Post All"
 msgstr "Julkaise kaikki"
 
-#: src/view/com/composer/Composer.tsx:1665
+#: src/view/com/composer/Composer.tsx:1718
 msgid "Post anyway"
 msgstr ""
 
@@ -11975,7 +11953,7 @@ msgstr ""
 msgid "Post link"
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:84
+#: src/screens/Post/PostEditHistory.tsx:69
 #: src/screens/PostThread/components/ThreadError.tsx:33
 #: src/screens/PostThread/components/ThreadItemPostTombstone.tsx:25
 msgid "Post not found"
@@ -12111,7 +12089,7 @@ msgstr ""
 msgid "Previous appeal resolved"
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:100
+#: src/screens/Post/PostEditHistory.tsx:85
 msgid "Previous edit"
 msgstr ""
 
@@ -12165,11 +12143,11 @@ msgstr ""
 msgid "Private"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2859
+#: src/view/com/composer/Composer.tsx:2925
 msgid "Processing GIF..."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2861
+#: src/view/com/composer/Composer.tsx:2927
 msgid "Processing video..."
 msgstr "Käsitellään videota…"
 
@@ -12275,28 +12253,33 @@ msgstr ""
 
 #. Accessibility label for a preview of the publication the viewer just subscribed to. {title} is its name, written by its author.
 #. placeholder {0}: subject.view.title
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:224
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:306
 msgid "Publication: {0}"
 msgstr ""
 
 #. Accessibility label for button to publish a single post
-#: src/view/com/composer/Composer.tsx:2019
+#: src/view/com/composer/Composer.tsx:2085
 msgid "Publish post"
 msgstr ""
 
 #. Accessibility label for button to publish multiple posts in a thread
-#: src/view/com/composer/Composer.tsx:2014
+#: src/view/com/composer/Composer.tsx:2080
 msgid "Publish posts"
 msgstr ""
 
 #. Accessibility label for button to publish multiple replies in a thread
-#: src/view/com/composer/Composer.tsx:2003
+#: src/view/com/composer/Composer.tsx:2069
 msgid "Publish replies"
 msgstr ""
 
 #. Accessibility label for button to publish a single reply
-#: src/view/com/composer/Composer.tsx:2008
+#: src/view/com/composer/Composer.tsx:2074
 msgid "Publish reply"
+msgstr ""
+
+#: src/features/polls/PollColorBar.tsx:42
+msgctxt "Poll color"
+msgid "Purple"
 msgstr ""
 
 #: src/screens/Settings/NotificationSettings/components/SettingPreview.tsx:31
@@ -12357,7 +12340,7 @@ msgstr "Lainausjulkaisu irrotettiin onnistuneesti"
 msgid "Quote posts disabled"
 msgstr "Lainausjulkaisut poissa käytöstä"
 
-#: src/lib/notifications/channels.ts:48
+#: src/lib/notifications/channels.ts:63
 #: src/screens/Post/PostQuotes.tsx:33
 #: src/screens/Settings/NotificationSettings/index.tsx:206
 #: src/screens/Settings/NotificationSettings/index.tsx:349
@@ -12416,11 +12399,6 @@ msgctxt "english-only-resource"
 msgid "Read about how to use advanced search filters"
 msgstr ""
 
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:163
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:174
-msgid "Read blog post"
-msgstr ""
-
 #: src/screens/VideoFeed/index.tsx:1238
 msgid "Read less"
 msgstr ""
@@ -12457,6 +12435,11 @@ msgstr ""
 
 #: src/screens/ModerationInbox/Notice.tsx:299
 msgid "Read our Terms of Service"
+msgstr ""
+
+#: src/components/atmosphere/dialogs/BlogPostButton.tsx:22
+#: src/components/atmosphere/dialogs/BlogPostButton.tsx:29
+msgid "Read the blog post"
 msgstr ""
 
 #: src/view/com/auth/SplashScreen.web.tsx:172
@@ -12549,6 +12532,11 @@ msgstr ""
 #: src/screens/Messages/components/MessageListError.tsx:19
 msgid "Reconnect"
 msgstr "Yhdistä uudelleen"
+
+#: src/features/polls/PollColorBar.tsx:37
+msgctxt "Poll color"
+msgid "Red"
+msgstr ""
 
 #. Pill on the notifications list, shown when there are new notifications to load.
 #: src/screens/Notifications/components/RefreshPill.tsx:101
@@ -12761,16 +12749,16 @@ msgstr ""
 msgid "Remove mute word from your list"
 msgstr "Poista mykistyssana listastasi"
 
-#: src/features/polls/PollEditor.tsx:232
+#: src/features/polls/PollEditor.tsx:491
 msgid "Remove option {position}"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:97
-#: src/features/polls/PollEditor.tsx:153
+#: src/features/polls/PollEditor.tsx:280
+#: src/features/polls/PollEditor.tsx:377
 msgid "Remove poll"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:151
+#: src/features/polls/PollEditor.tsx:375
 msgid "Remove poll?"
 msgstr ""
 
@@ -12815,8 +12803,8 @@ msgstr ""
 
 #: src/components/verification/VerificationRemovePrompt.tsx:48
 #: src/components/verification/VerificationsDialog.tsx:251
-#: src/view/com/profile/ProfileMenu.tsx:461
-#: src/view/com/profile/ProfileMenu.tsx:464
+#: src/view/com/profile/ProfileMenu.tsx:446
+#: src/view/com/profile/ProfileMenu.tsx:449
 msgid "Remove verification"
 msgstr ""
 
@@ -12900,6 +12888,10 @@ msgstr ""
 msgid "Reorder {0}"
 msgstr ""
 
+#: src/features/polls/PollEditor.tsx:431
+msgid "Reorder option {position}"
+msgstr ""
+
 #: src/view/com/posts/FeedShutdownMsg.tsx:134
 #: src/view/com/posts/FeedShutdownMsg.tsx:138
 msgid "Replace with Discover"
@@ -12957,7 +12949,7 @@ msgstr ""
 
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:271
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:283
-#: src/lib/notifications/channels.ts:46
+#: src/lib/notifications/channels.ts:61
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:218
 #: src/screens/Settings/NotificationSettings/index.tsx:184
 #: src/screens/Settings/NotificationSettings/index.tsx:333
@@ -12985,7 +12977,7 @@ msgstr "Tähän julkaisuun vastaaminen on poissa käytöstä."
 msgid "Reply"
 msgstr "Vastaa"
 
-#: src/view/com/composer/Composer.tsx:2031
+#: src/view/com/composer/Composer.tsx:2097
 msgctxt "action"
 msgid "Reply"
 msgstr "Vastaa"
@@ -13010,7 +13002,7 @@ msgstr "Piilottamasi vastaus"
 msgid "Reply settings are chosen by the author of the thread"
 msgstr "Vastausasetukset ovat ketjun aloittajan valitsemat"
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:71
+#: src/screens/PostThread/components/HeaderDropdown.tsx:51
 msgid "Reply sorting"
 msgstr "Vastausten järjestely"
 
@@ -13043,13 +13035,13 @@ msgstr ""
 
 #: src/features/profileLinks/components/ReportLinkDialog.tsx:95
 #: src/features/profileLinks/components/ReportLinkDialog.tsx:98
-#: src/view/com/profile/ProfileMenu.tsx:569
-#: src/view/com/profile/ProfileMenu.tsx:572
+#: src/view/com/profile/ProfileMenu.tsx:546
+#: src/view/com/profile/ProfileMenu.tsx:549
 msgid "Report a link"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:559
-#: src/view/com/profile/ProfileMenu.tsx:562
+#: src/view/com/profile/ProfileMenu.tsx:536
+#: src/view/com/profile/ProfileMenu.tsx:539
 msgid "Report account"
 msgstr "Ilmianna tili"
 
@@ -13234,7 +13226,7 @@ msgstr ""
 msgid "Reposted by you"
 msgstr "Uudelleenjulkaisit"
 
-#: src/lib/notifications/channels.ts:45
+#: src/lib/notifications/channels.ts:60
 #: src/screens/Settings/NotificationSettings/index.tsx:217
 #: src/screens/Settings/NotificationSettings/index.tsx:358
 msgid "Reposts"
@@ -13248,7 +13240,7 @@ msgstr ""
 msgid "Reposts of this post"
 msgstr "Tämän julkaisun uudelleenjulkaisut"
 
-#: src/lib/notifications/channels.ts:51
+#: src/lib/notifications/channels.ts:66
 #: src/screens/Settings/NotificationSettings/index.tsx:254
 #: src/screens/Settings/NotificationSettings/index.tsx:376
 msgid "Reposts of your reposts"
@@ -13553,22 +13545,22 @@ msgstr ""
 #: src/screens/SavedFeeds.tsx:130
 #: src/screens/SavedFeeds.tsx:322
 #: src/screens/SavedFeeds.tsx:328
-#: src/view/com/composer/Composer.tsx:1646
+#: src/view/com/composer/Composer.tsx:1699
 #: src/view/com/composer/drafts/DraftsButton.tsx:130
 msgid "Save changes"
 msgstr "Tallenna muutokset"
 
-#: src/view/com/composer/Composer.tsx:1612
+#: src/view/com/composer/Composer.tsx:1665
 #: src/view/com/composer/drafts/DraftsButton.tsx:92
 msgid "Save changes?"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1646
+#: src/view/com/composer/Composer.tsx:1699
 #: src/view/com/composer/drafts/DraftsButton.tsx:130
 msgid "Save draft"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1614
+#: src/view/com/composer/Composer.tsx:1667
 #: src/view/com/composer/drafts/DraftsButton.tsx:94
 msgid "Save draft?"
 msgstr ""
@@ -13589,6 +13581,10 @@ msgstr "Tallenna kuva"
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:255
 msgid "Save new handle"
 msgstr "Tallenna uusi käyttäjätunnus"
+
+#: src/features/polls/PollDurationDialog.tsx:180
+msgid "Save poll duration"
+msgstr ""
 
 #. Share menu toggle that adds the post to saved posts
 #: src/components/PostControls/ShareMenu/ShareMenuItems.web.tsx:201
@@ -13646,7 +13642,6 @@ msgstr ""
 msgid "Saved Feeds"
 msgstr "Tallennetut syötteet"
 
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:145
 #: src/Navigation.tsx:750
 #: src/screens/Bookmarks.tsx:78
 #: src/screens/Bookmarks.tsx:112
@@ -13831,8 +13826,8 @@ msgstr ""
 msgid "Search my posts"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:369
-#: src/view/com/profile/ProfileMenu.tsx:372
+#: src/view/com/profile/ProfileMenu.tsx:366
+#: src/view/com/profile/ProfileMenu.tsx:368
 msgid "Search posts"
 msgstr ""
 
@@ -13908,8 +13903,8 @@ msgstr ""
 msgid "See more trending topics"
 msgstr ""
 
+#: src/view/com/profile/ProfileFollows.tsx:204
 #: src/view/com/profile/ProfileFollows.tsx:205
-#: src/view/com/profile/ProfileFollows.tsx:206
 msgid "See suggested accounts"
 msgstr ""
 
@@ -14251,6 +14246,10 @@ msgstr ""
 msgid "Sets email for password reset"
 msgstr "Asettaa sähköpostiosoitteen salasanan palautusta varten"
 
+#: src/features/polls/PollColorBar.tsx:72
+msgid "Sets the poll’s color"
+msgstr ""
+
 #: src/Navigation.tsx:284
 #: src/screens/Settings/Settings.tsx:116
 #: src/view/shell/desktop/LeftNav.tsx:820
@@ -14345,7 +14344,7 @@ msgstr "Jaa"
 msgid "Share age range"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:686
+#: src/view/com/profile/ProfileMenu.tsx:654
 msgid "Share anyway"
 msgstr "Jaa kuitenkin"
 
@@ -14642,7 +14641,7 @@ msgstr "Näytä lainausjulkaisut"
 msgid "Show replies"
 msgstr "Näytä vastaukset"
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:45
+#: src/screens/PostThread/components/HeaderDropdown.tsx:42
 msgid "Show replies as"
 msgstr "Näytä vastaukset"
 
@@ -14656,8 +14655,8 @@ msgstr "Näytä vastaus kaikille"
 msgid "Show reposts"
 msgstr "Näytä uudelleenjulkaisut"
 
-#: src/view/com/profile/ProfileMenu.tsx:489
-#: src/view/com/profile/ProfileMenu.tsx:495
+#: src/view/com/profile/ProfileMenu.tsx:474
+#: src/view/com/profile/ProfileMenu.tsx:480
 msgid "Show reposts in feeds"
 msgstr ""
 
@@ -14681,11 +14680,6 @@ msgstr "Näytä varoitus"
 #: src/lib/moderation/useLabelBehaviorDescription.ts:59
 msgid "Show warning and filter from feeds"
 msgstr "Näytä varoitus ja suodata syötteistä"
-
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:60
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:171
-msgid "Show when you’re live"
-msgstr ""
 
 #. placeholder {0}: tab.label
 #: src/screens/Atmosphere/AppsTab/index.tsx:183
@@ -14845,7 +14839,7 @@ msgstr "Ohita"
 msgid "Skip contact sharing and continue to the app"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1663
+#: src/view/com/composer/Composer.tsx:1716
 msgid "Skip empty posts?"
 msgstr ""
 
@@ -14911,6 +14905,11 @@ msgstr ""
 
 #: src/components/WhoCanReply.tsx:88
 msgid "Some can reply"
+msgstr ""
+
+#. Description of a feature flag (Native menus)
+#: src/analytics/features/index.ts:193
+msgid "Some menus open as your phone’s own menus, right next to the button you tapped, instead of sliding up from the bottom of the screen."
 msgstr ""
 
 #: src/screens/Moderation/index.tsx:535
@@ -15111,7 +15110,7 @@ msgstr ""
 msgid "Start chat with {displayName}"
 msgstr "Aloita chatti käyttäjän {displayName} kanssa"
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:74
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:76
 msgid "Start exploring here"
 msgstr ""
 
@@ -15221,10 +15220,6 @@ msgstr ""
 #: src/Navigation.tsx:399
 #: src/screens/Settings/Settings.tsx:499
 msgid "Storybook"
-msgstr ""
-
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:182
-msgid "Streaming on Twitch? Set your live status on Bluesky to add a badge to your avatar. Tapping it takes people straight to your stream."
 msgstr ""
 
 #: src/components/Gallery/Storybook.tsx:351
@@ -15719,6 +15714,10 @@ msgstr ""
 msgid "That Starter Pack could not be found."
 msgstr ""
 
+#: src/features/polls/PollDurationDialog.tsx:172
+msgid "That time doesn’t exist in your time zone because of a clock change. Choose another time."
+msgstr ""
+
 #: src/screens/Signup/StepHandle/index.tsx:91
 msgid "That username is already taken"
 msgstr ""
@@ -15729,11 +15728,6 @@ msgstr "Siinä kaikki, ihmiset!"
 
 #: src/screens/VideoFeed/index.tsx:1387
 msgid "That's everything!"
-msgstr ""
-
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:162
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:168
-msgid "That's pretty neat"
 msgstr ""
 
 #: src/components/moderation/BlockDialog.tsx:152
@@ -15762,10 +15756,6 @@ msgstr "Sovellus käynnistyy uudelleen"
 #: src/screens/ModerationInbox/Notice.tsx:327
 #: src/screens/ModerationInbox/Notice.tsx:365
 msgid "The appeal window has closed."
-msgstr ""
-
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:178
-msgid "The Atmosphere is just getting started 😀"
 msgstr ""
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:148
@@ -15846,7 +15836,7 @@ msgstr ""
 msgid "The moderation service is temporarily unavailable. Please try again later."
 msgstr ""
 
-#: src/screens/Post/PostEditHistory.tsx:85
+#: src/screens/Post/PostEditHistory.tsx:70
 msgid "The post may have been deleted."
 msgstr ""
 
@@ -16164,6 +16154,20 @@ msgstr "Tämä valitus lähetetään kohteeseen <0>{sourceName}</0>."
 msgid "This appeal will be sent to Bluesky's moderation service."
 msgstr "Tämä valitus lähetetään Blueskyn moderointipalveluun."
 
+#. {app} is the name of the app the article was made on.
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:188
+msgid "This article is from <0>{app}</0>. Your recommendation is saved to your account, so you can sign in to <1>{app}</1> with your Bluesky handle to see it, and write your own articles."
+msgstr ""
+
+#. {domain} is the article’s website, e.g. example.com.
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:195
+msgid "This article lives on <0>{domain}</0>. Your recommendation is saved to your account, so other apps can use it too."
+msgstr ""
+
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:201
+msgid "This article lives on its own website. Your recommendation is saved to your account, so other apps can use it too."
+msgstr ""
+
 #: src/screens/PostThread/components/ThreadItemAnchorNoUnauthenticated.tsx:27
 #: src/screens/PostThread/components/ThreadItemPostNoUnauthenticated.tsx:47
 msgid "This author has chosen to make their posts visible only to people who are signed in."
@@ -16299,6 +16303,20 @@ msgstr "Tämä syöte on tyhjä."
 msgid "This feed is no longer online. We are showing <0>Discover</0> instead."
 msgstr "Tämä syöte ei ole enää linjoilla. Näytämme sen sijaan syötteen <0>Discover</0>."
 
+#. {app} is the name of the app the gallery was shared on.
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:211
+msgid "This gallery is from <0>{app}</0>. Your favorite is saved to your account, so you can sign in to <1>{app}</1> with your Bluesky handle to see it, and share your own photos."
+msgstr ""
+
+#. {domain} is the gallery’s website, e.g. example.com.
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:218
+msgid "This gallery lives on <0>{domain}</0>. Your favorite is saved to your account, so other apps can use it too."
+msgstr ""
+
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:224
+msgid "This gallery lives on its own website. Your favorite is saved to your account, so other apps can use it too."
+msgstr ""
+
 #: src/screens/Messages/components/ChatLocked.tsx:83
 msgid "This group is locked by a moderation action on the owner"
 msgstr ""
@@ -16409,6 +16427,10 @@ msgstr "Tämä moderointipalvelu ei ole saatavilla. Katso lisätietoja alta. Jos
 msgid "This person is blocking you"
 msgstr ""
 
+#: src/features/polls/PollEditor.tsx:208
+msgid "This poll’s end time has passed. Choose a new one."
+msgstr ""
+
 #: src/features/postImage/PostImageScreen.tsx:346
 msgid "This post can’t be shared as an image."
 msgstr ""
@@ -16439,18 +16461,32 @@ msgstr ""
 msgid "This post will be hidden from feeds and threads. This cannot be undone."
 msgstr "Tämä julkaisu piilotetaan syötteistä ja ketjuista. Tätä ei voi kumota."
 
-#: src/view/com/composer/Composer.tsx:411
-#: src/view/com/composer/Composer.tsx:1222
+#: src/view/com/composer/Composer.tsx:418
+#: src/view/com/composer/Composer.tsx:1253
 msgid "This post's author has disabled quote posts."
 msgstr "Tämän julkaisun tekijä on poistanut lainausjulkaisut käytöstä."
 
-#: src/view/com/profile/ProfileMenu.tsx:676
+#: src/view/com/profile/ProfileMenu.tsx:644
 msgid "This profile is only visible to logged-in users."
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:684
+#: src/view/com/profile/ProfileMenu.tsx:652
 msgid "This profile is only visible to logged-in users. It won't be visible to people who aren't signed in."
 msgstr "Tämä profiili näkyy vain kirjautuneille käyttäjille. Se ei näy kirjautumattomille henkilöille."
+
+#. {app} is the name of the app the publication was created on.
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:234
+msgid "This publication is from <0>{app}</0>. Your subscription is saved to your account, so you can sign in to <1>{app}</1> with your Bluesky handle to see it, and create your own publication."
+msgstr ""
+
+#. {domain} is the publication’s website, e.g. example.com.
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:241
+msgid "This publication lives on <0>{domain}</0>. Your subscription is saved to your account, so other apps can use it too."
+msgstr ""
+
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:247
+msgid "This publication lives on its own website. Your subscription is saved to your account, so other apps can use it too."
+msgstr ""
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:908
 msgid "This reply will be sorted into a hidden section at the bottom of your thread and will mute notifications for subsequent replies - both for yourself and others."
@@ -16526,7 +16562,7 @@ msgstr "Tämä käyttäjä on listassa <0>{0}</0>, jonka olet mykistänyt."
 msgid "This user is new here. Press for more info about when they joined."
 msgstr "Tämä käyttäjä on uusi täällä. Paina tätä nähdäksesi, milloin hän liittyi."
 
-#: src/view/com/profile/ProfileFollows.tsx:197
+#: src/view/com/profile/ProfileFollows.tsx:196
 msgid "This user isn't following anyone."
 msgstr "Tämä käyttäjä ei seuraa ketään."
 
@@ -16556,7 +16592,7 @@ msgstr ""
 msgid "This will remove @{0} from the quick access list."
 msgstr "Tämä poistaa tilin @{0} pikakäyttöluettelosta."
 
-#: src/features/polls/PollEditor.tsx:152
+#: src/features/polls/PollEditor.tsx:376
 msgid "This will remove the poll from your post. Your post text won’t be affected."
 msgstr ""
 
@@ -16564,8 +16600,8 @@ msgstr ""
 msgid "This will remove your post from this quote post for all users, and replace it with a placeholder."
 msgstr "Tämä poistaa julkaisusi tästä lainausjulkaisusta kaikilta käyttäjiltä ja korvaa sen paikkamerkillä."
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:25
-#: src/screens/PostThread/components/HeaderDropdown.tsx:28
+#: src/screens/PostThread/components/HeaderDropdown.tsx:23
+#: src/screens/PostThread/components/HeaderDropdown.tsx:26
 msgid "Thread options"
 msgstr "Ketjun valinnat"
 
@@ -16578,8 +16614,8 @@ msgstr "Ketjun asetukset"
 msgid "Thread Preferences"
 msgstr "Ketjun asetukset"
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:59
-#: src/screens/PostThread/components/HeaderDropdown.tsx:64
+#: src/screens/PostThread/components/HeaderDropdown.tsx:47
+#: src/screens/PostThread/components/HeaderDropdown.tsx:48
 msgid "Threaded"
 msgstr "Ketjuna"
 
@@ -16694,8 +16730,8 @@ msgstr ""
 msgid "Top"
 msgstr "Suosituimmat"
 
-#: src/screens/PostThread/components/HeaderDropdown.tsx:75
-#: src/screens/PostThread/components/HeaderDropdown.tsx:80
+#: src/screens/PostThread/components/HeaderDropdown.tsx:53
+#: src/screens/PostThread/components/HeaderDropdown.tsx:55
 #: src/screens/Settings/ThreadPreferences.tsx:57
 #: src/screens/Settings/ThreadPreferences.tsx:60
 msgid "Top replies first"
@@ -16779,10 +16815,6 @@ msgstr ""
 msgid "Trolling"
 msgstr ""
 
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:143
-msgid "Trust emerges from relationships, communities, and shared context, so we’re also enabling <0>trusted verifiers</0>: organizations that can directly issue verification."
-msgstr ""
-
 #: src/screens/Search/SearchResults.tsx:246
 msgid "Try a different search term or remove some filters."
 msgstr ""
@@ -16822,10 +16854,6 @@ msgstr ""
 msgid "Two"
 msgstr ""
 
-#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:60
-msgid "Two hands holding a printed post. One hand crosses out a line of the post with a red pencil and writes a new line below it."
-msgstr ""
-
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:67
 msgid "Two-factor authentication (2FA)"
 msgstr "Kaksivaiheinen tunnistautuminen"
@@ -16837,10 +16865,6 @@ msgstr ""
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:445
 msgid "Type:"
 msgstr "Tyyppi:"
-
-#: src/components/dialogs/nuxs/EditPostsAnnouncement.tsx:71
-msgid "Typo? Second thoughts? Fix it without deleting and starting over."
-msgstr ""
 
 #. Tooltip shown when hovering the heart button on a photo gallery the viewer already favorited. Un-favoriting is like unliking a post. Keep it short; it names the action, not its state.
 #: src/components/atmosphere/LikeButton/index.tsx:115
@@ -16944,8 +16968,8 @@ msgstr ""
 
 #: src/components/dms/ConvoMenu.tsx:284
 #: src/components/dms/ConvoMenu.tsx:288
-#: src/view/com/profile/ProfileMenu.tsx:537
-#: src/view/com/profile/ProfileMenu.tsx:543
+#: src/view/com/profile/ProfileMenu.tsx:516
+#: src/view/com/profile/ProfileMenu.tsx:522
 msgid "Unblock account"
 msgstr "Poista tilin esto"
 
@@ -17018,8 +17042,8 @@ msgstr "Kumoa uudelleenjulkaisu ({0, plural, one {# uudelleenjulkaisu} other {# 
 msgid "Unfollow {0}"
 msgstr "Lopeta käyttäjän {0} seuraaminen"
 
-#: src/view/com/profile/ProfileMenu.tsx:388
-#: src/view/com/profile/ProfileMenu.tsx:397
+#: src/view/com/profile/ProfileMenu.tsx:381
+#: src/view/com/profile/ProfileMenu.tsx:389
 msgid "Unfollow account"
 msgstr "Lopeta tilin seuraaminen"
 
@@ -17092,8 +17116,8 @@ msgstr ""
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:791
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:797
-#: src/view/com/profile/ProfileMenu.tsx:513
-#: src/view/com/profile/ProfileMenu.tsx:519
+#: src/view/com/profile/ProfileMenu.tsx:496
+#: src/view/com/profile/ProfileMenu.tsx:502
 msgid "Unmute account"
 msgstr "Poista tilin mykistys"
 
@@ -17218,7 +17242,7 @@ msgstr "Listan tilaus peruutettu"
 msgid "Unsupported clipboard content"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1762
+#: src/view/com/composer/Composer.tsx:1820
 msgid "Unsupported video type: {mimeType}"
 msgstr ""
 
@@ -17311,7 +17335,7 @@ msgstr "Lataa tiedostoista"
 msgid "Upload from Library"
 msgstr "Lataa kirjastosta"
 
-#: src/view/com/composer/Composer.tsx:2852
+#: src/view/com/composer/Composer.tsx:2918
 msgid "Uploading GIF..."
 msgstr ""
 
@@ -17325,7 +17349,7 @@ msgstr "Ladataan kuvia palveluun…"
 msgid "Uploading link thumbnail..."
 msgstr "Ladataan linkin pikkukuvaa palveluun…"
 
-#: src/view/com/composer/Composer.tsx:2854
+#: src/view/com/composer/Composer.tsx:2920
 msgid "Uploading video..."
 msgstr "Ladataan videota palveluun…"
 
@@ -17377,7 +17401,7 @@ msgstr ""
 msgid "Use your account email address, or another real email address you control, in case KWS or Bluesky needs to contact you."
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:63
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:65
 msgid "Use your Bluesky account to try apps for blogging, photos, livestreams and more. No starting over."
 msgstr ""
 
@@ -17506,8 +17530,8 @@ msgstr ""
 
 #: src/components/verification/VerificationCreatePrompt.tsx:85
 #: src/components/verification/VerificationCreatePrompt.tsx:87
-#: src/view/com/profile/ProfileMenu.tsx:471
-#: src/view/com/profile/ProfileMenu.tsx:474
+#: src/view/com/profile/ProfileMenu.tsx:456
+#: src/view/com/profile/ProfileMenu.tsx:459
 msgid "Verify account"
 msgstr ""
 
@@ -17640,7 +17664,7 @@ msgstr "Videota ei löydy."
 msgid "Video settings"
 msgstr "Videon asetukset"
 
-#: src/view/com/composer/Composer.tsx:2872
+#: src/view/com/composer/Composer.tsx:2938
 msgid "Video uploaded"
 msgstr "Video ladattu palveluun"
 
@@ -17653,13 +17677,13 @@ msgstr ""
 msgid "Videos"
 msgstr "Videot"
 
-#: src/view/com/composer/Composer.tsx:520
-#: src/view/com/composer/Composer.tsx:652
+#: src/view/com/composer/Composer.tsx:527
+#: src/view/com/composer/Composer.tsx:659
 #: src/view/com/composer/SelectMediaButton.tsx:446
 msgid "Videos must be 10 minutes or less."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1331
+#: src/view/com/composer/Composer.tsx:1362
 msgctxt "Action to view the post the user just created"
 msgid "View"
 msgstr ""
@@ -17844,7 +17868,7 @@ msgstr ""
 msgid "View photo"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1324
+#: src/view/com/composer/Composer.tsx:1355
 msgid "View post"
 msgstr ""
 
@@ -17994,7 +18018,7 @@ msgid "Volume"
 msgstr "Äänenvoimakkuus"
 
 #. placeholder {0}: option.text
-#: src/features/polls/PollCard.tsx:94
+#: src/features/polls/PollCard.tsx:100
 msgid "Vote for {0}"
 msgstr ""
 
@@ -18204,10 +18228,6 @@ msgstr "Meillä on verkko-ongelmia, yritä uudelleen"
 msgid "We’re having network issues, try again"
 msgstr ""
 
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:98
-msgid "We’re introducing a new layer of verification on Bluesky — an easy-to-see checkmark."
-msgstr ""
-
 #: src/screens/Signup/index.tsx:137
 msgid "We’re so excited to have you join us!"
 msgstr ""
@@ -18245,7 +18265,7 @@ msgstr ""
 msgid "We're sorry, you cannot access this screen at this time."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1220
+#: src/view/com/composer/Composer.tsx:1251
 msgid "We're sorry! The post you are replying to has been deleted."
 msgstr "Pahoittelut! Julkaisu, johon olet vastaamassa, on poistettu."
 
@@ -18304,13 +18324,9 @@ msgstr ""
 msgid "Welcome back!"
 msgstr "Tervetuloa takaisin!"
 
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:136
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:145
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:132
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:142
 msgid "Welcome to the Atmosphere!"
-msgstr ""
-
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:96
-msgid "Welcome to the social internet 😀"
 msgstr ""
 
 #: src/components/dialogs/NewskieDialog/index.tsx:119
@@ -18325,8 +18341,8 @@ msgstr "Mitkä ovat kiinnostuksenkohteesi?"
 msgid "What do you want to call your Starter Pack?"
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:34
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:48
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:35
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:50
 msgid "What is the Atmosphere?"
 msgstr ""
 
@@ -18341,14 +18357,10 @@ msgstr ""
 
 #: src/features/editPost/EditPostComposer.tsx:360
 #: src/view/com/auth/SplashScreen.web.tsx:98
-#: src/view/com/composer/Composer.tsx:1725
+#: src/view/com/composer/Composer.tsx:1783
 #: src/view/com/feeds/ComposerPrompt.tsx:206
 msgid "What's up?"
 msgstr "Mitä kuuluu?"
-
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:151
-msgid "When you tap on a check, you’ll see which organizations have granted verification."
-msgstr ""
 
 #: src/features/profileLinks/components/ReportLinkDialog.tsx:101
 msgid "Which link do you want to report?"
@@ -18369,10 +18381,6 @@ msgstr "Kuka voi vastata"
 
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:433
 msgid "Who can reply and vote"
-msgstr ""
-
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:132
-msgid "Who can verify?"
 msgstr ""
 
 #: src/screens/Home/NoFeedsPinned.tsx:80
@@ -18471,7 +18479,7 @@ msgstr ""
 msgid "Would you like to save this as a draft before viewing your drafts?"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1628
+#: src/view/com/composer/Composer.tsx:1681
 msgid "Would you like to save this as a draft to edit later?"
 msgstr ""
 
@@ -18480,12 +18488,12 @@ msgstr ""
 msgid "Write a post"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1824
+#: src/view/com/composer/Composer.tsx:1882
 msgid "Write post"
 msgstr "Kirjoita julkaisu"
 
 #: src/screens/PostThread/components/ThreadComposePrompt.tsx:98
-#: src/view/com/composer/Composer.tsx:1723
+#: src/view/com/composer/Composer.tsx:1781
 msgid "Write your reply"
 msgstr "Kirjoita vastauksesi"
 
@@ -18599,7 +18607,7 @@ msgstr ""
 msgid "You are not allowed to upload videos."
 msgstr "Sinun ei ole mahdollista ladata videoita palveluun."
 
-#: src/view/com/profile/ProfileFollows.tsx:196
+#: src/view/com/profile/ProfileFollows.tsx:195
 msgid "You are not following anyone yet"
 msgstr ""
 
@@ -18649,21 +18657,17 @@ msgstr ""
 msgid "You can continue ongoing conversations regardless of which setting you choose."
 msgstr "Voit jatkaa meneillään olevia keskusteluja riippumatta valitsemastasi asetuksesta."
 
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:150
-msgid "You can now choose to be notified when specific people post. If there’s someone you want timely updates from, go to their profile and find the new bell icon near the follow button."
-msgstr ""
-
 #: src/screens/Login/index.tsx:207
 #: src/screens/Login/PasswordUpdatedForm.tsx:25
 msgid "You can now sign in with your new password."
 msgstr "Voit nyt kirjautua sisään uudella salasanallasi."
 
 #. Toast shown when the user tries to add more images but the post gallery is already at the cap
-#: src/view/com/composer/Composer.tsx:235
+#: src/view/com/composer/Composer.tsx:237
 msgid "You can only add up to {MAX_GALLERY_IMAGES, plural, other {# images}} per post"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1633
+#: src/view/com/composer/Composer.tsx:1686
 msgid "You can only save drafts up to 1000 characters."
 msgstr ""
 
@@ -18820,7 +18824,7 @@ msgstr ""
 msgid "You have temporarily reached the limit for video uploads. Please try again later."
 msgstr "Olet väliaikaisesti saavuttanut videolatausten rajoituksen. Yritä myöhemmin uudelleen."
 
-#: src/view/com/composer/Composer.tsx:1623
+#: src/view/com/composer/Composer.tsx:1676
 msgid "You have unsaved changes to this draft, would you like to save them?"
 msgstr ""
 
@@ -18874,8 +18878,16 @@ msgstr ""
 msgid "You joined Bluesky using a Starter Pack just now"
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:148
-msgid "You just interacted with content made outside the Bluesky app, without leaving Bluesky. How neat is that?"
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:209
+msgid "You just favorited a gallery made outside of Bluesky. That’s because Bluesky is just one of hundreds of apps in a network known as the Atmosphere."
+msgstr ""
+
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:186
+msgid "You just recommended an article made outside of Bluesky. That’s because Bluesky is just one of hundreds of apps in a network known as the Atmosphere."
+msgstr ""
+
+#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:232
+msgid "You just subscribed to a publication made outside of Bluesky. That’s because Bluesky is just one of hundreds of apps in a network known as the Atmosphere."
 msgstr ""
 
 #: src/components/moderation/LabelsOnMeDialog.tsx:83
@@ -19088,7 +19100,7 @@ msgstr ""
 msgid "You've reached the end of your feed! Find some more accounts to follow."
 msgstr "Olet päässyt syötteesi loppuun! Etsi lisää tilejä seurattavaksi."
 
-#: src/view/com/composer/Composer.tsx:805
+#: src/view/com/composer/Composer.tsx:812
 #: src/view/com/composer/drafts/DraftsListDialog.tsx:150
 msgid "You've reached the maximum number of drafts"
 msgstr ""
@@ -19299,10 +19311,6 @@ msgstr "Sähköpostiosoitteesi on nähtävästi virheellinen."
 msgid "Your email has not yet been verified. Please verify your email in order to enjoy all the features of Bluesky."
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:127
-msgid "Your favorite is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
-msgstr ""
-
 #: src/screens/Settings/ViewTailorSettings/FeedLikesSection.tsx:50
 #: src/screens/Settings/ViewTailorSettings/FeedLikesSection.tsx:63
 msgid "Your feeds"
@@ -19391,7 +19399,7 @@ msgstr ""
 msgid "Your post was restored"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1320
+#: src/view/com/composer/Composer.tsx:1351
 msgid "Your post was sent"
 msgstr ""
 
@@ -19403,7 +19411,7 @@ msgstr ""
 msgid "Your posts"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1317
+#: src/view/com/composer/Composer.tsx:1348
 msgid "Your posts were sent"
 msgstr ""
 
@@ -19432,15 +19440,11 @@ msgstr "Profiilisi, julkaisusi, syötteesi ja listasi eivät enää näy muille 
 msgid "Your pronouns show next to your handle on your profile."
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:124
-msgid "Your recommendation is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
-msgstr ""
-
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:91
 msgid "Your removed post has been restored"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1319
+#: src/view/com/composer/Composer.tsx:1350
 msgid "Your reply was sent"
 msgstr ""
 
@@ -19471,15 +19475,11 @@ msgstr ""
 msgid "Your selected interests help us serve you content you care about."
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:68
+#: src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx:70
 msgid "Your stuff stays yours"
 msgstr ""
 
-#: src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx:130
-msgid "Your subscription is saved to your account, not to Bluesky. Other apps can see it too, and use it to power user experiences for everyone."
-msgstr ""
-
-#: src/view/com/composer/Composer.tsx:1664
+#: src/view/com/composer/Composer.tsx:1717
 msgid "Your thread has empty posts that will be skipped. The remaining posts will be published as a thread."
 msgstr ""
 
