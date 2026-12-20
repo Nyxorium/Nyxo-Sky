@@ -11,8 +11,8 @@ export const NYXO_GATE_REGISTRY: Partial<Record<Features, GateRegistryEntry>> =
       label: 'Polls Enable',
       description: '',
     },
-    [Features.PostEditingEnable]: {
-      label: 'Post Editing Enable',
+    [Features.NativeMenusEnable]: {
+      label: 'Native Menus Enable',
       description: '',
     },
     [Features.PostViewCountsEnable]: {

@@ -152,9 +152,11 @@ import {PollButton} from '#/features/polls/PollButton'
 import {PollEditor} from '#/features/polls/PollEditor'
 import {
   hasPollContent,
+  hasPollEndPassed,
   hasVisibleText,
   isPollValid,
 } from '#/features/polls/state'
+import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import * as bsky from '#/types/bsky'
@@ -313,6 +315,11 @@ export const ComposePost = ({
   const [error, setError] = useState('')
   const {switches} = useSwitchboardPrefs()
   const includeViaField = switches.includeViaField
+  /**
+   * Counts attempts to post a poll without a question. Nonzero shows the
+   * error, and each attempt reveals it again.
+   */
+  const [pollQuestionErrorKey, setPollQuestionErrorKey] = useState(0)
 
   /**
    * Track when a draft was created so we can measure draft age in metrics.
@@ -1053,16 +1060,20 @@ export const ComposePost = ({
       !bsky.isType(chat.bsky.group.defs.joinLinkPreviewView, q.data.view),
   )
 
+  // Only a thread's first post can have a poll
+  const hasPollEnded = useHasPollEndPassed(thread.posts[0].poll?.end)
+
   const canPost =
     !missingAltError &&
     !hasUnavailableChatInvite &&
+    !hasPollEnded &&
     thread.posts.some(post => !isEmptyPost(post)) &&
     thread.posts.every(
       post =>
         isEmptyPost(post) ||
         (post.shortenedGraphemeLength <= MAX_GRAPHEME_LENGTH &&
-          (!post.poll ||
-            (hasVisibleText(post.richtext.text) && isPollValid(post.poll))) &&
+          // A missing question is reported when the user tries to post
+          (!post.poll || isPollValid(post.poll)) &&
           !(
             post.embed.media?.type === 'video' &&
             post.embed.media.video.status === 'error'
@@ -1107,8 +1118,28 @@ export const ComposePost = ({
     if (!canPost) {
       return
     }
-
     const {type: emptyType, filteredThread} = getFilteredThread()
+
+    // The poll's end time may have passed since the last render
+    if (
+      filteredThread.posts.some(
+        post => post.poll && hasPollEndPassed(post.poll.end),
+      )
+    ) {
+      return
+    }
+
+    const pollMissingQuestion = filteredThread.posts.find(
+      post => post.poll && !hasVisibleText(post.richtext.text),
+    )
+    if (pollMissingQuestion) {
+      // Make the poll's post active, so it isn't dimmed like other thread posts
+      composerDispatch({type: 'focus_post', postId: pollMissingQuestion.id})
+      // Out of the way, so the error it reveals can be seen
+      Keyboard.dismiss()
+      setPollQuestionErrorKey(key => key + 1)
+      return
+    }
 
     if (emptyType === 'non-trailing' && !skipEmptyConfirmedRef.current) {
       emptyPostsPromptControl.open()
@@ -1418,6 +1449,26 @@ export const ComposePost = ({
   }
 
   const scrollViewRef = useAnimatedRef<Animated.ScrollView>()
+
+  /** Scrolls a view in the composer to the middle of the screen. */
+  const scrollIntoView = (target: React.ComponentRef<typeof View>) => {
+    if (IS_WEB) {
+      const node = target as unknown as HTMLElement
+      node.scrollIntoView?.({behavior: 'smooth', block: 'center'})
+      return
+    }
+    const scrollView = scrollViewRef.current
+    const content = scrollView?.getInnerViewRef()
+    if (!scrollView || !content) return
+    target.measureLayout(content, (_x, y, _width, height) => {
+      scrollView.measure((_x2, _y2, _width2, viewportHeight) => {
+        scrollView.scrollTo({
+          y: Math.max(0, y + height / 2 - viewportHeight / 2),
+          animated: true,
+        })
+      })
+    })
+  }
   useEffect(() => {
     if (composerState.mutableNeedsFocusActive) {
       composerState.mutableNeedsFocusActive = false
@@ -1584,6 +1635,8 @@ export const ComposePost = ({
                   onClearVideo={clearVideo}
                   onPublish={onComposerPostPublish}
                   onError={setError}
+                  pollQuestionErrorKey={index === 0 ? pollQuestionErrorKey : 0}
+                  onPollErrorShown={scrollIntoView}
                 />
                 {IS_WEBFooterSticky && post.id === activePost.id && (
                   <View style={styles.stickyFooterWeb}>{footer}</View>
@@ -1686,6 +1739,8 @@ let ComposerPost = memo(function ComposerPost({
   onSelectVideo,
   onError,
   onPublish,
+  pollQuestionErrorKey = 0,
+  onPollErrorShown,
 }: {
   post: PostDraft
   dispatch: (action: ComposerAction) => void
@@ -1704,6 +1759,9 @@ let ComposerPost = memo(function ComposerPost({
   ) => void | Promise<void>
   onError: (error: string) => void
   onPublish: (richtext: RichText) => void
+  /** Counts attempts to post this post's poll without a question. */
+  pollQuestionErrorKey?: number
+  onPollErrorShown?: (errorView: React.ComponentRef<typeof View>) => void
 }) {
   const {currentAccount} = useSession()
   const currentDid = currentAccount!.did
@@ -1885,6 +1943,8 @@ let ComposerPost = memo(function ComposerPost({
         <PollEditor
           poll={post.poll}
           hasQuestion={hasVisibleText(richtext.text)}
+          questionErrorKey={pollQuestionErrorKey}
+          onErrorShown={onPollErrorShown}
           onAddOption={() => dispatchPost({type: 'poll_add_option'})}
           onRemoveOption={optionId =>
             dispatchPost({type: 'poll_remove_option', optionId})
@@ -1892,7 +1952,13 @@ let ComposerPost = memo(function ComposerPost({
           onChangeOption={(optionId, text) =>
             dispatchPost({type: 'poll_update_option', optionId, text})
           }
+          onReorderOptions={optionIds =>
+            dispatchPost({type: 'poll_reorder_options', optionIds})
+          }
+          onChangeEnd={end => dispatchPost({type: 'poll_set_end', end})}
+          onChangeTheme={theme => dispatchPost({type: 'poll_set_theme', theme})}
           onRemove={() => dispatchPost({type: 'poll_remove'})}
+          onFocus={() => dispatch({type: 'focus_post', postId: post.id})}
         />
       )}
     </View>
