@@ -1,11 +1,12 @@
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {View} from 'react-native'
-import * as VideoThumbnails from 'expo-video-thumbnails'
+import {type VideoThumbnail} from 'expo-video'
 import {msg, plural} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {useLingui as useLinguiNew} from '@lingui/react/macro'
 
 import * as device from '#/lib/deviceName'
+import {generateVideoThumbnail} from '#/lib/media/video/thumbnail'
 import {logger} from '#/view/com/composer/drafts/state/logger'
 import {TimeElapsed} from '#/view/com/util/TimeElapsed'
 import {atoms as a, select, useTheme} from '#/alf'
@@ -14,6 +15,7 @@ import {CirclePlus_Stroke2_Corner0_Rounded as CirclePlusIcon} from '#/components
 import {CloseQuote_Stroke2_Corner0_Rounded as CloseQuoteIcon} from '#/components/icons/CloseQuote'
 import {type Props as SVGIconProps} from '#/components/icons/common'
 import {DotGrid3x1_Stroke2_Corner0_Rounded as DotsIcon} from '#/components/icons/DotGrid'
+import {Pencil_Stroke2_Corner0_Rounded as PencilIcon} from '#/components/icons/Pencil'
 import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/Warning'
 import * as MediaPreview from '#/components/MediaPreview'
 import {Pressable} from '#/components/Pressable'
@@ -27,11 +29,14 @@ import * as storage from './state/storage'
 
 export function DraftItem({
   draft,
+  isOpen = false,
   onSelect,
   onDelete,
   onDuplicate,
 }: {
   draft: DraftSummary
+  /** Whether this draft is open in the composer. Hides the delete option. */
+  isOpen?: boolean
   onSelect: (draft: DraftSummary) => void
   onDelete: (draft: DraftSummary) => void
   onDuplicate: (draft: DraftSummary) => void
@@ -48,6 +53,7 @@ export function DraftItem({
   const mediaIsMissing =
     draft.meta.isOriginatingDevice && draft.meta.hasMissingMedia
   const hasMetadata =
+    isOpen ||
     draft.meta.replyCount > 0 ||
     mediaExistsOnOtherDevice ||
     draft.meta.hasQuotes
@@ -132,6 +138,17 @@ export function DraftItem({
 
             {hasMetadata && (
               <View style={[a.gap_xs]}>
+                {isOpen && (
+                  <DraftMetadataTag
+                    icon={PencilIcon}
+                    text={_(
+                      msg({
+                        message: `Currently editing`,
+                        comment: `Marks the draft that is open in the composer`,
+                      }),
+                    )}
+                  />
+                )}
                 {mediaExistsOnOtherDevice && (
                   <DraftMetadataTag
                     icon={WarningIcon}
@@ -201,60 +218,62 @@ export function DraftItem({
         </View>
 
         {/* Menu button */}
-        <View
-          style={[
-            a.absolute,
-            {
-              top: a.pt_md.paddingTop,
-              right: a.pr_md.paddingRight,
-            },
-          ]}>
-          <Button
-            label={_(msg`More options`)}
-            hitSlop={8}
-            onPress={e => {
-              e.stopPropagation()
-              discardPromptControl.open()
-            }}
+        {!isOpen && (
+          <View
             style={[
-              a.pointer,
-              a.rounded_full,
+              a.absolute,
               {
-                height: 20,
-                width: 20,
+                top: a.pt_md.paddingTop,
+                right: a.pr_md.paddingRight,
               },
             ]}>
-            {({pressed, hovered}) => (
-              <>
-                <View
-                  style={[
-                    a.absolute,
-                    a.rounded_full,
-                    {
-                      top: -4,
-                      bottom: -4,
-                      left: -4,
-                      right: -4,
-                      backgroundColor:
-                        pressed || hovered
-                          ? select(t.name, {
-                              light: t.atoms.bg_contrast_50.backgroundColor,
-                              dark: t.atoms.bg_contrast_100.backgroundColor,
-                              dim: t.atoms.bg_contrast_100.backgroundColor,
-                            })
-                          : 'transparent',
-                    },
-                  ]}
-                />
-                <DotsIcon
-                  width={16}
-                  fill={t.atoms.text_contrast_low.color}
-                  style={[a.z_20]}
-                />
-              </>
-            )}
-          </Button>
-        </View>
+            <Button
+              label={_(msg`More options`)}
+              hitSlop={8}
+              onPress={e => {
+                e.stopPropagation()
+                discardPromptControl.open()
+              }}
+              style={[
+                a.pointer,
+                a.rounded_full,
+                {
+                  height: 20,
+                  width: 20,
+                },
+              ]}>
+              {({pressed, hovered}) => (
+                <>
+                  <View
+                    style={[
+                      a.absolute,
+                      a.rounded_full,
+                      {
+                        top: -4,
+                        bottom: -4,
+                        left: -4,
+                        right: -4,
+                        backgroundColor:
+                          pressed || hovered
+                            ? select(t.name, {
+                                light: t.atoms.bg_contrast_50.backgroundColor,
+                                dark: t.atoms.bg_contrast_100.backgroundColor,
+                                dim: t.atoms.bg_contrast_100.backgroundColor,
+                              })
+                            : 'transparent',
+                      },
+                    ]}
+                  />
+                  <DotsIcon
+                    width={16}
+                    fill={t.atoms.text_contrast_low.color}
+                    style={[a.z_20]}
+                  />
+                </>
+              )}
+            </Button>
+          </View>
+        )}
       </View>
 
       <Prompt.Outer control={discardPromptControl} testID="confirmModal">
@@ -319,7 +338,9 @@ type LoadedImage = {
 
 function DraftMediaPreview({post}: {post: DraftPostDisplay}) {
   const [loadedImages, setLoadedImages] = useState<LoadedImage[]>([])
-  const [videoThumbnail, setVideoThumbnail] = useState<string | undefined>()
+  const [videoThumbnail, setVideoThumbnail] = useState<
+    string | VideoThumbnail | undefined
+  >()
 
   useEffect(() => {
     async function loadMedia() {
@@ -345,12 +366,9 @@ function DraftMediaPreview({post}: {post: DraftPostDisplay}) {
             setVideoThumbnail("yep, there's a video")
           } else {
             logger.debug('generating thumbnail of ', {url})
-            const thumbnail = await VideoThumbnails.getThumbnailAsync(url, {
-              time: 0,
-              quality: 0.2,
-            })
-            logger.debug('thumbnail generated', {thumbnail})
-            setVideoThumbnail(thumbnail.uri)
+            const thumbnail = await generateVideoThumbnail(url, {maxSize: 256})
+            logger.debug('thumbnail generated')
+            setVideoThumbnail(thumbnail)
           }
         } catch (e) {
           // Video doesn't exist locally

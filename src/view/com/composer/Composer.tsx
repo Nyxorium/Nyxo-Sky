@@ -67,6 +67,7 @@ import {
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {createVideoTelemetry} from '#/lib/media/video/telemetry'
 import {mimeToExt} from '#/lib/media/video/util'
+import {mergeRefs} from '#/lib/merge-refs'
 import {useCallOnce} from '#/lib/once'
 import {type NavigationProp} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
@@ -124,7 +125,8 @@ import {SubtitleDialogBtn} from '#/view/com/composer/videos/SubtitleDialog'
 import {VideoPreview} from '#/view/com/composer/videos/VideoPreview'
 import {VideoTranscodeProgress} from '#/view/com/composer/videos/VideoTranscodeProgress'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
-import {atoms as a, native, useBreakpoints, useTheme, web} from '#/alf'
+import {atoms as a, native, useAlf, useBreakpoints, useTheme, web} from '#/alf'
+import {useNativeFontScale} from '#/alf/util/dimensions'
 import {Admonition} from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as EmojiPicker from '#/components/EmojiPicker'
@@ -183,6 +185,7 @@ import {
   composerReducer,
   createComposerState,
   type EmbedDraft,
+  hasRecordEmbed,
   MAX_GALLERY_IMAGES,
   type PostAction,
   type PostDraft,
@@ -195,7 +198,14 @@ import {
   type VideoState,
 } from './state/video'
 import {videoProgressWithinPhase} from './state/videoProgress'
+import {
+  NATIVE_TEXT_INPUT_BORDER_WIDTH,
+  textInputTypography,
+  WEB_TEXT_INPUT_PADDING,
+} from './text-input/layout'
 import {type TextInputRef} from './text-input/TextInput.types'
+import {rememberPublishedTopics} from './topics/recentTopics'
+import {TopicButton} from './topics/TopicButton'
 import {getVideoMetadata} from './videos/metadata'
 import {clearThumbnailCache} from './videos/VideoTranscodeBackdrop'
 
@@ -273,6 +283,7 @@ export const ComposePost = ({
   quoteUri: initQuoteUri,
   mention: initMention,
   text: initText,
+  topic: initTopic,
   imageUris: initImageUris,
   videoUri: initVideoUri,
   openGallery,
@@ -284,6 +295,7 @@ export const ComposePost = ({
   const {currentAccount} = useSession()
   const t = useTheme()
   const ax = useAnalytics()
+  const topicsEnabled = ax.features.enabled(ax.features.TopicsEnable)
   const client = useAppviewClient()
   const chatClient = useChatClient()
   const pdsClient = usePdsClient()
@@ -385,6 +397,7 @@ export const ComposePost = ({
       initImageUris,
       initQuoteUri: initQuote?.uri ?? initQuoteUri,
       initText,
+      initTopic: topicsEnabled ? initTopic : undefined,
       initMention,
       initInteractionSettings: preferences?.postInteractionSettings,
     },
@@ -1169,6 +1182,7 @@ export const ComposePost = ({
       postUri = (
         await apilib.post(queryClient, {
           thread: filteredThread,
+          includeTopics: topicsEnabled,
           replyTo: replyTo?.uri,
           onStateChange: setPublishingStage,
           langs: currentLanguages,
@@ -1178,6 +1192,17 @@ export const ComposePost = ({
           includeViaField,
         })
       ).uris[0]
+
+      if (topicsEnabled) {
+        const values = filteredThread.posts.flatMap(post =>
+          post.topic ? [post.topic.value] : [],
+        )
+        try {
+          rememberPublishedTopics(pdsClient.assertDid, values.reverse())
+        } catch (e) {
+          logger.error('Failed to save recent post topics', {safeMessage: e})
+        }
+      }
 
       // Fire published event for every video that made it into the post.
       // The status guard upstream ensures each video.telemetry is present and
@@ -1374,6 +1399,7 @@ export const ComposePost = ({
     client,
     chatClient,
     pdsClient,
+    topicsEnabled,
     canPost,
     isPublishing,
     isSavingDraft,
@@ -1581,7 +1607,7 @@ export const ComposePost = ({
             onDiscard={handleClearComposer}
             isEmpty={isComposerEmpty}
             isDirty={composerState.isDirty}
-            isEditingDraft={!!composerState.draftId}
+            draftId={composerState.draftId}
             canSaveDraft={allPostsWithinLimit}
             hasPoll={hasPoll}
             textLength={thread.posts[0].richtext.text.length}>
@@ -1624,6 +1650,10 @@ export const ComposePost = ({
                   post={post}
                   dispatch={composerDispatch}
                   textInputRef={post.id === activePost.id ? textInputRef : null}
+                  topicsEnabled={topicsEnabled}
+                  topicDisabled={
+                    isPublishing || publishOnUpload || isSavingDraft
+                  }
                   isFirstPost={index === 0}
                   isLastPost={index === thread.posts.length - 1}
                   isPartOfThread={thread.posts.length > 1}
@@ -1728,6 +1758,8 @@ let ComposerPost = memo(function ComposerPost({
   post,
   dispatch,
   textInputRef,
+  topicsEnabled,
+  topicDisabled,
   isActive,
   isReply,
   isFirstPost,
@@ -1745,6 +1777,8 @@ let ComposerPost = memo(function ComposerPost({
   post: PostDraft
   dispatch: (action: ComposerAction) => void
   textInputRef: React.RefObject<TextInputRef | null> | null
+  topicsEnabled: boolean
+  topicDisabled: boolean
   isActive: boolean
   isReply: boolean
   isFirstPost: boolean
@@ -1765,7 +1799,10 @@ let ComposerPost = memo(function ComposerPost({
 }) {
   const {currentAccount} = useSession()
   const currentDid = currentAccount!.did
+  const inputRef = useRef<TextInputRef>(null)
   const {t: l} = useLingui()
+  const {fonts} = useAlf()
+  const nativeFontScale = useNativeFontScale()
   const {data: currentProfile} = useProfileQuery({did: currentDid})
   const richtext = post.richtext
   const isTextOnly =
@@ -1809,7 +1846,6 @@ let ComposerPost = memo(function ComposerPost({
 
   const onPhotoPasted = useCallback(
     async (uri: string) => {
-      if (post.poll) return
       if (
         uri.startsWith('data:video/') ||
         (IS_WEB && uri.startsWith('data:image/gif'))
@@ -1832,10 +1868,24 @@ let ComposerPost = memo(function ComposerPost({
         onImageAdd([res])
       }
     },
-    [post.id, post.poll, onSelectVideo, onImageAdd, l],
+    [post.id, onSelectVideo, onImageAdd, l],
   )
 
   useHideKeyboardOnBackground()
+
+  const showTopicRow = topicsEnabled && !isReply
+  const avatarSize = 42
+  const inputPadding = a.pt_xs
+  const firstLineInset = IS_WEB
+    ? WEB_TEXT_INPUT_PADDING
+    : inputPadding.paddingTop + NATIVE_TEXT_INPUT_BORDER_WIDTH
+  const lineHeight = Math.round(
+    textInputTypography.fontSize *
+      fonts.scaleMultiplier *
+      textInputTypography.lineHeight,
+  )
+  const firstLineHeight = IS_NATIVE ? lineHeight * nativeFontScale : lineHeight
+  const avatarTop = firstLineInset + (firstLineHeight - avatarSize) / 2
 
   return (
     <View
@@ -1848,16 +1898,37 @@ let ComposerPost = memo(function ComposerPost({
         !isActive && styles.inactivePost,
         isTextOnly && isLastPost && IS_NATIVE && a.flex_grow,
       ]}>
+      {showTopicRow && (
+        <View
+          style={[
+            a.pl_md,
+            isPartOfThread && a.pr_4xl,
+            {marginLeft: avatarSize},
+          ]}>
+          <TopicButton
+            did={currentDid}
+            value={post.topic?.value}
+            disabled={topicDisabled}
+            onSelect={value => {
+              dispatchPost({
+                type: 'update_topic',
+                topic: value ? {value} : undefined,
+              })
+              inputRef.current?.focus()
+            }}
+          />
+        </View>
+      )}
       <View style={[a.flex_row, IS_NATIVE && a.flex_1]}>
         <UserAvatar
           avatar={currentProfile?.avatar}
-          size={42}
+          size={avatarSize}
           type={currentProfile?.associated?.labeler ? 'labeler' : 'user'}
-          style={[a.mt_xs]}
+          style={showTopicRow ? {marginTop: avatarTop} : a.mt_xs}
         />
         <TextInput
-          ref={textInputRef}
-          style={[a.pt_xs]}
+          ref={mergeRefs([inputRef, textInputRef])}
+          style={inputPadding}
           richtext={richtext}
           placeholder={selectTextInputPlaceholder}
           autoFocus={isActive}
@@ -1901,6 +1972,7 @@ let ComposerPost = memo(function ComposerPost({
             onPress={() => {
               if (
                 post.shortenedGraphemeLength > 0 ||
+                (topicsEnabled && post.topic) ||
                 post.embed.media ||
                 post.embed.link ||
                 post.embed.quote ||
@@ -1938,6 +2010,7 @@ let ComposerPost = memo(function ComposerPost({
         dispatch={dispatchPost}
         clearVideo={() => onClearVideo(post.id)}
         isActivePost={isActive}
+        hasPoll={!!post.poll}
       />
       {post.poll && (
         <PollEditor
@@ -1980,7 +2053,7 @@ function ComposerTopBar({
   onDiscard,
   isEmpty,
   isDirty,
-  isEditingDraft,
+  draftId,
   canSaveDraft,
   hasPoll,
   textLength,
@@ -2001,7 +2074,8 @@ function ComposerTopBar({
   onDiscard: () => void
   isEmpty: boolean
   isDirty: boolean
-  isEditingDraft: boolean
+  /** ID of the draft open in the composer, if any. */
+  draftId?: string
   canSaveDraft: boolean
   hasPoll: boolean
   textLength: number
@@ -2054,7 +2128,7 @@ function ComposerTopBar({
                 onDiscard={onDiscard}
                 isEmpty={isEmpty}
                 isDirty={isDirty}
-                isEditingDraft={isEditingDraft}
+                draftId={draftId}
                 isSaving={isSavingDraft}
                 canSaveDraft={canSaveDraft}
                 hasPoll={hasPoll}
@@ -2124,12 +2198,15 @@ function ComposerEmbeds({
   clearVideo,
   canRemoveQuote,
   isActivePost,
+  hasPoll = false,
 }: {
   embed: EmbedDraft
   dispatch: (action: PostAction) => void
   clearVideo: () => void
   canRemoveQuote: boolean
   isActivePost: boolean
+  /** The poll card below brings its own top margin. */
+  hasPoll?: boolean
 }) {
   const video = embed.media?.type === 'video' ? embed.media.video : null
   return (
@@ -2160,6 +2237,7 @@ function ComposerEmbeds({
             uri={embed.link.uri}
             hasQuote={!!embed.quote}
             onRemove={() => dispatch({type: 'embed_remove_link'})}
+            style={hasPoll && a.mb_0}
           />
         </View>
       )}
@@ -2379,7 +2457,7 @@ function ComposerFooter({
     isMediaSelectionDisabled = isMaxVideos
     selectedAssetsCount = 1
   } else {
-    isMediaSelectionDisabled = !!media || hasPoll
+    isMediaSelectionDisabled = !!media
   }
 
   const onImageAdd = useAddImagesWithCap(images.length, dispatch)
@@ -2468,14 +2546,11 @@ function ComposerFooter({
                 disabled={
                   media?.type === 'images' || media?.type === 'gallery'
                     ? isMaxImages
-                    : !!media || hasPoll
+                    : !!media
                 }
                 onAdd={onImageAdd}
               />
-              <SelectGifBtn
-                onSelectGif={onSelectGif}
-                disabled={!!media || hasPoll}
-              />
+              <SelectGifBtn onSelectGif={onSelectGif} disabled={!!media} />
               {isPollsEnabled && canAddPoll && (
                 <PollButton
                   onPress={() => {
@@ -2485,12 +2560,7 @@ function ComposerFooter({
                       textInputRef.current?.focus()
                     }
                   }}
-                  disabled={
-                    hasPoll ||
-                    !!media ||
-                    !!post.embed.quote ||
-                    !!post.embed.link
-                  }
+                  disabled={hasPoll || hasRecordEmbed(post.embed)}
                 />
               )}
               {IS_WEB && gtPhone ? (

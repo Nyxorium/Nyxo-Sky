@@ -8,7 +8,7 @@
 #import <react/renderer/components/ScrollForwarderViewSpec/Props.h>
 #import <react/renderer/components/ScrollForwarderViewSpec/RCTComponentViewHelpers.h>
 
-#import <React/RCTFabricComponentsPlugins.h>
+#import "RCTFabricComponentsPlugins.h"
 
 using namespace facebook::react;
 

@@ -38,7 +38,7 @@ import {NavSignupCard} from '#/view/shell/NavSignupCard'
 import {atoms as a, useTheme, web} from '#/alf'
 import {BetaTag} from '#/components/BetaTag'
 import {Button} from '#/components/Button'
-import {useDialogControl} from '#/components/Dialog'
+import {type DialogControlProps} from '#/components/Dialog'
 import {Divider} from '#/components/Divider'
 import {ArrowShareRight_Stroke2_Corner2_Rounded as ArrowShareRightIcon} from '#/components/icons/Arrow'
 import {
@@ -77,8 +77,7 @@ import {OTAChannelNotice} from '#/components/OTAChannelNotice'
 import {ProfileBadges} from '#/components/ProfileBadges'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_NATIVE, IS_WEB} from '#/env'
-import {InviteFriendsDialog} from '#/features/inviteFriends'
+import {IS_WEB} from '#/env'
 import {useActorStatus} from '#/features/liveNow'
 
 const iconWidth = 26
@@ -213,7 +212,15 @@ let DrawerProfileCard = ({
 DrawerProfileCard = memo(DrawerProfileCard)
 export {DrawerProfileCard}
 
-let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
+let DrawerContent = ({
+  inviteFriendsControl,
+}: {
+  /**
+   * Owned by the caller so the dialog can outlive the drawer. Omit to hide the
+   * share button.
+   */
+  inviteFriendsControl?: DialogControlProps
+}): React.ReactNode => {
   const t = useTheme()
   const insets = useSafeAreaInsets()
   const setDrawerOpen = useSetDrawerOpen()
@@ -230,7 +237,6 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
     isAtMessages,
   } = useNavigationTabState()
   const {hasSession, currentAccount} = useSession()
-  const inviteFriendsControl = useDialogControl()
   const isAtmosphereEnabled = ax.features.enabled(
     ax.features.AtmosphereScreenEnable,
   )
@@ -380,7 +386,7 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
               account={currentAccount}
               onPressProfile={onPressDrawerHeaderProfile}
               onPressShare={
-                IS_NATIVE
+                inviteFriendsControl
                   ? () => {
                       ax.metric('invite:dialog:open', {logContext: 'Drawer'})
                       setDrawerOpen(false)
@@ -440,8 +446,6 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
           <ExtraLinks />
         </View>
       </ScrollView>
-
-      <InviteFriendsDialog control={inviteFriendsControl} />
     </View>
   )
 }

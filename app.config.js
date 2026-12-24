@@ -53,13 +53,6 @@ module.exports = function (_config) {
    */
   const SHARE_PLATFORM_QUERIES = getNativeQueries()
 
-  const IOS_ICON_FILE =
-    PLATFORM === 'web' // web build doesn't like .icon files
-      ? './assets/app-icons/ios_icon_default_next.png'
-      : IS_TESTFLIGHT
-        ? './assets/app-icons/ios_icon_testflight.icon'
-        : './assets/app-icons/ios_icon_default.icon'
-
   return {
     expo: {
       version: VERSION,
@@ -73,6 +66,12 @@ module.exports = function (_config) {
       userInterfaceStyle: 'automatic',
       primaryColor: '#006AFF',
       ios: {
+        /*
+         * SDK 59 prebuilds iOS with Swift Package Manager by default. Several
+         * of our native deps (e.g. react-native-mmkv, react-native-webview)
+         * can't be built with it yet - see APP-4320.
+         */
+        useCocoaPods: true,
         supportsTablet: true,
         bundleIdentifier: 'xyz.blueskyweb.app',
         appleTeamId: process.env.EXPO_APPLE_TEAM_ID,
@@ -456,6 +455,7 @@ module.exports = function (_config) {
         './plugins/withAndroidStylesAccentColorPlugin.js',
         './plugins/withAndroidNoJitpackPlugin.js',
         './plugins/withAndroidPreparedTextLayoutPlugin.js',
+        './plugins/withAndroidEarlyReactHostStartPlugin.js',
         './plugins/withAndroidComposeVersion.js',
         './plugins/withIOSWindowingControlStyle.js',
         './plugins/shareExtension/withShareExtensions.js',

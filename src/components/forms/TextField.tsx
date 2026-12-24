@@ -249,7 +249,7 @@ export function createInput(Component: typeof TextInput) {
 
     const refs = mergeRefs([ctx.inputRef, inputRef!].filter(Boolean))
 
-    const flattened: MutableTextStyle = {
+    const flattened = {
       ...flatten([
         a.relative,
         a.z_20,
@@ -278,7 +278,7 @@ export function createInput(Component: typeof TextInput) {
         }),
         style,
       ]),
-    }
+    } as MutableTextStyle
 
     applyFonts(flattened, fonts.family)
 

@@ -54,8 +54,9 @@ export function PostRepliedTo({
   return (
     <View style={[a.flex_row, a.align_center, a.pb_xs, a.gap_xs]}>
       <ArrowCornerDownRightIcon
+        aria-hidden
         size="xs"
-        style={[t.atoms.text_contrast_medium, {top: -1}]}
+        style={[a.flex_shrink_0, t.atoms.text_contrast_medium, {top: -1}]}
       />
       <Text style={[a.flex_1, textStyle]} numberOfLines={1}>
         {label}

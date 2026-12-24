@@ -6,7 +6,7 @@ import {useTheme} from '#/alf'
 import {CloseQuote_Stroke2_Corner1_Rounded as QuoteIcon} from '#/components/icons/CloseQuote'
 import {Heart2_Filled_Stroke2_Corner0_Rounded as HeartIcon} from '#/components/icons/Heart2'
 import {Repost_Stroke2_Corner2_Rounded as RepostIcon} from '#/components/icons/Repost'
-import * as Menu from '#/components/Menu'
+import * as InlineMenu from '#/components/InlineMenu'
 import {useFormatPostStatCount} from '#/components/PostControls/util'
 import {
   PostControlButton,
@@ -47,8 +47,8 @@ export function RepostButtonMenu({
 
   return hasSession ? (
     <EventStopper onKeyDown={false}>
-      <Menu.Root>
-        <Menu.Trigger label={l`Repost or quote post`}>
+      <InlineMenu.Root>
+        <InlineMenu.Trigger label={l`Repost or quote post`}>
           {({props}) => (
             <PostControlButton
               testID="repostBtn"
@@ -77,48 +77,44 @@ export function RepostButtonMenu({
               )}
             </PostControlButton>
           )}
-        </Menu.Trigger>
-        <Menu.Outer style={{minWidth: 170}}>
-          <Menu.Group>
-            {!isReposted && !isLiked && showLikeAndRepost && (
-              <Menu.Item
-                label={l`Like & Repost`}
-                testID="repostDropdownLikeAndRepostBtn"
-                onPress={onLikeAndRepost}>
-                <Menu.ItemText>{l`Like & Repost`}</Menu.ItemText>
-                <Menu.ItemIcon icon={HeartIcon} position="right" />
-              </Menu.Item>
-            )}
-            <Menu.Item
-              label={
-                isReposted
-                  ? l`Undo repost`
-                  : l({message: `Repost`, context: 'action'})
-              }
-              testID="repostDropdownRepostBtn"
-              onPress={onRepost}>
-              <Menu.ItemText>
-                {isReposted
-                  ? l`Undo repost`
-                  : l({message: `Repost`, context: 'action'})}
-              </Menu.ItemText>
-              <Menu.ItemIcon icon={RepostIcon} position="right" />
-            </Menu.Item>
-            <Menu.Item
-              disabled={embeddingDisabled}
-              label={
-                embeddingDisabled ? l`Quote posts disabled` : l`Quote post`
-              }
-              testID="repostDropdownQuoteBtn"
-              onPress={onQuote}>
-              <Menu.ItemText>
-                {embeddingDisabled ? l`Quote posts disabled` : l`Quote post`}
-              </Menu.ItemText>
-              <Menu.ItemIcon icon={QuoteIcon} position="right" />
-            </Menu.Item>
-          </Menu.Group>
-        </Menu.Outer>
-      </Menu.Root>
+        </InlineMenu.Trigger>
+        <InlineMenu.Outer style={{minWidth: 170}}>
+          {!isReposted && !isLiked && showLikeAndRepost && (
+            <InlineMenu.Item
+              label={l`Like & Repost`}
+              testID="repostDropdownLikeAndRepostBtn"
+              onPress={onLikeAndRepost}>
+              <InlineMenu.ItemText>{l`Like & Repost`}</InlineMenu.ItemText>
+              <InlineMenu.ItemIcon icon={HeartIcon} />
+            </InlineMenu.Item>
+          )}
+          <InlineMenu.Item
+            label={
+              isReposted
+                ? l`Undo repost`
+                : l({message: `Repost`, context: 'action'})
+            }
+            testID="repostDropdownRepostBtn"
+            onPress={onRepost}>
+            <InlineMenu.ItemText>
+              {isReposted
+                ? l`Undo repost`
+                : l({message: `Repost`, context: 'action'})}
+            </InlineMenu.ItemText>
+            <InlineMenu.ItemIcon icon={RepostIcon} />
+          </InlineMenu.Item>
+          <InlineMenu.Item
+            disabled={embeddingDisabled}
+            label={embeddingDisabled ? l`Quote posts disabled` : l`Quote post`}
+            testID="repostDropdownQuoteBtn"
+            onPress={onQuote}>
+            <InlineMenu.ItemText>
+              {embeddingDisabled ? l`Quote posts disabled` : l`Quote post`}
+            </InlineMenu.ItemText>
+            <InlineMenu.ItemIcon icon={QuoteIcon} />
+          </InlineMenu.Item>
+        </InlineMenu.Outer>
+      </InlineMenu.Root>
     </EventStopper>
   ) : (
     <PostControlButton

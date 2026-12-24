@@ -26,6 +26,10 @@ msgstr ""
 msgid " to create your account, then sign in here."
 msgstr ""
 
+#: src/screens/PostThread/components/PostTopicCard.tsx:77
+msgid "· {countLabel}"
+msgstr ""
+
 #: src/components/PostEditedIndicator.tsx:101
 msgctxt "Indicates a post has been edited"
 msgid "· Edited"
@@ -58,7 +62,7 @@ msgstr ""
 #. Prefilled subject line when sharing a list to email or Reddit
 #. placeholder {0}: list.name
 #. placeholder {1}: list.creator.handle
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:391
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:362
 msgid "“{0}” list by @{1} on Bluesky"
 msgstr ""
 
@@ -255,7 +259,7 @@ msgstr "{0, plural, one {# 秒} other {# 秒}}"
 #. placeholder {0}: numUnreadNotifications ?? 0
 #: src/view/shell/bottom-bar/BottomBar.tsx:255
 #: src/view/shell/bottom-bar/BottomBar.tsx:287
-#: src/view/shell/Drawer.tsx:560
+#: src/view/shell/Drawer.tsx:565
 msgid "{0, plural, one {# unread item} other {# unread items}}"
 msgstr "{0, plural, one {# 則未讀} other {# 則未讀}}"
 
@@ -272,18 +276,18 @@ msgid "{0, plural, one {#mo} other {#mo}}"
 msgstr "{0, plural, one {# 個月前} other {# 個月前}}"
 
 #. placeholder {0}: draft.meta.replyCount
-#: src/view/com/composer/drafts/DraftItem.tsx:166
+#: src/view/com/composer/drafts/DraftItem.tsx:183
 msgid "{0, plural, one {1 more post} other {# more posts}}"
 msgstr "{0, plural, other {還有 # 則貼文}}"
 
 #. placeholder {0}: profile.followersCount || 0
-#: src/components/ProfileHoverCard/index.web.tsx:478
+#: src/components/ProfileHoverCard/index.web.tsx:477
 #: src/screens/Profile/Header/Metrics.tsx:31
 msgid "{0, plural, one {follower} other {followers}}"
 msgstr "{0, plural, one {個跟隨者} other {個跟隨者}}"
 
 #. placeholder {0}: profile.followsCount || 0
-#: src/components/ProfileHoverCard/index.web.tsx:482
+#: src/components/ProfileHoverCard/index.web.tsx:481
 #: src/screens/Profile/Header/Metrics.tsx:35
 msgid "{0, plural, one {following} other {following}}"
 msgstr "{0, plural, one {個跟隨中} other {個跟隨中}}"
@@ -310,7 +314,7 @@ msgstr ""
 
 #. Number of users (always at least 25) who have joined Bluesky using a specific Starter Pack
 #. placeholder {0}: starterPack.joinedAllTimeCount || 0
-#: src/screens/StarterPack/StarterPackScreen.tsx:526
+#: src/screens/StarterPack/StarterPackScreen.tsx:530
 msgid "{0, plural, other {# people have}} joined Bluesky via this Starter Pack!"
 msgstr "{0, plural, other {# 個人}}透過此新手包加入了 Bluesky！"
 
@@ -568,8 +572,8 @@ msgstr "{0}/{imageCount}"
 #. placeholder {0}: i18n.number(UNREAD_NOTIFICATION_CAP - 1)
 #: src/screens/Messages/components/InboxRequests.tsx:55
 #: src/screens/Settings/components/SettingsList.tsx:328
-#: src/view/shell/desktop/LeftNav.tsx:698
-#: src/view/shell/Drawer.tsx:692
+#: src/view/shell/desktop/LeftNav.tsx:697
+#: src/view/shell/Drawer.tsx:697
 msgid "{0}+"
 msgstr "{0}+"
 
@@ -703,6 +707,14 @@ msgstr "{count, plural, =0 {尚無加入申請} other {# 個加入申請}}"
 msgid "{count, plural, one {{0} subscriber} other {{1} subscribers}}"
 msgstr ""
 
+#: src/view/com/composer/topics/TopicButton.tsx:202
+msgid "{count, plural, one {{formatted} post} other {{formatted} posts}}"
+msgstr ""
+
+#: src/view/com/composer/topics/TopicButton.tsx:198
+msgid "{count, plural, one {{formatted} recent post} other {{formatted} recent posts}}"
+msgstr ""
+
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:58
 msgid "{count, plural, one {# account} other {# accounts}}"
 msgstr ""
@@ -740,11 +752,16 @@ msgstr ""
 msgid "{count, plural, one {# new join request} other {# new join requests}}"
 msgstr "{count, plural, other {# 個加入申請}}"
 
+#. placeholder {0}: formatCount(i18n, count)
+#: src/screens/PostThread/components/PostTopicCard.tsx:27
+msgid "{count, plural, one {# post} other {{0} posts}}"
+msgstr ""
+
 #: src/screens/Messages/components/InboxRequests.tsx:34
 msgid "{count, plural, one {# request} other {# requests}}"
 msgstr "{count, plural, other {# 個邀請}}"
 
-#: src/view/shell/desktop/LeftNav.tsx:546
+#: src/view/shell/desktop/LeftNav.tsx:545
 msgid "{count, plural, one {# unread item} other {# unread items}}"
 msgstr "{count, plural, one {# 則未讀} other {# 則未讀}}"
 
@@ -802,11 +819,11 @@ msgstr "{estimatedTimeMins, plural, one {分} other {分}}"
 msgid "{feedCount, plural, one {# feed} other {# feeds}}"
 msgstr ""
 
-#: src/screens/Search/components/SearchHistory.tsx:209
+#: src/screens/Search/components/SearchHistory.tsx:149
 msgid "{filterCount, plural, one {+# filter} other {+# filters}}"
 msgstr "{filterCount, plural, other {+# 個篩選條件}}"
 
-#: src/components/ProfileHoverCard/index.web.tsx:600
+#: src/components/ProfileHoverCard/index.web.tsx:599
 msgid "{following} following"
 msgstr "{following} 個跟隨中"
 
@@ -892,8 +909,12 @@ msgstr ""
 msgid "{label}"
 msgstr ""
 
-#: src/view/shell/desktop/LeftNav.tsx:454
-#: src/view/shell/Drawer.tsx:730
+#: src/screens/Search/components/SearchRows.tsx:259
+msgid "{label}, {posts}"
+msgstr ""
+
+#: src/view/shell/desktop/LeftNav.tsx:453
+#: src/view/shell/Drawer.tsx:735
 msgid "{label}, Beta"
 msgstr ""
 
@@ -1105,6 +1126,10 @@ msgstr ""
 msgid "{policyLabel} – {duration}, now expired"
 msgstr ""
 
+#: src/components/Autocomplete/AutocompleteItemTopic.tsx:64
+msgid "{postCount, plural, one {# post} other {{count} posts}}"
+msgstr ""
+
 #: src/components/dialogs/NewskieDialog/utils.ts:49
 msgid "{profileName} joined Bluesky {timeAgoString} ago"
 msgstr "「{profileName}」在 {timeAgoString}前加入了 Bluesky"
@@ -1128,7 +1153,16 @@ msgstr "{profileName} 剛剛使用新手包加入了 Bluesky"
 msgid "{rank}."
 msgstr "{rank}."
 
-#: src/features/polls/PollEditor.tsx:475
+#. placeholder {0}: formatCount(i18n, recentCount)
+#: src/screens/TopicFeed.tsx:155
+msgid "{recentCount, plural, one {# recent post} other {{0} recent posts}}"
+msgstr ""
+
+#: src/screens/Search/components/SearchRows.tsx:247
+msgid "{recentCount, plural, one {# recent post} other {{count} recent posts}}"
+msgstr ""
+
+#: src/features/polls/PollEditor.tsx:479
 msgid "{remaining, plural, one {# character left} other {# characters left}}"
 msgstr ""
 
@@ -1183,13 +1217,26 @@ msgstr ""
 msgid "{title}. {description}"
 msgstr ""
 
+#: src/screens/TopicFeed.tsx:97
+msgid "{topic} is trending, which means lots of people are posting about it right now. This feed brings those posts together, and anything you post here is added to the topic. Trending topics change throughout the day."
+msgstr ""
+
+#: src/screens/Search/components/SearchRows.tsx:251
+msgid "{total, plural, one {# post} other {{count} posts}}"
+msgstr ""
+
+#. placeholder {0}: formatCount(i18n, totalCount)
+#: src/screens/TopicFeed.tsx:162
+msgid "{totalCount, plural, one {# post} other {{0} posts}}"
+msgstr ""
+
 #. Names a few articles, publications or galleries in a list, then counts the others, e.g. “Lab Notes, The Tropopause and 4 more”.
 #: src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx:109
 msgid "{unnamed, plural, one {{list} and # more} other {{list} and # more}}"
 msgstr ""
 
 #: src/screens/Settings/Settings.tsx:210
-#: src/view/shell/Drawer.tsx:707
+#: src/view/shell/Drawer.tsx:712
 msgid "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 msgstr ""
 
@@ -1208,6 +1255,10 @@ msgstr "{userName} 的驗證"
 
 #: src/screens/Moderation/index.tsx:522
 msgid "{userSubscribedLabelersCount} subscribed · {totalLabelersCount} total"
+msgstr ""
+
+#: src/view/com/composer/topics/TopicButton.tsx:408
+msgid "{value}, {detail}"
 msgstr ""
 
 #. Prefilled subject line when sharing a profile to email or Reddit
@@ -1360,13 +1411,13 @@ msgstr "<0>{0}、</0><1>{1}</1> 和{2, plural, other {其他 # 人}}已包含在
 
 #. placeholder {0}: formatCount(i18n, profile?.followersCount ?? 0)
 #. placeholder {1}: profile?.followersCount || 0
-#: src/view/shell/Drawer.tsx:183
+#: src/view/shell/Drawer.tsx:182
 msgid "<0>{0}</0> {1, plural, one {follower} other {followers}}"
 msgstr "<0>{0}</0> {1, plural, one {個跟隨者} other {個跟隨者}}"
 
 #. placeholder {0}: formatCount(i18n, profile?.followsCount ?? 0)
 #. placeholder {1}: profile?.followsCount || 0
-#: src/view/shell/Drawer.tsx:197
+#: src/view/shell/Drawer.tsx:196
 msgid "<0>{0}</0> {1, plural, one {following} other {following}}"
 msgstr "<0>{0}</0> {1, plural, one {個跟隨中} other {個跟隨中}}"
 
@@ -1428,6 +1479,10 @@ msgstr "<0>登入</0><1>或</1><2>建立帳號</2><3></3><4>即可在 Bluesky �
 msgid "<0>Tap here to update your approximate location via GPS.</0>"
 msgstr ""
 
+#: src/screens/Search/components/SearchRows.tsx:264
+msgid "<0>Trending</0> · {posts}"
+msgstr ""
+
 #. placeholder {0}: getName(items[1] /* [0] is self, skip it */)
 #: src/screens/StarterPack/Wizard/index.tsx:499
 msgid "<0>You</0> and<1> </1><2>{0} </2>are included in your Starter Pack"
@@ -1444,7 +1499,7 @@ msgstr "⚠無效的帳號代碼"
 msgid "24 hours"
 msgstr "24 小時"
 
-#: src/screens/Login/LoginForm.tsx:422
+#: src/screens/Login/LoginForm.tsx:426
 msgid "2FA Confirmation"
 msgstr "雙重驗證"
 
@@ -1551,15 +1606,27 @@ msgstr "選擇的部分對象沒有被傳送者跟隨。"
 msgid "A small kawaii scene with no ratio on record"
 msgstr ""
 
-#: src/Navigation.tsx:654
+#: src/features/composer/messages.ts:61
+msgid "A video caption could not be uploaded."
+msgstr ""
+
+#: src/Navigation.tsx:660
 #: src/screens/Settings/AboutSettings.tsx:93
 #: src/screens/Settings/Settings.tsx:296
 #: src/screens/Settings/Settings.tsx:299
 msgid "About"
 msgstr "關於"
 
+#: src/screens/TopicFeed.tsx:130
+msgid "About {topic}"
+msgstr ""
+
 #: src/screens/Atmosphere/index.tsx:139
 msgid "About the Atmosphere"
+msgstr ""
+
+#: src/screens/TopicFeed.tsx:130
+msgid "About trending topic {topic}"
 msgstr ""
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:98
@@ -1604,11 +1671,11 @@ msgstr "已送出申請！請靜待擁有者確認以加入群組。"
 msgid "Accessibility"
 msgstr "無障礙"
 
-#: src/Navigation.tsx:481
+#: src/Navigation.tsx:487
 msgid "Accessibility Settings"
 msgstr "無障礙設定"
 
-#: src/Navigation.tsx:569
+#: src/Navigation.tsx:575
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:22
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx:74
@@ -1624,7 +1691,7 @@ msgstr ""
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:435
 #: src/screens/Messages/components/RequestButtons.tsx:104
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:122
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:136
 #: src/view/com/profile/ProfileMenu.tsx:242
 msgctxt "toast"
 msgid "Account blocked"
@@ -1671,11 +1738,11 @@ msgstr "已靜音該帳號"
 msgid "Account Muted by List"
 msgstr "帳號已被列表靜音"
 
-#: src/screens/Settings/Settings.tsx:680
+#: src/screens/Settings/Settings.tsx:691
 msgid "Account options"
 msgstr "帳號設定"
 
-#: src/screens/Settings/Settings.tsx:715
+#: src/screens/Settings/Settings.tsx:723
 msgid "Account removed from quick access"
 msgstr "成功從快速存取中移除帳號"
 
@@ -1711,7 +1778,7 @@ msgstr ""
 msgid "Account unavailable"
 msgstr ""
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:109
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:123
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:90
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:324
 #: src/view/com/profile/ProfileMenu.tsx:229
@@ -1755,7 +1822,7 @@ msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr ""
 
 #: src/lib/notifications/channels.ts:57
-#: src/Navigation.tsx:218
+#: src/Navigation.tsx:219
 #: src/screens/Atmosphere/ActivityList/index.tsx:53
 #: src/screens/Atmosphere/index.tsx:64
 msgid "Activity"
@@ -1767,7 +1834,7 @@ msgstr ""
 msgid "Activity from others"
 msgstr "來自其他人的動態"
 
-#: src/Navigation.tsx:630
+#: src/Navigation.tsx:636
 msgid "Activity notifications"
 msgstr "動態通知"
 
@@ -1786,8 +1853,8 @@ msgstr "新增"
 msgid "Add {displayName} to Starter Pack"
 msgstr "新增 {displayName} 至新手包"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:126
-#: src/view/com/composer/labels/LabelsBtn.tsx:131
+#: src/view/com/composer/labels/LabelsBtn.tsx:129
+#: src/view/com/composer/labels/LabelsBtn.tsx:134
 msgid "Add a content warning"
 msgstr "新增內容警告"
 
@@ -1797,14 +1864,19 @@ msgstr "新增內容警告"
 msgid "Add a link"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:211
-#: src/features/polls/PollEditor.tsx:231
+#: src/features/polls/PollEditor.tsx:215
+#: src/features/polls/PollEditor.tsx:235
 msgid "Add a question to your poll."
 msgstr ""
 
 #: src/features/liveNow/components/GoLiveDialog.tsx:139
 msgid "Add a temporary live status to your profile. When someone clicks on your avatar, they’ll see information about your live event."
 msgstr "在您的個人檔案新增一個暫時的直播狀態。當有人點開您的大頭貼照時，他們就會看到有關您直播活動的資訊。"
+
+#: src/view/com/composer/topics/TopicButton.tsx:210
+#: src/view/com/composer/topics/TopicButton.tsx:222
+msgid "Add a topic"
+msgstr ""
 
 #: src/screens/ProfileList/AboutSection.tsx:64
 #: src/screens/ProfileList/AboutSection.tsx:82
@@ -1831,18 +1903,18 @@ msgstr "新增替代文字"
 msgid "Add alt text (optional)"
 msgstr "新增替代文字（選填）"
 
-#: src/screens/Settings/Settings.tsx:618
-#: src/screens/Settings/Settings.tsx:621
-#: src/view/shell/desktop/LeftNav.tsx:388
-#: src/view/shell/desktop/LeftNav.tsx:391
+#: src/screens/Settings/Settings.tsx:624
+#: src/screens/Settings/Settings.tsx:627
+#: src/view/shell/desktop/LeftNav.tsx:387
+#: src/view/shell/desktop/LeftNav.tsx:390
 msgid "Add another account"
 msgstr "新增其他帳號"
 
-#: src/view/com/composer/Composer.tsx:1782
+#: src/view/com/composer/Composer.tsx:1819
 msgid "Add another post"
 msgstr "加入另一則貼文"
 
-#: src/view/com/composer/Composer.tsx:2521
+#: src/view/com/composer/Composer.tsx:2591
 msgid "Add another post to thread"
 msgstr "新增另一則貼文至討論串"
 
@@ -1880,7 +1952,7 @@ msgstr "新增篩選條件"
 msgid "Add group chat members"
 msgstr "加入群組對話成員"
 
-#: src/view/com/feeds/ComposerPrompt.tsx:237
+#: src/components/ComposerPromptMediaActions.tsx:160
 msgid "Add image"
 msgstr "新增圖片"
 
@@ -1891,7 +1963,7 @@ msgid "Add link"
 msgstr ""
 
 #. Accessibility label for button in composer to add images, a video, or a GIF to a post
-#: src/view/com/composer/SelectMediaButton.tsx:520
+#: src/view/com/composer/SelectMediaButton.tsx:523
 msgid "Add media to post"
 msgstr "加入媒體到貼文"
 
@@ -1923,7 +1995,7 @@ msgstr "新增靜音字詞和標籤"
 msgid "Add NSFW labels to this account"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:354
+#: src/features/polls/PollEditor.tsx:358
 msgid "Add option"
 msgstr ""
 
@@ -1947,7 +2019,7 @@ msgstr ""
 msgid "Add poll"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:337
+#: src/features/polls/PollEditor.tsx:341
 msgid "Add poll option"
 msgstr ""
 
@@ -2017,6 +2089,11 @@ msgstr ""
 msgid "Add to Starter Packs"
 msgstr "新增至新手包"
 
+#: src/view/com/composer/topics/TopicButton.tsx:53
+#: src/view/com/composer/topics/TopicButton.tsx:130
+msgid "Add topic"
+msgstr ""
+
 #: src/components/dialogs/lists/ListAddRemoveUsersDialog.tsx:179
 msgid "Add user to list"
 msgstr "將使用者新增至列表"
@@ -2070,11 +2147,11 @@ msgid "Adds a poll below your post text"
 msgstr ""
 
 #: src/screens/Messages/ConversationSettings/Member.tsx:94
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:157
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:172
 msgid "Admin"
 msgstr "管理員"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:187
+#: src/view/com/composer/labels/LabelsBtn.tsx:190
 msgid "Adult"
 msgstr "色情"
 
@@ -2083,7 +2160,7 @@ msgid "Adult content"
 msgstr "成人內容"
 
 #: src/lib/moderation/useGlobalLabelStrings.ts:29
-#: src/view/com/composer/labels/LabelsBtn.tsx:152
+#: src/view/com/composer/labels/LabelsBtn.tsx:155
 msgid "Adult Content"
 msgstr "成人內容"
 
@@ -2095,8 +2172,8 @@ msgstr "成人內容只能透過網頁版 (<0>bsky.app</0>) 啟用。"
 msgid "Adult content is disabled."
 msgstr "已停用成人內容。"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:155
-#: src/view/com/composer/labels/LabelsBtn.tsx:214
+#: src/view/com/composer/labels/LabelsBtn.tsx:158
+#: src/view/com/composer/labels/LabelsBtn.tsx:217
 msgid "Adult Content labels"
 msgstr "成人內容標記"
 
@@ -2157,7 +2234,7 @@ msgid "All {0}"
 msgstr "全部 {0} 個"
 
 #: src/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard.tsx:117
-#: src/screens/StarterPack/StarterPackScreen.tsx:427
+#: src/screens/StarterPack/StarterPackScreen.tsx:431
 msgid "All accounts have been followed!"
 msgstr "成功跟隨所有帳號！"
 
@@ -2181,8 +2258,8 @@ msgstr "包含下列所有文字"
 msgid "All the feeds you've saved, right in one place."
 msgstr "以下是您儲存的動態源。"
 
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:147
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:154
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:146
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:153
 msgid "Allow access to your direct messages"
 msgstr "允許存取您的私人訊息"
 
@@ -2358,8 +2435,8 @@ msgstr "儲存 QR Code 時發生錯誤！"
 
 #: src/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard.tsx:73
 #: src/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard.tsx:101
-#: src/screens/StarterPack/StarterPackScreen.tsx:384
-#: src/screens/StarterPack/StarterPackScreen.tsx:412
+#: src/screens/StarterPack/StarterPackScreen.tsx:388
+#: src/screens/StarterPack/StarterPackScreen.tsx:416
 msgid "An error occurred while trying to follow all"
 msgstr "跟隨所有帳號時發生錯誤"
 
@@ -2427,6 +2504,10 @@ msgstr ""
 msgid "an unknown labeler"
 msgstr "未知的標記服務"
 
+#: src/features/composer/messages.ts:56
+msgid "An upload failed. Please check your internet connection and try again."
+msgstr ""
+
 #: src/components/WhoCanReply.tsx:396
 msgid "and"
 msgstr "和"
@@ -2493,7 +2574,7 @@ msgstr "跟隨我的人"
 msgid "Anyone who has it will no longer be able to join or request to join. You can always create a new one."
 msgstr "任何人都無法再透過此連結加入群組，但您可以隨時建立新的邀請連結。"
 
-#: src/Navigation.tsx:662
+#: src/Navigation.tsx:668
 #: src/screens/Settings/AppIconSettings/index.tsx:65
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:19
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:24
@@ -2531,7 +2612,7 @@ msgstr "密碼名稱必須至少包含 4 個字元"
 msgid "App passwords"
 msgstr "應用程式專用密碼"
 
-#: src/Navigation.tsx:449
+#: src/Navigation.tsx:455
 #: src/screens/Settings/AppPasswords.tsx:52
 msgid "App Passwords"
 msgstr "應用程式專用密碼"
@@ -2545,7 +2626,7 @@ msgstr ""
 msgid "App Server"
 msgstr ""
 
-#: src/Navigation.tsx:561
+#: src/Navigation.tsx:567
 #: src/screens/Settings/AppearanceSettings.tsx:86
 #: src/screens/Settings/AppearanceSettings.tsx:89
 #: src/screens/Settings/AppThemeSettings.tsx:40
@@ -2639,7 +2720,7 @@ msgstr "申訴此標記"
 msgid "Appeal under review"
 msgstr ""
 
-#: src/Navigation.tsx:553
+#: src/Navigation.tsx:559
 #: src/screens/Settings/AppearanceSettings.tsx:77
 #: src/screens/Settings/Settings.tsx:260
 #: src/screens/Settings/Settings.tsx:263
@@ -2655,8 +2736,8 @@ msgstr "套用"
 msgid "Apply default recommended feeds"
 msgstr "使用預設推薦的動態源"
 
-#: src/screens/Settings/Settings.tsx:549
-#: src/screens/Settings/Settings.tsx:551
+#: src/screens/Settings/Settings.tsx:555
+#: src/screens/Settings/Settings.tsx:557
 msgid "Apply Pull Request"
 msgstr "套用拉取請求 (Pull Request)"
 
@@ -2669,12 +2750,12 @@ msgid "Apps"
 msgstr ""
 
 #. placeholder {0}: niceDate(i18n, createdAt, 'medium')
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:753
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:795
 msgid "Archived from {0}"
 msgstr "封存於 {0}"
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:724
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:762
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:766
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:804
 msgid "Archived post"
 msgstr "已封存的貼文"
 
@@ -2709,7 +2790,7 @@ msgstr "您確定要刪除此應用程式專用密碼「{0}」嗎？"
 msgid "Are you sure you want to delete this message? The message will be deleted for you, but not for the other participants."
 msgstr "您確定要刪除這則訊息嗎？此訊息只會從您的紀錄中消失，不會對其他成員刪除。"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:748
+#: src/screens/StarterPack/StarterPackScreen.tsx:744
 msgid "Are you sure you want to delete this Starter Pack?"
 msgstr "您確定要刪除這個新手包嗎？"
 
@@ -2740,7 +2821,7 @@ msgstr "您確定要將此從您的動態源中移除嗎？"
 msgid "Are you sure you want to rescind your request to join {0}?"
 msgstr "您確定要撤回加入 {0} 的申請嗎？"
 
-#: src/view/com/composer/Composer.tsx:1922
+#: src/view/com/composer/Composer.tsx:1994
 msgid "Are you sure you'd like to discard this post?"
 msgstr "您確定要放棄發布這則貼文嗎？"
 
@@ -2778,7 +2859,7 @@ msgstr ""
 msgid "Article: {0}"
 msgstr ""
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:200
+#: src/view/com/composer/labels/LabelsBtn.tsx:203
 msgid "Artistic or non-erotic nudity."
 msgstr "帶有藝術性或非色情的裸體。"
 
@@ -2788,7 +2869,7 @@ msgid "As image"
 msgstr ""
 
 #. Post composer placeholder when a poll is attached
-#: src/view/com/composer/Composer.tsx:1775
+#: src/view/com/composer/Composer.tsx:1812
 msgid "Ask a question…"
 msgstr ""
 
@@ -2815,10 +2896,10 @@ msgstr "至少 8 個字元"
 msgid "AT Protocol FAQ"
 msgstr "AT 協議 (AT Protocol) 常見問題"
 
-#: src/Navigation.tsx:213
+#: src/Navigation.tsx:214
 #: src/screens/Atmosphere/index.tsx:89
-#: src/view/shell/desktop/LeftNav.tsx:774
-#: src/view/shell/Drawer.tsx:585
+#: src/view/shell/desktop/LeftNav.tsx:773
+#: src/view/shell/Drawer.tsx:590
 msgid "Atmosphere"
 msgstr ""
 
@@ -2859,7 +2940,7 @@ msgstr "自動"
 msgid "Automation label"
 msgstr "自動化標記"
 
-#: src/Navigation.tsx:585
+#: src/Navigation.tsx:591
 #: src/screens/Settings/AutomationLabelSettings.tsx:104
 msgid "Automation Label"
 msgstr "自動化標記"
@@ -2906,8 +2987,8 @@ msgstr "等待審核中"
 #: src/screens/Login/ChooseAccountForm.tsx:99
 #: src/screens/Login/ForgotPasswordForm.tsx:123
 #: src/screens/Login/ForgotPasswordForm.tsx:128
-#: src/screens/Login/LoginForm.tsx:489
-#: src/screens/Login/LoginForm.tsx:494
+#: src/screens/Login/LoginForm.tsx:493
+#: src/screens/Login/LoginForm.tsx:498
 #: src/screens/Login/SetNewPasswordForm.tsx:136
 #: src/screens/Login/SetNewPasswordForm.tsx:142
 #: src/screens/Messages/components/ChatDisabled.tsx:161
@@ -2922,8 +3003,8 @@ msgstr "等待審核中"
 #: src/screens/Signup/StepSelectProvider/index.tsx:237
 #: src/screens/Signup/StepSelectProvider/index.tsx:241
 #: src/screens/StarterPack/Wizard/index.tsx:312
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:163
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:169
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:170
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:176
 msgid "Back"
 msgstr "返回"
 
@@ -3010,7 +3091,7 @@ msgstr "在您開始接收 {name} 的貼文通知之前，您必須先驗證您�
 #: src/screens/Messages/ChatList.tsx:287
 #: src/screens/Messages/ChatList.tsx:543
 #: src/screens/Messages/Conversation.tsx:207
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:99
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:113
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:289
 msgid "Before you can message another user, you must first verify your email."
 msgstr "在向其他人傳送訊息之前，您必須先驗證您的電子信箱。"
@@ -3032,7 +3113,7 @@ msgstr "請填寫以下欄位，以開始年齡驗證程序。"
 msgid "Beta"
 msgstr ""
 
-#: src/Navigation.tsx:577
+#: src/Navigation.tsx:583
 #: src/screens/Settings/BetaFeaturesSettings.tsx:118
 #: src/screens/Settings/Settings.tsx:290
 #: src/screens/Settings/Settings.tsx:293
@@ -3071,17 +3152,17 @@ msgstr "生日"
 #: src/components/moderation/BlockDialog.tsx:140
 #: src/components/moderation/BlockDialog.tsx:216
 #: src/components/moderation/BlockDialog.tsx:222
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:229
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:239
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:213
 msgid "Block"
 msgstr "封鎖"
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:218
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:228
 msgid "Block {displayName}"
 msgstr "封鎖 {displayName}"
 
-#: src/components/dms/ConvoMenu.tsx:284
-#: src/components/dms/ConvoMenu.tsx:288
+#: src/components/dms/ConvoMenu.tsx:368
+#: src/components/dms/ConvoMenu.tsx:369
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:809
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:811
 #: src/screens/Messages/components/RequestButtons.tsx:154
@@ -3095,8 +3176,8 @@ msgstr "封鎖帳號"
 msgid "Block account?"
 msgstr "封鎖帳號？"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:91
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:94
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:82
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:84
 msgid "Block accounts"
 msgstr "封鎖帳號"
 
@@ -3110,7 +3191,7 @@ msgctxt "button"
 msgid "Block and leave"
 msgstr "封鎖並退出"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:119
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:103
 msgid "Block list"
 msgstr "封鎖列表"
 
@@ -3118,7 +3199,7 @@ msgstr "封鎖列表"
 msgid "Block or report"
 msgstr "封鎖或檢舉"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:114
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:100
 msgid "Block these accounts?"
 msgstr "要封鎖這些帳號嗎？"
 
@@ -3145,7 +3226,7 @@ msgid "Block user and/or leave this conversation"
 msgstr "封鎖此帳號或退出對話（複選）"
 
 #: src/components/Post/Embed/index.tsx:285
-#: src/features/postImage/components/StoryImage.tsx:1193
+#: src/features/postImage/components/StoryImage.tsx:1194
 msgid "Blocked"
 msgstr "已被封鎖"
 
@@ -3153,7 +3234,7 @@ msgstr "已被封鎖"
 msgid "Blocked accounts"
 msgstr "已封鎖帳號"
 
-#: src/Navigation.tsx:263
+#: src/Navigation.tsx:264
 #: src/view/screens/ModerationBlockedAccounts.tsx:94
 msgid "Blocked Accounts"
 msgstr "已封鎖帳號"
@@ -3170,7 +3251,7 @@ msgstr "被封鎖的帳號無法在您的討論串中回覆、提及您，或以
 msgid "Blocking does not prevent this labeler from placing labels on your account."
 msgstr "封鎖該帳號無法阻止其標記您的帳號。"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:116
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:101
 msgid "Blocking is public. Blocked accounts cannot reply in your threads, mention you, or otherwise interact with you."
 msgstr "您封鎖的帳號對所有人可見。他們無法提及您、在您的討論串中回覆或以其他方式與您互動。"
 
@@ -3187,7 +3268,7 @@ msgid "Blogging"
 msgstr ""
 
 #. Under the “Featured apps” heading in the Activity feed.
-#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:64
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:70
 msgid "Blogging, photos, livestreams and more"
 msgstr ""
 
@@ -3215,7 +3296,7 @@ msgstr "Bluesky"
 msgid "Bluesky account creation isn't supported in the browser. Visit "
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:778
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:820
 msgid "Bluesky cannot confirm the authenticity of the claimed date."
 msgstr "Bluesky 無法確認貼文發布日期的真實性。"
 
@@ -3315,20 +3396,20 @@ msgstr "違反網站規定"
 msgid "Browse custom feeds"
 msgstr "瀏覽自訂動態源"
 
-#: src/components/FeedInterstitials.tsx:559
+#: src/components/FeedInterstitials.tsx:586
 msgid "Browse more accounts"
 msgstr "瀏覽更多帳號"
 
-#: src/components/FeedInterstitials.tsx:689
+#: src/components/FeedInterstitials.tsx:720
 msgid "Browse more feeds on the Explore page"
 msgstr "在探索頁面瀏覽更多動態源"
 
-#: src/components/FeedInterstitials.tsx:670
-#: src/components/FeedInterstitials.tsx:673
+#: src/components/FeedInterstitials.tsx:701
+#: src/components/FeedInterstitials.tsx:704
 msgid "Browse more suggestions"
 msgstr "瀏覽更多建議"
 
-#: src/components/FeedInterstitials.tsx:698
+#: src/components/FeedInterstitials.tsx:729
 msgid "Browse more suggestions on the Explore page"
 msgstr "在探索頁面瀏覽更多建議"
 
@@ -3473,7 +3554,7 @@ msgstr "需要相機存取權限"
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:309
 #: src/components/Menu/index.tsx:386
 #: src/components/moderation/BlockDialog.tsx:233
-#: src/components/PostControls/RepostButton.tsx:246
+#: src/components/PostControls/RepostButton.tsx:253
 #: src/components/Prompt.tsx:152
 #: src/components/Prompt.tsx:154
 #: src/components/SendErrorReportDialog.tsx:98
@@ -3496,7 +3577,7 @@ msgstr "需要相機存取權限"
 #: src/screens/Profile/Header/EditProfileDialog.tsx:345
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:202
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:209
-#: src/screens/Search/components/SearchHistory.tsx:152
+#: src/screens/Search/components/SearchHistory.tsx:172
 #: src/screens/Settings/AppIconSettings/index.tsx:42
 #: src/screens/Settings/AppIconSettings/index.tsx:246
 #: src/screens/Settings/components/BetaFeaturesFeedbackDialog.tsx:201
@@ -3508,8 +3589,8 @@ msgstr "需要相機存取權限"
 #: src/screens/Settings/Settings.tsx:341
 #: src/screens/Takendown.tsx:107
 #: src/screens/Takendown.tsx:110
-#: src/view/com/composer/Composer.tsx:2024
-#: src/view/com/composer/Composer.tsx:2035
+#: src/view/com/composer/Composer.tsx:2098
+#: src/view/com/composer/Composer.tsx:2109
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:44
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:53
 #: src/view/shell/desktop/LeftNav.tsx:267
@@ -3520,7 +3601,7 @@ msgstr "取消"
 msgid "Cancel appeal"
 msgstr "取消申訴"
 
-#: src/components/PostControls/RepostButton.tsx:241
+#: src/components/PostControls/RepostButton.tsx:248
 msgid "Cancel quote post"
 msgstr "放棄引用貼文"
 
@@ -3532,7 +3613,7 @@ msgstr "取消重新啟用並登出"
 msgid "Cancel reply"
 msgstr "取消回覆"
 
-#: src/screens/Search/Shell.tsx:616
+#: src/screens/Search/Shell.tsx:598
 msgid "Cancel search"
 msgstr "放棄搜尋"
 
@@ -3545,8 +3626,9 @@ msgstr "取消登入以便您檢查使用者名稱"
 #: src/components/PostControls/index.tsx:165
 #: src/components/PostControls/index.tsx:193
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:69
-#: src/state/shell/composer/index.tsx:145
-#: src/view/com/composer/Composer.tsx:429
+#: src/features/composer/messages.ts:81
+#: src/state/shell/composer/index.tsx:146
+#: src/view/com/composer/Composer.tsx:442
 msgid "Cannot interact with a blocked user"
 msgstr "無法與被封鎖的使用者進行互動"
 
@@ -3635,7 +3717,7 @@ msgstr "變更應用程式語言"
 msgid "Change Handle"
 msgstr "變更帳號代碼"
 
-#: src/screens/Login/LoginForm.tsx:588
+#: src/screens/Login/LoginForm.tsx:592
 msgid "Change hosting provider"
 msgstr "變更託管服務提供者"
 
@@ -3668,6 +3750,14 @@ msgstr ""
 msgid "Change the source language"
 msgstr "變更來源語言"
 
+#: src/view/com/composer/topics/TopicButton.tsx:52
+msgid "Change topic: {value}"
+msgstr ""
+
+#: src/view/com/composer/topics/TopicButton.tsx:51
+msgid "Change trending topic: {value}"
+msgstr ""
+
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:68
 msgid "Change your password"
 msgstr "變更您的密碼"
@@ -3689,7 +3779,7 @@ msgstr "成功儲存變更"
 msgid "Changes to the Starter Pack will not be reflected in the list after creation. The list will be an independent copy."
 msgstr "列表在轉存後會是一份完全獨立的副本，任何對新手包的變更都不會影響已轉存的列表。"
 
-#: src/features/polls/PollEditor.tsx:432
+#: src/features/polls/PollEditor.tsx:436
 msgid "Changes where this option appears in the poll"
 msgstr ""
 
@@ -3706,10 +3796,10 @@ msgstr ""
 msgid "Channel"
 msgstr "頻道"
 
-#: src/Navigation.tsx:680
+#: src/Navigation.tsx:686
 #: src/view/shell/bottom-bar/BottomBar.tsx:246
-#: src/view/shell/desktop/LeftNav.tsx:761
-#: src/view/shell/Drawer.tsx:529
+#: src/view/shell/desktop/LeftNav.tsx:760
+#: src/view/shell/Drawer.tsx:534
 msgid "Chat"
 msgstr "對話"
 
@@ -3737,7 +3827,7 @@ msgstr "對話已鎖定"
 msgid "Chat messages"
 msgstr ""
 
-#: src/components/dms/ConvoMenu.tsx:206
+#: src/components/dms/ConvoMenu.tsx:292
 msgctxt "toast"
 msgid "Chat muted"
 msgstr "成功靜音對話"
@@ -3762,7 +3852,7 @@ msgstr "對話擁有者無法離開群組對話。"
 msgid "Chat recipient is not followed by the sender."
 msgstr "訊息接收者沒有被傳送者跟隨。"
 
-#: src/Navigation.tsx:700
+#: src/Navigation.tsx:706
 msgid "Chat request inbox"
 msgstr "對話邀請收件匣"
 
@@ -3771,8 +3861,8 @@ msgstr "對話邀請收件匣"
 msgid "Chat requests"
 msgstr "對話邀請"
 
-#: src/components/dms/ConvoMenu.tsx:88
-#: src/Navigation.tsx:695
+#: src/components/dms/ConvoMenu.tsx:87
+#: src/Navigation.tsx:701
 #: src/screens/Messages/ChatList.tsx:97
 #: src/screens/Messages/ChatList.tsx:101
 #: src/screens/Messages/ChatList.tsx:670
@@ -3798,7 +3888,7 @@ msgstr "已把對話標題變更為 {0}"
 msgid "Chat unlocked"
 msgstr "對話已解除鎖定"
 
-#: src/components/dms/ConvoMenu.tsx:208
+#: src/components/dms/ConvoMenu.tsx:294
 msgctxt "toast"
 msgid "Chat unmuted"
 msgstr "成功取消靜音對話"
@@ -3934,29 +4024,29 @@ msgstr "選擇您的使用者名稱"
 msgid "Clear"
 msgstr "清除"
 
-#: src/screens/Search/components/SearchHistory.tsx:151
+#: src/screens/Search/components/SearchHistory.tsx:171
 msgctxt "action"
 msgid "Clear"
 msgstr "清除"
 
-#: src/screens/Search/components/SearchHistory.tsx:78
+#: src/screens/Search/components/SearchHistory.tsx:86
 msgctxt "action"
 msgid "Clear all"
 msgstr ""
 
-#: src/screens/Search/components/SearchHistory.tsx:71
+#: src/screens/Search/components/SearchHistory.tsx:81
 msgid "Clear all recent searches"
 msgstr ""
 
-#: src/screens/Search/components/SearchHistory.tsx:148
+#: src/screens/Search/components/SearchHistory.tsx:168
 msgid "Clear all recent searches?"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:541
+#: src/screens/Settings/Settings.tsx:547
 msgid "Clear all storage data"
 msgstr "清除所有資料"
 
-#: src/screens/Settings/Settings.tsx:543
+#: src/screens/Settings/Settings.tsx:549
 msgid "Clear all storage data (restart after this)"
 msgstr "清除所有資料（並重新啟動）"
 
@@ -3975,6 +4065,7 @@ msgid "Clear image cache"
 msgstr "清除圖片快取"
 
 #: src/components/forms/SearchInput.tsx:93
+#: src/view/com/composer/topics/TopicButton.tsx:242
 msgid "Clear search query"
 msgstr "清除搜尋記錄"
 
@@ -4118,14 +4209,13 @@ msgid "Close image"
 msgstr "關閉圖片"
 
 #: src/components/Lightbox/Lightbox.web.tsx:75
-#: src/components/Lightbox/Lightbox.web.tsx:337
+#: src/components/Lightbox/Lightbox.web.tsx:336
 msgid "Close image viewer"
 msgstr "關閉圖片檢視器"
 
 #: src/components/ContextMenu/Backdrop.ios.tsx:53
 #: src/components/ContextMenu/Backdrop.ios.tsx:79
 #: src/components/ContextMenu/Backdrop.tsx:45
-#: src/components/Lightbox/chrome/ImageMenu.tsx:128
 msgid "Close menu"
 msgstr "關閉選單"
 
@@ -4159,7 +4249,7 @@ msgstr "關閉此對話框"
 msgid "Closes password update alert"
 msgstr "關閉密碼更新警告"
 
-#: src/view/com/composer/Composer.tsx:2033
+#: src/view/com/composer/Composer.tsx:2107
 msgid "Closes post composer and discards post draft"
 msgstr "關閉貼文編輯器並捨棄草稿"
 
@@ -4202,7 +4292,7 @@ msgid "Communication sent"
 msgstr ""
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:47
-#: src/Navigation.tsx:439
+#: src/Navigation.tsx:445
 #: src/view/screens/CommunityGuidelines.tsx:28
 msgid "Community Guidelines"
 msgstr "社群準則"
@@ -4216,13 +4306,13 @@ msgid "Complete the challenge"
 msgstr "完成驗證"
 
 #: src/lib/hotkeys/index.tsx:66
-#: src/view/com/feeds/ComposerPrompt.tsx:161
-#: src/view/shell/desktop/LeftNav.tsx:653
+#: src/view/com/feeds/ComposerPrompt.tsx:35
+#: src/view/shell/desktop/LeftNav.tsx:652
 msgid "Compose new post"
 msgstr "撰寫新貼文"
 
 #. placeholder {0}: MAX_GRAPHEME_LENGTH || 0
-#: src/view/com/composer/Composer.tsx:1883
+#: src/view/com/composer/Composer.tsx:1954
 msgid "Compose posts up to {0, plural, other {# characters}} in length"
 msgstr "撰寫最多 {0, plural,other {# 個字元}}的貼文"
 
@@ -4230,11 +4320,11 @@ msgstr "撰寫最多 {0, plural,other {# 個字元}}的貼文"
 msgid "Compose reply"
 msgstr "撰寫回覆"
 
-#: src/view/com/composer/Composer.tsx:2911
+#: src/view/com/composer/Composer.tsx:2981
 msgid "Compressing GIF..."
 msgstr "正在壓縮 GIF……"
 
-#: src/view/com/composer/Composer.tsx:2913
+#: src/view/com/composer/Composer.tsx:2983
 msgid "Compressing video..."
 msgstr "正在壓縮影片……"
 
@@ -4264,12 +4354,12 @@ msgstr "驗證碼"
 msgid "Connecting to service..."
 msgstr "正在連線至服務……"
 
-#: src/screens/Login/LoginForm.tsx:522
+#: src/screens/Login/LoginForm.tsx:526
 msgid "Connecting to service…"
 msgstr "正在連線至服務……"
 
 #: src/screens/Login/ForgotPasswordForm.tsx:142
-#: src/screens/Login/LoginForm.tsx:528
+#: src/screens/Login/LoginForm.tsx:532
 msgid "Connecting…"
 msgstr "連線中……"
 
@@ -4325,7 +4415,7 @@ msgstr ""
 msgid "Content and media"
 msgstr "內容與媒體"
 
-#: src/Navigation.tsx:638
+#: src/Navigation.tsx:644
 msgid "Content and Media"
 msgstr "內容與媒體"
 
@@ -4386,7 +4476,7 @@ msgstr ""
 msgid "Content Warning"
 msgstr "內容警告"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:77
+#: src/view/com/composer/labels/LabelsBtn.tsx:80
 msgid "Content warnings"
 msgstr "內容警告"
 
@@ -4478,7 +4568,7 @@ msgstr ""
 msgid "Copied build version to clipboard"
 msgstr "成功複製組建版本號至剪貼簿"
 
-#: src/screens/Search/Shell.tsx:536
+#: src/screens/Search/Shell.tsx:518
 msgid "Copied link to clipboard"
 msgstr "已將連結複製至剪貼簿"
 
@@ -4517,7 +4607,7 @@ msgstr "複製"
 msgid "Copy {display}"
 msgstr ""
 
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:197
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:196
 msgid "Copy App Password"
 msgstr "複製應用程式專用密碼"
 
@@ -4564,7 +4654,7 @@ msgstr "複製邀請連結"
 #: src/components/StarterPack/ShareDialog.tsx:116
 #: src/features/profileLinks/components/LinkPreviewSheet.tsx:96
 #: src/features/profileLinks/components/LinkPreviewSheet.tsx:102
-#: src/screens/StarterPack/StarterPackScreen.tsx:691
+#: src/screens/StarterPack/StarterPackScreen.tsx:687
 msgid "Copy link"
 msgstr "複製連結"
 
@@ -4572,8 +4662,8 @@ msgstr "複製連結"
 msgid "Copy Link"
 msgstr "複製連結"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:197
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:201
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:195
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:198
 msgid "Copy link to list"
 msgstr "複製列表連結"
 
@@ -4588,7 +4678,7 @@ msgstr "複製貼文連結"
 msgid "Copy link to profile"
 msgstr "複製個人檔案連結"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:685
+#: src/screens/StarterPack/StarterPackScreen.tsx:683
 msgid "Copy link to Starter Pack"
 msgstr "複製新手包連結"
 
@@ -4621,7 +4711,7 @@ msgstr "複製 TXT 記錄值"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:42
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:109
-#: src/Navigation.tsx:444
+#: src/Navigation.tsx:450
 #: src/view/screens/CopyrightPolicy.tsx:25
 msgid "Copyright Policy"
 msgstr "著作權政策"
@@ -4676,16 +4766,16 @@ msgid "Could not leave chat."
 msgstr "無法離開對話。"
 
 #: src/screens/Atmosphere/ActivityList/index.tsx:116
-#: src/screens/Atmosphere/ActivityTab/index.tsx:135
+#: src/screens/Atmosphere/ActivityTab/index.tsx:141
 msgid "Could not load activity. Please try again."
 msgstr ""
 
-#: src/screens/Atmosphere/AppsTab/index.tsx:123
+#: src/screens/Atmosphere/AppsTab/index.tsx:181
 msgid "Could not load Atmosphere content. Please try again."
 msgstr ""
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:284
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:321
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:292
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:329
 msgid "Could not load drafts. Please try again."
 msgstr ""
 
@@ -4703,11 +4793,11 @@ msgstr "無法載入列表"
 msgid "Could not load profile"
 msgstr "無法載入個人檔案"
 
-#: src/components/dms/ConvoMenu.tsx:212
+#: src/components/dms/ConvoMenu.tsx:298
 msgid "Could not mute chat"
 msgstr "無法靜音對話"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:384
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:392
 msgid "Could not refresh drafts. Some may be out of date."
 msgstr ""
 
@@ -4752,12 +4842,20 @@ msgstr ""
 msgid "Couldn’t load more posts. Try again"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:421
+#: src/view/com/composer/Composer.tsx:434
 msgid "Couldn’t load the post to quote"
+msgstr ""
+
+#: src/lib/media/picker.shared.ts:51
+msgid "Couldn’t load the selected file. Try again or choose a different one."
 msgstr ""
 
 #: src/features/postImage/PostImageScreen.tsx:93
 msgid "Couldn’t load this post."
+msgstr ""
+
+#: src/view/com/composer/topics/TopicButton.tsx:349
+msgid "Couldn’t load topics."
 msgstr ""
 
 #: src/components/ShareDialog/ShareRow.tsx:176
@@ -4832,7 +4930,7 @@ msgstr "為新手包建立 QR Code"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:206
 #: src/components/StarterPack/ProfileStarterPacks.tsx:315
-#: src/Navigation.tsx:731
+#: src/Navigation.tsx:737
 #: src/view/screens/Profile.tsx:676
 #: src/view/screens/Profile.tsx:677
 msgid "Create a Starter Pack"
@@ -4902,6 +5000,10 @@ msgstr "建立內容管理列表"
 #: src/view/com/auth/SplashScreen.web.tsx:108
 msgid "Create new account"
 msgstr "建立新帳號"
+
+#: src/view/com/composer/topics/TopicButton.tsx:323
+msgid "Create new topic"
+msgstr ""
 
 #: src/screens/Messages/ConversationSettings/index.tsx:558
 msgid "Create or modify an invite link for this group chat"
@@ -4983,6 +5085,11 @@ msgstr ""
 msgid "Current version of post"
 msgstr ""
 
+#. Marks the draft that is open in the composer
+#: src/view/com/composer/drafts/DraftItem.tsx:145
+msgid "Currently editing"
+msgstr ""
+
 #: src/components/dialogs/AppviewDialog.tsx:76
 #: src/components/dialogs/AppviewDialog.tsx:78
 #: src/components/dialogs/ServerInput.tsx:161
@@ -5049,6 +5156,10 @@ msgstr "白晝"
 msgid "Deactivate account"
 msgstr "停用帳號"
 
+#: src/Navigation.tsx:415
+msgid "Debug Composer"
+msgstr ""
+
 #: src/screens/Settings/Settings.tsx:506
 msgid "Debug Moderation"
 msgstr "內容管理偵錯"
@@ -5080,11 +5191,11 @@ msgstr "預設圖示"
 
 #: src/components/dms/MessageOverlays.tsx:184
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:865
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:333
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:304
 #: src/screens/Settings/AppPasswords.tsx:214
-#: src/screens/StarterPack/StarterPackScreen.tsx:664
-#: src/screens/StarterPack/StarterPackScreen.tsx:779
-#: src/screens/StarterPack/StarterPackScreen.tsx:910
+#: src/screens/StarterPack/StarterPackScreen.tsx:665
+#: src/screens/StarterPack/StarterPackScreen.tsx:775
+#: src/screens/StarterPack/StarterPackScreen.tsx:906
 msgid "Delete"
 msgstr "刪除"
 
@@ -5111,8 +5222,8 @@ msgstr "要刪除應用程式專用密碼嗎？"
 msgid "Delete chat"
 msgstr "刪除對話"
 
-#: src/screens/Settings/Settings.tsx:511
-#: src/screens/Settings/Settings.tsx:513
+#: src/screens/Settings/Settings.tsx:517
+#: src/screens/Settings/Settings.tsx:519
 msgid "Delete chat declaration record"
 msgstr "刪除對話聲明紀錄"
 
@@ -5132,8 +5243,8 @@ msgstr "刪除對話"
 msgid "Delete for me"
 msgstr "為我刪除"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:236
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:239
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:225
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:227
 msgid "Delete list"
 msgstr "刪除列表"
 
@@ -5151,20 +5262,20 @@ msgstr "刪除我的帳號"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:849
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:851
-#: src/view/com/composer/Composer.tsx:1895
+#: src/view/com/composer/Composer.tsx:1966
 msgid "Delete post"
 msgstr "刪除貼文"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:658
-#: src/screens/StarterPack/StarterPackScreen.tsx:901
+#: src/screens/StarterPack/StarterPackScreen.tsx:660
+#: src/screens/StarterPack/StarterPackScreen.tsx:897
 msgid "Delete Starter Pack"
 msgstr "刪除新手包"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:745
+#: src/screens/StarterPack/StarterPackScreen.tsx:741
 msgid "Delete Starter Pack?"
 msgstr "要刪除新手包嗎？"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:330
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:301
 msgid "Delete this list?"
 msgstr "要刪除這個列表嗎？"
 
@@ -5173,7 +5284,7 @@ msgid "Delete this post?"
 msgstr "要刪除這則貼文嗎？"
 
 #: src/components/Post/Embed/index.tsx:278
-#: src/features/postImage/components/StoryImage.tsx:1191
+#: src/features/postImage/components/StoryImage.tsx:1192
 msgid "Deleted"
 msgstr "已刪除"
 
@@ -5347,11 +5458,11 @@ msgstr "停用"
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:102
 #: src/features/editPost/EditPostComposer.tsx:445
 #: src/screens/Profile/Header/EditProfileDialog.tsx:114
-#: src/view/com/composer/Composer.tsx:1655
-#: src/view/com/composer/Composer.tsx:1706
-#: src/view/com/composer/Composer.tsx:1929
-#: src/view/com/composer/drafts/DraftItem.tsx:269
-#: src/view/com/composer/drafts/DraftsButton.tsx:137
+#: src/view/com/composer/Composer.tsx:1685
+#: src/view/com/composer/Composer.tsx:1736
+#: src/view/com/composer/Composer.tsx:2001
+#: src/view/com/composer/drafts/DraftItem.tsx:288
+#: src/view/com/composer/drafts/DraftsButton.tsx:140
 msgid "Discard"
 msgstr "捨棄"
 
@@ -5361,14 +5472,14 @@ msgstr "捨棄"
 msgid "Discard changes?"
 msgstr "要放棄變更嗎？"
 
-#: src/view/com/composer/Composer.tsx:1653
-#: src/view/com/composer/drafts/DraftItem.tsx:262
-#: src/view/com/composer/drafts/DraftsButton.tsx:97
+#: src/view/com/composer/Composer.tsx:1683
+#: src/view/com/composer/drafts/DraftItem.tsx:281
+#: src/view/com/composer/drafts/DraftsButton.tsx:100
 msgid "Discard draft?"
 msgstr "要捨棄草稿嗎？"
 
-#: src/view/com/composer/Composer.tsx:1670
-#: src/view/com/composer/Composer.tsx:1921
+#: src/view/com/composer/Composer.tsx:1700
+#: src/view/com/composer/Composer.tsx:1993
 msgid "Discard post?"
 msgstr "要放棄發布嗎？"
 
@@ -5408,7 +5519,7 @@ msgstr "探索新的動態源"
 msgid "Dismiss"
 msgstr "跳過"
 
-#: src/view/com/composer/Composer.tsx:2853
+#: src/view/com/composer/Composer.tsx:2923
 msgid "Dismiss error"
 msgstr "跳過錯誤"
 
@@ -5429,7 +5540,7 @@ msgstr "關閉直播活動橫幅"
 msgid "Dismiss this section"
 msgstr "忽略此部分"
 
-#: src/components/FeedInterstitials.tsx:355
+#: src/components/FeedInterstitials.tsx:494
 msgid "Dismiss this suggestion"
 msgstr "忽略此建議"
 
@@ -5519,10 +5630,10 @@ msgstr "不用擔心！您現有的訊息和設定都已儲存，只需驗證您
 #: src/screens/Onboarding/StepProfile/index.tsx:358
 #: src/screens/Profile/Header/PronounsDialog.tsx:216
 #: src/screens/Profile/Header/PronounsDialog.tsx:223
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:215
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:222
-#: src/view/com/composer/labels/LabelsBtn.tsx:247
-#: src/view/com/composer/labels/LabelsBtn.tsx:253
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:214
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:221
+#: src/view/com/composer/labels/LabelsBtn.tsx:250
+#: src/view/com/composer/labels/LabelsBtn.tsx:256
 #: src/view/com/composer/tags/TagsBtn.tsx:365
 #: src/view/com/composer/tags/TagsBtn.tsx:372
 #: src/view/com/composer/videos/SubtitleDialog.tsx:210
@@ -5559,8 +5670,8 @@ msgctxt "button"
 msgid "Download chat data"
 msgstr "下載對話資料"
 
-#: src/components/Lightbox/Lightbox.web.tsx:318
-#: src/components/Lightbox/Lightbox.web.tsx:327
+#: src/components/Lightbox/Lightbox.web.tsx:317
+#: src/components/Lightbox/Lightbox.web.tsx:326
 msgid "Download image"
 msgstr "下載圖片"
 
@@ -5581,21 +5692,21 @@ msgstr "下載個人檔案資料"
 msgid "Doxxing"
 msgstr "人肉搜尋"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:142
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:149
 msgid "Draft duplicated"
 msgstr ""
 
-#: src/view/com/composer/drafts/DraftsButton.tsx:71
-#: src/view/com/composer/drafts/DraftsButton.tsx:80
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:230
+#: src/view/com/composer/drafts/DraftsButton.tsx:73
+#: src/view/com/composer/drafts/DraftsButton.tsx:82
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:238
 msgid "Drafts"
 msgstr "草稿"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:226
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:234
 msgid "Drafts ({countLabel}/{MAX_DRAFTS})"
 msgstr ""
 
-#: src/view/com/composer/text-input/TextInput.web.tsx:401
+#: src/view/com/composer/text-input/TextInput.web.tsx:399
 msgid "Drop to add images"
 msgstr "拖放即可新增圖片"
 
@@ -5603,7 +5714,7 @@ msgstr "拖放即可新增圖片"
 msgid "Due to laws in your region, certain features on Bluesky are currently restricted until you're able to verify you're an adult."
 msgstr "受限於當地法律規定，我們必須先確認您已成年，才能提供 Bluesky 的部分功能。"
 
-#: src/view/com/composer/drafts/DraftItem.tsx:277
+#: src/view/com/composer/drafts/DraftItem.tsx:296
 msgid "Duplicate"
 msgstr ""
 
@@ -5676,7 +5787,7 @@ msgstr "飲食失調"
 #: src/screens/Messages/components/EditTextButton.tsx:52
 #: src/screens/Settings/AccountSettings.tsx:153
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:250
-#: src/screens/StarterPack/StarterPackScreen.tsx:653
+#: src/screens/StarterPack/StarterPackScreen.tsx:656
 #: src/screens/StarterPack/Wizard/index.tsx:328
 #: src/screens/StarterPack/Wizard/index.tsx:333
 msgid "Edit"
@@ -5755,8 +5866,8 @@ msgstr ""
 msgid "Edit link settings"
 msgstr "編輯連結設定"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:228
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:231
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:217
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:220
 msgid "Edit list details"
 msgstr "編輯列表資訊"
 
@@ -5769,7 +5880,7 @@ msgstr "編輯直播狀態"
 msgid "Edit moderation list"
 msgstr "編輯內容管理列表"
 
-#: src/Navigation.tsx:454
+#: src/Navigation.tsx:460
 #: src/view/screens/Feeds.tsx:515
 msgid "Edit My Feeds"
 msgstr "編輯我的動態源"
@@ -5833,7 +5944,7 @@ msgstr ""
 msgid "Edit pronouns: {pronouns}"
 msgstr ""
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:645
+#: src/screens/StarterPack/StarterPackScreen.tsx:649
 msgid "Edit Starter Pack"
 msgstr "編輯新手包"
 
@@ -5850,21 +5961,21 @@ msgstr "編輯使用者列表"
 msgid "Edit who can reply"
 msgstr "修改哪些人可以回覆"
 
-#: src/Navigation.tsx:736
+#: src/Navigation.tsx:742
 msgid "Edit your Starter Pack"
 msgstr "編輯您的新手包"
 
 #: src/components/Post/Edited.tsx:38
-#: src/components/Post/Edited.tsx:41
-#: src/components/Post/Edited.tsx:56
-#: src/components/Post/Edited.tsx:102
+#: src/components/Post/Edited.tsx:40
+#: src/components/Post/Edited.tsx:54
+#: src/components/Post/Edited.tsx:100
 #: src/components/PostEditedIndicator.tsx:71
 #: src/screens/Post/PostEditHistory.tsx:83
 msgid "Edited"
 msgstr ""
 
-#: src/components/Post/Edited.tsx:51
-#: src/components/Post/Edited.tsx:78
+#: src/components/Post/Edited.tsx:50
+#: src/components/Post/Edited.tsx:76
 msgid "Edited, view edit history"
 msgstr ""
 
@@ -6052,6 +6163,10 @@ msgstr "輸入傳送到您電話號碼的 6 位數驗證碼"
 msgid "Enter a password"
 msgstr "輸入密碼"
 
+#: src/view/com/composer/topics/TopicButton.tsx:338
+msgid "Enter a shorter topic name."
+msgstr ""
+
 #: src/components/dialogs/MutedWords.tsx:138
 #: src/components/dialogs/MutedWords.tsx:139
 msgid "Enter a word or tag"
@@ -6071,7 +6186,7 @@ msgstr "進入全螢幕"
 msgid "Enter the 6-digit code sent to {prettyNumber}"
 msgstr "輸入傳送到 {prettyNumber} 的 6 位數驗證碼"
 
-#: src/screens/Login/LoginForm.tsx:438
+#: src/screens/Login/LoginForm.tsx:442
 msgid "Enter the code from your email or authenticator app"
 msgstr ""
 
@@ -6083,7 +6198,7 @@ msgstr "輸入您想使用的網域"
 msgid "Enter the email you used to create your account. We'll send you a \"reset code\" so you can set a new password."
 msgstr "輸入您建立帳號時使用的電子郵件地址。我們將向您傳送一組「重設驗證碼」，驗證後即可設定新密碼。"
 
-#: src/screens/Login/LoginForm.tsx:441
+#: src/screens/Login/LoginForm.tsx:445
 msgid "Enter the sign in code from your email or authenticator app."
 msgstr ""
 
@@ -6121,7 +6236,7 @@ msgstr "娛樂"
 msgid "Equal-height cards"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2931
+#: src/view/com/composer/Composer.tsx:3001
 #: src/view/com/util/error/ErrorScreen.tsx:40
 msgid "Error"
 msgstr "錯誤"
@@ -6163,7 +6278,7 @@ msgstr ""
 msgid "Events"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:220
+#: src/features/polls/PollEditor.tsx:224
 msgid "Every poll option needs text."
 msgstr ""
 
@@ -6222,7 +6337,7 @@ msgid "Exit fullscreen"
 msgstr "退出全螢幕"
 
 #: src/components/Lightbox/chrome/Footer.tsx:96
-#: src/components/Lightbox/Lightbox.web.tsx:251
+#: src/components/Lightbox/Lightbox.web.tsx:250
 msgid "Expand alt text"
 msgstr "展開替代文字"
 
@@ -6247,7 +6362,7 @@ msgstr ""
 msgid "Expands or collapses post text"
 msgstr "展開或摺疊貼文文字"
 
-#: src/lib/api/index.ts:525
+#: src/lib/api/index.ts:502
 msgid "Expected uri to resolve to a record"
 msgstr "URI 應解析為記錄"
 
@@ -6279,6 +6394,10 @@ msgstr "將於 {0} 後過期"
 msgid "Expires in {0} at {1}"
 msgstr "將於 {1}（{0}後）過期"
 
+#: src/screens/TopicFeed.tsx:132
+msgid "Explains what topic feeds are"
+msgstr ""
+
 #: src/lib/moderation/useGlobalLabelStrings.ts:42
 #: src/lib/moderation/useGlobalLabelStrings.ts:46
 msgid "Explicit or potentially disturbing media."
@@ -6288,10 +6407,10 @@ msgstr "血腥、露骨或災害等可能會引起不適的媒體內容。"
 msgid "Explicit sexual images."
 msgstr "露骨的色情圖片。"
 
-#: src/Navigation.tsx:1055
-#: src/screens/Search/Shell.tsx:573
-#: src/view/shell/desktop/LeftNav.tsx:741
-#: src/view/shell/Drawer.tsx:477
+#: src/Navigation.tsx:1061
+#: src/screens/Search/Shell.tsx:555
+#: src/view/shell/desktop/LeftNav.tsx:740
+#: src/view/shell/Drawer.tsx:482
 msgid "Explore"
 msgstr "探索"
 
@@ -6330,7 +6449,7 @@ msgstr "外部媒體"
 msgid "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
 msgstr "外部媒體網站可能會收集有關您個人和裝置的資訊。在您按下「播放」按鈕之前，不會傳輸任何資料。"
 
-#: src/Navigation.tsx:473
+#: src/Navigation.tsx:479
 #: src/screens/Settings/ExternalMediaPreferences.tsx:35
 msgid "External Media Preferences"
 msgstr "外部媒體選項"
@@ -6373,18 +6492,18 @@ msgstr ""
 msgid "Failed to change handle. Please try again."
 msgstr "變更帳號代碼時發生問題，請再試一次。"
 
-#: src/components/Lightbox/Lightbox.web.tsx:308
+#: src/components/Lightbox/Lightbox.web.tsx:307
 #: src/features/inviteFriends/InviteFriendsDialogInner.tsx:139
-#: src/screens/Search/Shell.tsx:537
+#: src/screens/Search/Shell.tsx:519
 msgid "Failed to copy link"
 msgstr "複製連結時發生問題"
 
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:174
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:173
 msgid "Failed to create app password. Please try again."
 msgstr "建立應用程式專用密碼時發生問題，請再試一次。"
 
 #: src/components/dms/MessageProfileButton.tsx:38
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:66
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:67
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:279
 msgid "Failed to create conversation"
 msgstr "建立對話時發生問題"
@@ -6412,7 +6531,7 @@ msgstr "刪除訊息時發生問題"
 msgid "Failed to delete post, please try again"
 msgstr "刪除貼文時發生問題，請再試一次"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:870
+#: src/screens/StarterPack/StarterPackScreen.tsx:866
 msgid "Failed to delete Starter Pack"
 msgstr "刪除新手包時發生問題"
 
@@ -6425,7 +6544,7 @@ msgstr "停用邀請連結時發生問題"
 msgid "Failed to disconnect Germ DM. Error: {0}"
 msgstr "中斷連結 Germ DM 時發生問題。錯誤：{0}"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:151
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:158
 msgid "Failed to duplicate draft"
 msgstr ""
 
@@ -6579,7 +6698,7 @@ msgid "Failed to remove from Starter Pack"
 msgstr "從新手包刪除時發生問題"
 
 #: src/screens/Messages/ConversationSettings/Member.tsx:56
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:76
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:77
 msgid "Failed to remove group chat member"
 msgstr "移除群組對話成員時發生問題"
 
@@ -6596,11 +6715,11 @@ msgstr "無法撤銷您的申請，請再試一次。"
 msgid "Failed to resolve location. Please try again."
 msgstr "存取位置資訊時發生問題，請再試一次。"
 
-#: src/view/com/composer/Composer.tsx:814
+#: src/view/com/composer/Composer.tsx:827
 msgid "Failed to save draft"
 msgstr "儲存草稿時發生問題"
 
-#: src/components/Lightbox/Lightbox.web.tsx:323
+#: src/components/Lightbox/Lightbox.web.tsx:322
 msgid "Failed to save image"
 msgstr "儲存圖片時發生問題"
 
@@ -6652,7 +6771,7 @@ msgstr "將討論串設為靜音時發生問題，請再試一次"
 msgid "Failed to unlock group chat"
 msgstr "解鎖群組對話時發生問題"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:148
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:147
 msgid "Failed to unpin list"
 msgstr "取消釘選列表時發生問題"
 
@@ -6681,8 +6800,8 @@ msgstr "更新通知類別時發生問題"
 msgid "Failed to update settings"
 msgstr "更新設定時發生問題"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:92
-#: src/screens/StarterPack/StarterPackScreen.tsx:604
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:91
+#: src/screens/StarterPack/StarterPackScreen.tsx:608
 msgid "Failed to update Starter Pack opt-out"
 msgstr "更新新手包退出設定時發生問題"
 
@@ -6713,7 +6832,7 @@ msgctxt "tooltip"
 msgid "Favorite"
 msgstr ""
 
-#: src/Navigation.tsx:505
+#: src/Navigation.tsx:511
 msgid "Feature Gate Settings"
 msgstr ""
 
@@ -6724,16 +6843,16 @@ msgid "Feature Gates"
 msgstr ""
 
 #. Heading for a carousel of apps picked by Bluesky.
-#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:71
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:97
 msgid "Featured"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:63
-#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:133
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:69
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:165
 msgid "Featured apps"
 msgstr ""
 
-#: src/Navigation.tsx:384
+#: src/Navigation.tsx:385
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:51
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:86
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:52
@@ -6803,15 +6922,15 @@ msgid "Feedback sent to feed operator"
 msgstr "意見已提交給動態源維護者"
 
 #: src/components/atmosphere/apps/categories.ts:13
-#: src/Navigation.tsx:716
+#: src/Navigation.tsx:722
 #: src/screens/SavedFeeds.tsx:116
 #: src/screens/SavedFeeds.tsx:314
 #: src/screens/Search/SearchResults.tsx:108
-#: src/screens/StarterPack/StarterPackScreen.tsx:212
+#: src/screens/StarterPack/StarterPackScreen.tsx:216
 #: src/view/screens/Feeds.tsx:508
 #: src/view/screens/Profile.tsx:300
-#: src/view/shell/desktop/LeftNav.tsx:788
-#: src/view/shell/Drawer.tsx:611
+#: src/view/shell/desktop/LeftNav.tsx:787
+#: src/view/shell/Drawer.tsx:616
 msgid "Feeds"
 msgstr "動態源"
 
@@ -6912,8 +7031,8 @@ msgstr "去跟隨更多帳號"
 msgid "Find and invite friends"
 msgstr "尋找並邀請朋友"
 
-#: src/Navigation.tsx:617
-#: src/Navigation.tsx:758
+#: src/Navigation.tsx:623
+#: src/Navigation.tsx:764
 msgid "Find Contacts"
 msgstr "尋找聯絡人"
 
@@ -6939,7 +7058,7 @@ msgstr "尋找一些人來跟隨"
 msgid "Find people you know"
 msgstr "尋找您認識的人"
 
-#: src/screens/Search/Shell.tsx:790
+#: src/screens/Search/Shell.tsx:769
 msgid "Find posts, users, and feeds on Bluesky"
 msgstr "在 Bluesky 上尋找貼文、使用者和動態源"
 
@@ -6985,8 +7104,8 @@ msgstr ""
 #. User is not following this account, click to follow
 #. User is not following this account, click to follow
 #: src/components/ProfileCard.tsx:560
-#: src/components/ProfileHoverCard/index.web.tsx:528
-#: src/components/ProfileHoverCard/index.web.tsx:539
+#: src/components/ProfileHoverCard/index.web.tsx:527
+#: src/components/ProfileHoverCard/index.web.tsx:538
 #: src/screens/Messages/ConversationSettings/Member.tsx:170
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:236
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:170
@@ -7033,8 +7152,8 @@ msgstr "跟隨帳號"
 #: src/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard.tsx:187
 #: src/screens/Settings/FindContactsSettings.tsx:475
 #: src/screens/Settings/FindContactsSettings.tsx:485
-#: src/screens/StarterPack/StarterPackScreen.tsx:474
-#: src/screens/StarterPack/StarterPackScreen.tsx:482
+#: src/screens/StarterPack/StarterPackScreen.tsx:478
+#: src/screens/StarterPack/StarterPackScreen.tsx:486
 msgid "Follow all"
 msgstr "全部跟隨"
 
@@ -7099,7 +7218,7 @@ msgid "Followers can join"
 msgstr "跟隨者可以加入"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:316
+#: src/Navigation.tsx:317
 msgid "Followers of @{0} that you know"
 msgstr "您認識的這些人也跟隨了 @{0}"
 
@@ -7111,8 +7230,8 @@ msgstr "您也認識的跟隨者"
 #. User is following this account, click to unfollow
 #. User is following this account, click to unfollow
 #: src/components/ProfileCard.tsx:551
-#: src/components/ProfileHoverCard/index.web.tsx:527
-#: src/components/ProfileHoverCard/index.web.tsx:538
+#: src/components/ProfileHoverCard/index.web.tsx:526
+#: src/components/ProfileHoverCard/index.web.tsx:537
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:227
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:173
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:412
@@ -7151,7 +7270,7 @@ msgstr ""
 msgid "Following feed preferences"
 msgstr "「Following」（跟隨中）動態源選項"
 
-#: src/Navigation.tsx:460
+#: src/Navigation.tsx:466
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
 msgstr "「Following」（跟隨中）動態源選項"
@@ -7195,7 +7314,7 @@ msgstr "若為組織帳號，請使用帳號負責人的出生日期。"
 msgid "For security reasons, we’ll need to send a confirmation code to your email address <0>{currentEmail}</0>."
 msgstr "為了確保您的帳號安全，我們將傳送一組驗證碼到您的電子郵件地址 <0>{currentEmail}</0>。"
 
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:209
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:208
 msgid "For security reasons, you won't be able to view this again. If you lose this app password, you'll need to generate a new one."
 msgstr "為了確保您的帳號安全，將無法再次查看此密碼。如果您不慎丟失了，則需要再產生一個新的密碼。"
 
@@ -7203,7 +7322,7 @@ msgstr "為了確保您的帳號安全，將無法再次查看此密碼。如果
 msgid "For the best experience, we recommend using the theme font."
 msgstr "我們建議使用主題字型，以享有最佳體驗。"
 
-#: src/screens/Atmosphere/AppsTab/index.tsx:65
+#: src/screens/Atmosphere/AppsTab/index.tsx:90
 msgid "For you"
 msgstr ""
 
@@ -7228,8 +7347,8 @@ msgstr "忘記那些無盡的喧擾"
 msgid "Forgot Password"
 msgstr "忘記密碼"
 
-#: src/screens/Login/LoginForm.tsx:407
-#: src/screens/Login/LoginForm.tsx:414
+#: src/screens/Login/LoginForm.tsx:411
+#: src/screens/Login/LoginForm.tsx:418
 msgid "Forgot password?"
 msgstr "忘記密碼？"
 
@@ -7430,13 +7549,13 @@ msgstr "開始吧"
 msgid "Get the Bluesky app"
 msgstr ""
 
-#: src/components/MediaPreview.tsx:188
+#: src/components/MediaPreview.tsx:189
 #: src/components/Post/Embed/VideoEmbed/GifPresentationControls.tsx:93
-#: src/features/postImage/components/StoryImage.tsx:904
+#: src/features/postImage/components/StoryImage.tsx:905
 msgid "GIF"
 msgstr "GIF"
 
-#: src/view/com/composer/Composer.tsx:2936
+#: src/view/com/composer/Composer.tsx:3006
 msgid "GIF uploaded"
 msgstr "GIF 上傳成功"
 
@@ -7475,12 +7594,12 @@ msgstr "返回"
 #: src/screens/List/ListHiddenScreen.tsx:227
 #: src/screens/Profile/ErrorState.tsx:66
 #: src/screens/Profile/ErrorState.tsx:70
-#: src/screens/StarterPack/StarterPackScreen.tsx:923
+#: src/screens/StarterPack/StarterPackScreen.tsx:919
 msgid "Go Back"
 msgstr "返回"
 
 #: src/screens/Onboarding/Layout.tsx:163
-#: src/screens/Onboarding/Layout.tsx:272
+#: src/screens/Onboarding/Layout.tsx:271
 #: src/screens/Signup/BackNextButtons.tsx:36
 msgid "Go back to previous step"
 msgstr "返回上一步"
@@ -7544,11 +7663,11 @@ msgstr "前往動態源"
 msgid "Go to next"
 msgstr "前往下一步"
 
-#: src/components/dms/ConvoMenu.tsx:262
+#: src/components/dms/ConvoMenu.tsx:351
 #: src/screens/Messages/components/MessagesListInfoPanel.tsx:102
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:196
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:209
 #: src/view/shell/desktop/LeftNav.tsx:379
-#: src/view/shell/desktop/LeftNav.tsx:385
+#: src/view/shell/desktop/LeftNav.tsx:384
 msgid "Go to profile"
 msgstr "前往個人檔案"
 
@@ -7556,7 +7675,7 @@ msgstr "前往個人檔案"
 msgid "Go to the group chat named \"{chatName}\""
 msgstr "前往名稱為「{chatName}」的群組對話"
 
-#: src/components/dms/ConvoMenu.tsx:258
+#: src/components/dms/ConvoMenu.tsx:352
 msgid "Go to user's profile"
 msgstr "前往使用者的個人檔案"
 
@@ -7576,6 +7695,8 @@ msgstr "您帳號的直播功能已被停用"
 #: src/screens/PostThread/components/PostViewCount.tsx:177
 #: src/screens/Profile/components/GermButton.tsx:292
 #: src/screens/Profile/components/GermButton.tsx:297
+#: src/screens/TopicFeed.tsx:296
+#: src/screens/TopicFeed.tsx:300
 msgid "Got it"
 msgstr "了解"
 
@@ -7586,8 +7707,8 @@ msgstr "授予權限"
 
 #: src/lib/moderation/useGlobalLabelStrings.ts:41
 #: src/lib/moderation/useGlobalLabelStrings.ts:45
-#: src/view/com/composer/labels/LabelsBtn.tsx:223
-#: src/view/com/composer/labels/LabelsBtn.tsx:229
+#: src/view/com/composer/labels/LabelsBtn.tsx:226
+#: src/view/com/composer/labels/LabelsBtn.tsx:232
 msgid "Graphic Media"
 msgstr "敏感/寫實媒體"
 
@@ -7629,7 +7750,7 @@ msgctxt "toast"
 msgid "Group chat name updated"
 msgstr "已更新群組對話名稱"
 
-#: src/Navigation.tsx:685
+#: src/Navigation.tsx:691
 #: src/screens/Messages/ConversationSettings/index.tsx:111
 msgid "Group chat settings"
 msgstr "群組對話設定"
@@ -7727,7 +7848,7 @@ msgstr "有害或高風險活動"
 msgid "Harming or endangering minors"
 msgstr "傷害或危及未成年人安全"
 
-#: src/Navigation.tsx:669
+#: src/Navigation.tsx:675
 msgid "Hashtag"
 msgstr "主題標籤"
 
@@ -7765,7 +7886,7 @@ msgstr "由 Bluesky 保留 7 天以防止濫用，並在之後刪除"
 msgid "Help people know you're not a bot by uploading a picture or creating an avatar."
 msgstr "透過上傳圖片或建立大頭貼照，讓大家知道您不是機器人。"
 
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:188
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:187
 msgid "Here is your app password!"
 msgstr "以下是您的應用程式專用密碼！"
 
@@ -7934,11 +8055,11 @@ msgstr "抱歉，我們無法載入該內容管理服務。"
 msgid "Hold up! We’re gradually giving access to video, and you’re still waiting in line. Check back soon!"
 msgstr "等一下！我們正在逐步開放上傳影片功能。您還在等候名單中，請稍後再回來看看！"
 
-#: src/Navigation.tsx:1050
-#: src/Navigation.tsx:1071
+#: src/Navigation.tsx:1056
+#: src/Navigation.tsx:1077
 #: src/view/shell/bottom-bar/BottomBar.tsx:200
-#: src/view/shell/desktop/LeftNav.tsx:729
-#: src/view/shell/Drawer.tsx:503
+#: src/view/shell/desktop/LeftNav.tsx:728
+#: src/view/shell/Drawer.tsx:508
 msgid "Home"
 msgstr "首頁"
 
@@ -7949,16 +8070,16 @@ msgstr "主機："
 #: src/components/dialogs/ServerInput.tsx:147
 #: src/screens/Login/components/HostingProviderDialog.tsx:159
 #: src/screens/Login/ForgotPasswordForm.tsx:84
-#: src/screens/Login/LoginForm.tsx:603
+#: src/screens/Login/LoginForm.tsx:607
 msgid "Hosting provider"
 msgstr "託管服務提供者"
 
 #. placeholder {0}: toNiceHostingUrl(state.pdsUrl)
-#: src/screens/Login/LoginForm.tsx:599
+#: src/screens/Login/LoginForm.tsx:603
 msgid "Hosting provider: {0}"
 msgstr "託管服務提供者：{0}"
 
-#: src/screens/Login/LoginForm.tsx:601
+#: src/screens/Login/LoginForm.tsx:605
 msgid "Hosting provider: Bluesky"
 msgstr "託管服務提供者：Bluesky"
 
@@ -8006,7 +8127,7 @@ msgstr "我在 Bluesky 上的帳號是 {0} - 快來加入我的行列吧! https:
 msgid "Icon"
 msgstr ""
 
-#: src/components/Lightbox/Lightbox.web.tsx:252
+#: src/components/Lightbox/Lightbox.web.tsx:251
 msgid "If alt text is long, toggles alt text expanded state"
 msgstr "替代文字過長時，切換替代文字的展開狀態"
 
@@ -8026,7 +8147,7 @@ msgstr "若您為所在國家法律定義之未成年者，則您的父母或法
 msgid "If you believe your birthdate is incorrect, you can update it by <0>clicking here</0>."
 msgstr "如果您認為設定的出生日期不正確，可以<0>點一下這裡</0>來更新。"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:331
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:302
 msgid "If you delete this list, you won't be able to recover it."
 msgstr "一旦您刪除這個列表，以後將無法再恢復。"
 
@@ -8081,7 +8202,7 @@ msgstr "圖片 {0}"
 #. placeholder {1}: images.length
 #. placeholder {1}: imgs.length
 #: src/components/images/Gallery/index.tsx:213
-#: src/components/Lightbox/Lightbox.web.tsx:267
+#: src/components/Lightbox/Lightbox.web.tsx:266
 msgid "Image {0} of {1}"
 msgstr "第 {0} 張圖片（共 {1} 張）"
 
@@ -8118,9 +8239,9 @@ msgstr "您在內容篩選設定中選擇隱藏了此類圖片。"
 msgid "Image is unavailable."
 msgstr "無法顯示圖片。"
 
-#: src/components/Lightbox/chrome/ImageMenu.tsx:105
-#: src/components/Lightbox/Lightbox.web.tsx:271
-#: src/components/Lightbox/Lightbox.web.tsx:279
+#: src/components/Lightbox/chrome/ImageMenu.tsx:22
+#: src/components/Lightbox/Lightbox.web.tsx:270
+#: src/components/Lightbox/Lightbox.web.tsx:278
 msgid "Image options"
 msgstr "圖片選項"
 
@@ -8161,6 +8282,18 @@ msgstr "匯入聯絡人或邀請您的朋友"
 #: src/screens/Settings/FindContactsSettings.tsx:545
 msgid "Imported on {0}"
 msgstr "已於 {0} 匯入"
+
+#. Indicates the topic a post was posted in, as in 'in Photography'.
+#: src/components/Post/PostTopic.tsx:74
+msgctxt "Post topic"
+msgid "in {topicName}"
+msgstr ""
+
+#. Indicates the selected topic for a new post, as in 'in Photography'.
+#: src/view/com/composer/topics/TopicButton.tsx:115
+msgctxt "Composer topic"
+msgid "in <0>{value}</0>"
+msgstr ""
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:283
 msgid "In order to provide an age-appropriate experience, we need to know your birthdate. This is a one-time thing, and your data will be kept private."
@@ -8371,7 +8504,7 @@ msgstr "邀請碼無效。請檢查是否輸入正確，然後再試一次。"
 
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:460
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:441
-#: src/view/shell/Drawer.tsx:148
+#: src/view/shell/Drawer.tsx:147
 msgid "Invite friends"
 msgstr "邀請朋友"
 
@@ -8428,7 +8561,7 @@ msgstr "使用這個新手包來邀請更多人吧！"
 msgid "Invite your friends to follow your favorite feeds and people"
 msgstr "邀請朋友跟隨您喜歡的動態源和人物"
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:157
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:172
 msgid "Invited"
 msgstr "已邀請"
 
@@ -8454,7 +8587,7 @@ msgid "It's just you right now! Add more people to your starter pack by searchin
 msgstr "現在新手包裡只有您一個人！使用上面的搜尋功能，將更多人新增到您的新手包中。"
 
 #. placeholder {0}: videoState.jobId
-#: src/view/com/composer/Composer.tsx:2872
+#: src/view/com/composer/Composer.tsx:2942
 msgid "Job ID: {0}"
 msgstr "作業 ID：{0}"
 
@@ -8465,8 +8598,8 @@ msgstr "加入"
 
 #: src/screens/StarterPack/StarterPackLandingScreen.tsx:202
 #: src/screens/StarterPack/StarterPackLandingScreen.tsx:207
-#: src/screens/StarterPack/StarterPackScreen.tsx:500
-#: src/screens/StarterPack/StarterPackScreen.tsx:510
+#: src/screens/StarterPack/StarterPackScreen.tsx:504
+#: src/screens/StarterPack/StarterPackScreen.tsx:514
 msgid "Join Bluesky"
 msgstr "加入 Bluesky"
 
@@ -8498,9 +8631,9 @@ msgstr ""
 msgid "Journalism"
 msgstr "記者"
 
-#: src/view/com/composer/Composer.tsx:1704
-#: src/view/com/composer/Composer.tsx:1719
-#: src/view/com/composer/drafts/DraftsButton.tsx:135
+#: src/view/com/composer/Composer.tsx:1734
+#: src/view/com/composer/Composer.tsx:1749
+#: src/view/com/composer/drafts/DraftsButton.tsx:138
 msgid "Keep editing"
 msgstr "繼續編輯"
 
@@ -8545,16 +8678,16 @@ msgid "Labeled by the author."
 msgstr "由發布者標記。"
 
 #: src/screens/Settings/MiscellaneousSettings.tsx:297
-#: src/screens/StarterPack/StarterPackScreen.tsx:211
+#: src/screens/StarterPack/StarterPackScreen.tsx:215
 msgid "Labelers"
 msgstr ""
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:84
+#: src/view/com/composer/labels/LabelsBtn.tsx:87
 #: src/view/screens/Profile.tsx:292
 msgid "Labels"
 msgstr "標記"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:82
+#: src/view/com/composer/labels/LabelsBtn.tsx:85
 msgid "Labels added"
 msgstr "已加入標記"
 
@@ -8571,7 +8704,7 @@ msgstr "套用至此貼文的標記"
 msgid "Labels are annotations on users and content. They can be used to hide, warn, and categorize the network."
 msgstr "標記可用於隱藏、警告或分類使用者和內容。"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:143
+#: src/view/com/composer/labels/LabelsBtn.tsx:146
 msgid "Labels can be added when editing a post, but not removed."
 msgstr ""
 
@@ -8591,7 +8724,7 @@ msgstr "語言"
 msgid "Language changed"
 msgstr ""
 
-#: src/Navigation.tsx:289
+#: src/Navigation.tsx:290
 msgid "Language Settings"
 msgstr "語言設定"
 
@@ -8616,11 +8749,11 @@ msgid "Last initiated just now"
 msgstr "最後一次請求於不久前"
 
 #. Heading for the apps that most recently joined Bluesky.
-#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:47
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:126
 #: src/screens/Hashtag.tsx:99
 #: src/screens/Post/PostQuotes.tsx:90
 #: src/screens/Search/SearchResults.tsx:90
-#: src/screens/Topic.tsx:66
+#: src/screens/TopicFeed.tsx:100
 msgid "Latest"
 msgstr "最新"
 
@@ -8732,10 +8865,8 @@ msgstr "離開對話"
 
 #: src/components/dms/AfterReportConversationDialog.tsx:233
 #: src/components/dms/AfterReportConversationDialog.tsx:237
-#: src/components/dms/ConvoMenu.tsx:236
-#: src/components/dms/ConvoMenu.tsx:240
-#: src/components/dms/ConvoMenu.tsx:308
-#: src/components/dms/ConvoMenu.tsx:312
+#: src/components/dms/ConvoMenu.tsx:329
+#: src/components/dms/ConvoMenu.tsx:330
 #: src/components/dms/LeaveConvoPrompt.tsx:61
 msgid "Leave conversation"
 msgstr "離開對話"
@@ -8810,10 +8941,10 @@ msgstr "喜歡"
 msgid "Like ({0, plural, one {# like} other {# likes}})"
 msgstr "喜歡（{0, plural, other {# 個喜歡}}）"
 
-#: src/components/PostControls/RepostButton.tsx:174
 #: src/components/PostControls/RepostButton.tsx:181
-#: src/components/PostControls/RepostButtonMenu.tsx:85
-#: src/components/PostControls/RepostButtonMenu.tsx:88
+#: src/components/PostControls/RepostButton.tsx:188
+#: src/components/PostControls/RepostButtonMenu.tsx:84
+#: src/components/PostControls/RepostButtonMenu.tsx:87
 msgid "Like & Repost"
 msgstr ""
 
@@ -8842,8 +8973,8 @@ msgstr "對此動態源表示喜歡"
 msgid "Like this labeler"
 msgstr "對此標記服務表示喜歡"
 
-#: src/Navigation.tsx:389
-#: src/Navigation.tsx:394
+#: src/Navigation.tsx:390
+#: src/Navigation.tsx:395
 msgid "Liked by"
 msgstr "表示喜歡的使用者"
 
@@ -8924,7 +9055,7 @@ msgstr ""
 msgid "Link copied – paste it in {label}"
 msgstr ""
 
-#: src/components/Lightbox/Lightbox.web.tsx:306
+#: src/components/Lightbox/Lightbox.web.tsx:305
 msgid "Link copied to clipboard"
 msgstr "已複製連結至剪貼簿"
 
@@ -8948,7 +9079,7 @@ msgstr ""
 msgid "Links to these sites show as a green support button."
 msgstr ""
 
-#: src/Navigation.tsx:322
+#: src/Navigation.tsx:323
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:50
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:91
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:50
@@ -8966,7 +9097,7 @@ msgstr ""
 msgid "List avatar"
 msgstr "列表封面圖片"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:48
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:44
 msgctxt "toast"
 msgid "List blocked"
 msgstr "成功封鎖列表"
@@ -8998,7 +9129,7 @@ msgstr "已建立列表，但加入部分成員時發生問題"
 msgid "List creator"
 msgstr "列表建立者"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:130
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:129
 msgctxt "toast"
 msgid "List deleted"
 msgstr "成功刪除列表"
@@ -9023,7 +9154,7 @@ msgstr "隱藏列表"
 msgid "List must have a name."
 msgstr "請為列表選擇名稱。"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:33
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:31
 msgctxt "toast"
 msgid "List muted"
 msgstr "成功靜音列表"
@@ -9041,23 +9172,23 @@ msgid "List unavailable"
 msgstr ""
 
 #: src/screens/ProfileList/components/Header.tsx:120
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:169
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:168
 msgctxt "toast"
 msgid "List unblocked"
 msgstr "成功解除封鎖列表"
 
 #: src/screens/ProfileList/components/Header.tsx:106
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:157
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:156
 msgctxt "toast"
 msgid "List unmuted"
 msgstr "成功取消靜音列表"
 
-#: src/Navigation.tsx:223
+#: src/Navigation.tsx:224
 #: src/view/screens/Lists.tsx:60
 #: src/view/screens/Profile.tsx:293
 #: src/view/screens/Profile.tsx:302
-#: src/view/shell/desktop/LeftNav.tsx:796
-#: src/view/shell/Drawer.tsx:626
+#: src/view/shell/desktop/LeftNav.tsx:795
+#: src/view/shell/Drawer.tsx:631
 msgid "Lists"
 msgstr "列表"
 
@@ -9128,11 +9259,11 @@ msgstr ""
 msgid "Livestream by {authorName}"
 msgstr ""
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:216
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:224
 msgid "Load All"
 msgstr ""
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:206
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:214
 msgid "Load all drafts"
 msgstr ""
 
@@ -9152,11 +9283,11 @@ msgid "Load new notifications"
 msgstr "載入更多通知"
 
 #: src/components/NewPostsPill/index.tsx:168
-#: src/features/followingV2/home/FeedPage.tsx:198
+#: src/features/followingV2/home/FeedPage.tsx:197
 #: src/screens/CustomFeed/index.tsx:208
 #: src/screens/Profile/Sections/Feed.tsx:121
 #: src/screens/ProfileList/FeedSection.tsx:113
-#: src/view/com/feeds/FeedPage.tsx:201
+#: src/view/com/feeds/FeedPage.tsx:200
 msgid "Load new posts"
 msgstr "載入更多貼文"
 
@@ -9169,7 +9300,7 @@ msgstr "載入來自您跟隨之使用者的貼文"
 msgid "Load older actions"
 msgstr ""
 
-#: src/screens/Atmosphere/AppsTab/index.tsx:143
+#: src/screens/Atmosphere/AppsTab/index.tsx:200
 msgid "Loading Atmosphere content"
 msgstr ""
 
@@ -9178,7 +9309,7 @@ msgctxt "placeholder"
 msgid "Loading chat…"
 msgstr "正在載入對話……"
 
-#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:89
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:96
 msgid "Loading featured apps"
 msgstr ""
 
@@ -9198,11 +9329,23 @@ msgstr ""
 msgid "Loading post interaction settings..."
 msgstr "正在載入貼文互動設定……"
 
-#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:125
+#: src/screens/Search/components/SearchHistory.tsx:101
+msgid "Loading profile…"
+msgstr ""
+
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:155
 msgid "Loading recommended publications"
 msgstr ""
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:214
+#: src/components/FeedInterstitials.tsx:382
+msgid "Loading suggested profiles"
+msgstr ""
+
+#: src/view/com/composer/topics/TopicButton.tsx:342
+msgid "Loading topics"
+msgstr ""
+
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:222
 #: src/view/com/composer/text-input/mobile/Autocomplete.tsx:60
 msgid "Loading..."
 msgstr "載入中……"
@@ -9235,7 +9378,7 @@ msgstr "鎖定此群組對話"
 msgid "Locked"
 msgstr "已鎖定"
 
-#: src/Navigation.tsx:419
+#: src/Navigation.tsx:425
 msgid "Log"
 msgstr "記錄檔"
 
@@ -9248,7 +9391,7 @@ msgid "Logo by @sawaratsuki.bsky.social"
 msgstr "網站標誌由 @sawaratsuki.bsky.social 繪製"
 
 #: src/view/shell/desktop/RightNav.tsx:148
-#: src/view/shell/Drawer.tsx:831
+#: src/view/shell/Drawer.tsx:836
 msgid "Logo by <0>@sawaratsuki.bsky.social</0>"
 msgstr "網站標誌由 <0>@sawaratsuki.bsky.social</0> 繪製"
 
@@ -9258,7 +9401,7 @@ msgid "Long press to open tag menu for {0}"
 msgstr "長按以開啟 {0} 的標籤選單"
 
 #. Under the “Recommended publications” heading in the Activity feed.
-#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:39
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:67
 msgid "Longform writing across many platforms"
 msgstr ""
 
@@ -9366,8 +9509,8 @@ msgstr "將所有檢舉標示為已讀"
 msgid "Mark all requests as read"
 msgstr "將所有邀請標示為已讀"
 
-#: src/components/dms/ConvoMenu.tsx:248
-#: src/components/dms/ConvoMenu.tsx:252
+#: src/components/dms/ConvoMenu.tsx:343
+#: src/components/dms/ConvoMenu.tsx:344
 msgid "Mark as read"
 msgstr "標示為已讀"
 
@@ -9405,15 +9548,15 @@ msgstr "媒體"
 
 #. Example: "Media stored on John's iPhone"
 #. placeholder {0}: draft.draft.deviceName
-#: src/view/com/composer/drafts/DraftItem.tsx:142
+#: src/view/com/composer/drafts/DraftItem.tsx:159
 msgid "Media stored on {0}"
 msgstr "媒體儲存於 {0}"
 
-#: src/view/com/composer/drafts/DraftItem.tsx:140
+#: src/view/com/composer/drafts/DraftItem.tsx:157
 msgid "Media stored on another device"
 msgstr "媒體儲存於其他裝置"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:238
+#: src/view/com/composer/labels/LabelsBtn.tsx:241
 msgid "Media that may be disturbing or inappropriate for some audiences."
 msgstr "可能會使部分受眾感到不安或造成不適的媒體內容。"
 
@@ -9465,7 +9608,7 @@ msgstr "提及這些使用者"
 msgid "Menu"
 msgstr "選單"
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:205
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:217
 msgctxt "action"
 msgid "Message"
 msgstr "訊息"
@@ -9480,7 +9623,7 @@ msgstr "訊息"
 msgid "Message {0}"
 msgstr "傳送訊息給 {0}"
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:201
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:213
 msgid "Message {displayName}"
 msgstr "傳送訊息給 {displayName}"
 
@@ -9525,7 +9668,7 @@ msgid "Message options"
 msgstr "訊息選項"
 
 #: src/lib/notifications/channels.ts:55
-#: src/Navigation.tsx:1065
+#: src/Navigation.tsx:1071
 msgid "Messages"
 msgstr "訊息"
 
@@ -9554,7 +9697,7 @@ msgstr "輕度騷擾或霸凌"
 msgid "Miscellaneous"
 msgstr ""
 
-#: src/Navigation.tsx:489
+#: src/Navigation.tsx:495
 msgid "Miscellaneous Settings"
 msgstr ""
 
@@ -9562,7 +9705,7 @@ msgstr ""
 msgid "Misleading"
 msgstr "不實資訊"
 
-#: src/view/com/composer/drafts/DraftItem.tsx:154
+#: src/view/com/composer/drafts/DraftItem.tsx:171
 msgid "Missing media"
 msgstr "缺失媒體檔案"
 
@@ -9570,12 +9713,12 @@ msgstr "缺失媒體檔案"
 msgid "Mixed content and sizes"
 msgstr ""
 
-#: src/Navigation.tsx:238
+#: src/Navigation.tsx:239
 msgid "Mod inbox settings"
 msgstr "審核收件匣設定"
 
 #: src/lib/notifications/channels.ts:69
-#: src/Navigation.tsx:228
+#: src/Navigation.tsx:229
 #: src/screens/Moderation/index.tsx:102
 msgid "Moderation"
 msgstr "內容管理"
@@ -9584,7 +9727,7 @@ msgstr "內容管理"
 msgid "Moderation details"
 msgstr "內容管理詳情"
 
-#: src/Navigation.tsx:233
+#: src/Navigation.tsx:234
 #: src/screens/Moderation/index.tsx:299
 #: src/screens/ModerationInbox/index.tsx:109
 msgid "Moderation inbox"
@@ -9625,7 +9768,7 @@ msgstr "成功更新內容管理列表"
 msgid "Moderation lists"
 msgstr "內容管理列表"
 
-#: src/Navigation.tsx:253
+#: src/Navigation.tsx:254
 #: src/view/screens/ModerationModlists.tsx:60
 msgid "Moderation Lists"
 msgstr "內容管理列表"
@@ -9639,7 +9782,7 @@ msgstr ""
 msgid "moderation settings"
 msgstr "內容管理設定"
 
-#: src/Navigation.tsx:404
+#: src/Navigation.tsx:405
 msgid "Moderation states"
 msgstr "內容管理狀態"
 
@@ -9668,13 +9811,25 @@ msgstr ""
 msgid "More feeds"
 msgstr "更多動態源"
 
+#: src/screens/PostThread/components/PostTopicCard.tsx:52
+msgid "More in this topic"
+msgstr ""
+
+#: src/screens/PostThread/components/PostTopicCard.tsx:33
+msgid "More in this topic: {topic}"
+msgstr ""
+
+#: src/screens/PostThread/components/PostTopicCard.tsx:32
+msgid "More in this topic: {topic}, {countLabel}"
+msgstr ""
+
 #: src/view/com/composer/select-language/PostLanguageSelect.tsx:124
 #: src/view/com/composer/select-language/PostLanguageSelect.tsx:127
 msgid "More languages..."
 msgstr "更多語言……"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:181
-#: src/view/com/composer/drafts/DraftItem.tsx:213
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:180
+#: src/view/com/composer/drafts/DraftItem.tsx:231
 #: src/view/com/profile/ProfileMenu.tsx:313
 #: src/view/com/profile/ProfileMenu.tsx:319
 msgid "More options"
@@ -9684,7 +9839,7 @@ msgstr "更多選項"
 msgid "More ways to share"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:436
+#: src/features/polls/PollEditor.tsx:440
 msgid "Move down"
 msgstr ""
 
@@ -9704,7 +9859,7 @@ msgstr "上移動態源"
 msgid "Move later"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:435
+#: src/features/polls/PollEditor.tsx:439
 msgid "Move up"
 msgstr ""
 
@@ -9744,13 +9899,12 @@ msgstr "靜音 {0}"
 msgid "Mute account"
 msgstr "靜音帳號"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:83
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:86
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:76
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:78
 msgid "Mute accounts"
 msgstr "靜音帳號"
 
-#: src/components/dms/ConvoMenu.tsx:267
-#: src/components/dms/ConvoMenu.tsx:274
+#: src/components/dms/ConvoMenu.tsx:357
 msgid "Mute conversation"
 msgstr "靜音對話"
 
@@ -9758,11 +9912,11 @@ msgstr "靜音對話"
 msgid "Mute in:"
 msgstr "模式："
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:109
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:95
 msgid "Mute list"
 msgstr "靜音列表"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:104
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:92
 msgid "Mute these accounts?"
 msgstr "要靜音這些帳號嗎？"
 
@@ -9812,7 +9966,7 @@ msgstr "已靜音"
 msgid "Muted accounts"
 msgstr "已靜音帳號"
 
-#: src/Navigation.tsx:258
+#: src/Navigation.tsx:259
 #: src/view/screens/ModerationMutedAccounts.tsx:107
 msgid "Muted Accounts"
 msgstr "已靜音帳號"
@@ -9830,7 +9984,7 @@ msgstr "被「{0}」靜音"
 msgid "Muted words & tags"
 msgstr "靜音字詞和標籤"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:106
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:93
 msgid "Muting is private. Muted accounts can interact with you, but you will not see their posts or receive notifications from them."
 msgstr "您靜音的帳號僅對自己可見。他們仍然可以與您互動，但您將不會再看到他們的貼文及通知。"
 
@@ -9871,7 +10025,7 @@ msgstr ""
 msgid "Native tailors"
 msgstr ""
 
-#: src/Navigation.tsx:537
+#: src/Navigation.tsx:543
 #: src/screens/Settings/ViewTailorSettings/index.tsx:131
 #: src/screens/Settings/ViewTailorSettings/NativeExclusives.tsx:29
 msgid "Native Tailors"
@@ -9894,11 +10048,11 @@ msgstr "前往新手包"
 
 #: src/screens/Login/ForgotPasswordForm.tsx:148
 #: src/screens/Login/ForgotPasswordForm.tsx:173
-#: src/screens/Login/LoginForm.tsx:535
+#: src/screens/Login/LoginForm.tsx:539
 msgid "Navigates to the next screen"
 msgstr "前往下一個畫面"
 
-#: src/view/shell/Drawer.tsx:119
+#: src/view/shell/Drawer.tsx:118
 msgid "Navigates to your profile"
 msgstr "前往您的個人檔案"
 
@@ -10022,10 +10176,10 @@ msgstr "新密碼"
 msgid "New post"
 msgstr "新貼文"
 
-#: src/features/followingV2/home/FeedPage.tsx:209
+#: src/features/followingV2/home/FeedPage.tsx:208
 #: src/screens/Notifications/index.tsx:87
-#: src/view/com/feeds/FeedPage.tsx:212
-#: src/view/shell/desktop/LeftNav.tsx:661
+#: src/view/com/feeds/FeedPage.tsx:211
+#: src/view/shell/desktop/LeftNav.tsx:660
 msgctxt "action"
 msgid "New post"
 msgstr "新貼文"
@@ -10071,7 +10225,7 @@ msgstr ""
 msgid "New Starter Pack"
 msgstr "建立新手包"
 
-#: src/screens/Login/LoginForm.tsx:549
+#: src/screens/Login/LoginForm.tsx:553
 msgid "New to Bluesky? <0>Sign up</0>"
 msgstr "第一次使用 Bluesky？<0>註冊</0>"
 
@@ -10101,8 +10255,8 @@ msgstr "新聞"
 #: src/screens/Login/SetNewPasswordForm.tsx:156
 #: src/screens/Onboarding/StepFinished/index.tsx:336
 #: src/screens/Onboarding/StepFinished/index.tsx:345
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:158
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:166
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:157
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:165
 #: src/screens/Signup/BackNextButtons.tsx:68
 #: src/screens/Signup/StepSelectProvider/index.tsx:248
 #: src/screens/Signup/StepSelectProvider/index.tsx:252
@@ -10147,7 +10301,7 @@ msgstr "無廣告、無侵入式追蹤，更沒有成癮性設計。Bluesky 尊�
 msgid "No app passwords yet"
 msgstr "目前還沒有應用程式專用密碼"
 
-#: src/screens/Atmosphere/AppsTab/index.tsx:209
+#: src/screens/Atmosphere/AppsTab/index.tsx:257
 msgid "No apps in this category yet."
 msgstr ""
 
@@ -10177,7 +10331,7 @@ msgstr "目前還沒有自訂動態源"
 msgid "No DNS Panel"
 msgstr "無 DNS 控制台"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:300
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:308
 msgid "No drafts yet"
 msgstr "目前還沒有草稿"
 
@@ -10476,7 +10630,7 @@ msgstr "此功能無法在這個平台上使用。"
 msgid "Not followed by anyone you’re following"
 msgstr "沒有被任何您認識的人跟隨"
 
-#: src/Navigation.tsx:208
+#: src/Navigation.tsx:209
 #: src/view/screens/Profile.tsx:160
 msgid "Not Found"
 msgstr "找不到"
@@ -10493,7 +10647,7 @@ msgstr "注意：Bluesky 是 Atmosphere (一個開放的公共網路) 的一部�
 msgid "Note: This post is only visible to logged-in users."
 msgstr "註：這則貼文僅限已登入的使用者可以檢視。"
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:335
+#: src/screens/Atmosphere/ActivityTab/index.tsx:352
 msgid "Nothing here yet. Check back soon."
 msgstr ""
 
@@ -10501,14 +10655,14 @@ msgstr ""
 msgid "Nothing saved yet"
 msgstr "還沒有收藏任何內容"
 
-#: src/Navigation.tsx:248
+#: src/Navigation.tsx:249
 #: src/screens/ModerationInbox/Notice.tsx:130
 msgid "Notice"
 msgstr "通知"
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:72
-#: src/Navigation.tsx:624
-#: src/Navigation.tsx:711
+#: src/Navigation.tsx:630
+#: src/Navigation.tsx:717
 #: src/screens/Notifications/index.tsx:666
 msgid "Notification settings"
 msgstr "通知設定"
@@ -10524,8 +10678,8 @@ msgstr ""
 msgid "Notification sounds"
 msgstr "通知音效"
 
-#: src/Navigation.tsx:706
-#: src/Navigation.tsx:1060
+#: src/Navigation.tsx:712
+#: src/Navigation.tsx:1066
 #: src/screens/Messages/Settings.tsx:260
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:660
@@ -10533,8 +10687,8 @@ msgstr "通知音效"
 #: src/screens/Settings/Settings.tsx:224
 #: src/screens/Settings/Settings.tsx:227
 #: src/view/shell/bottom-bar/BottomBar.tsx:283
-#: src/view/shell/desktop/LeftNav.tsx:752
-#: src/view/shell/Drawer.tsx:556
+#: src/view/shell/desktop/LeftNav.tsx:751
+#: src/view/shell/Drawer.tsx:561
 msgid "Notifications"
 msgstr "通知"
 
@@ -10546,7 +10700,7 @@ msgstr "剛剛"
 msgid "NSFW Account Labels"
 msgstr ""
 
-#: src/Navigation.tsx:545
+#: src/Navigation.tsx:551
 msgid "NSFW Label Settings"
 msgstr ""
 
@@ -10555,8 +10709,8 @@ msgstr ""
 msgid "NSFW Labels"
 msgstr ""
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:172
-#: src/view/com/composer/labels/LabelsBtn.tsx:177
+#: src/view/com/composer/labels/LabelsBtn.tsx:175
+#: src/view/com/composer/labels/LabelsBtn.tsx:180
 msgid "Nudity"
 msgstr "裸露"
 
@@ -10602,7 +10756,7 @@ msgstr "好的"
 #: src/components/PetAccountAlert.tsx:57
 #: src/features/editPost/EditPostComposer.tsx:467
 #: src/screens/Login/PasswordUpdatedForm.tsx:35
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:784
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:826
 msgid "Okay"
 msgstr "了解"
 
@@ -10654,27 +10808,27 @@ msgstr "選擇的部分對象選擇不接受群組聊天。"
 msgid "One of the selected recipients has blocked you and cannot be messaged."
 msgstr "選擇的部分對象已封鎖您，無法傳送訊息。"
 
-#: src/view/com/composer/Composer.tsx:1032
+#: src/view/com/composer/Composer.tsx:1045
 msgid "One or more GIFs is missing alt text."
 msgstr "至少有一張 GIF 缺少了替代文字。"
 
-#: src/view/com/composer/Composer.tsx:1029
+#: src/view/com/composer/Composer.tsx:1042
 msgid "One or more images is missing alt text."
 msgstr "至少有一張圖片缺少了替代文字。"
 
-#: src/view/com/composer/SelectMediaButton.tsx:429
+#: src/view/com/composer/SelectMediaButton.tsx:432
 msgid "One or more of your selected files are not supported."
 msgstr "至少有一個選擇的檔案為不支援的格式。"
 
-#: src/view/com/composer/SelectMediaButton.tsx:452
+#: src/view/com/composer/SelectMediaButton.tsx:455
 msgid "One or more of your selected files are too large. Maximum size is {VIDEO_MAX_SIZE_MB} MB."
 msgstr "至少有一個選擇的檔案太大了。最大檔案尺寸為 {VIDEO_MAX_SIZE_MB} MB。"
 
-#: src/view/com/composer/Composer.tsx:825
+#: src/view/com/composer/Composer.tsx:838
 msgid "One or more posts are too long to save as a draft. {MAX_DRAFT_GRAPHEME_LENGTH, plural, one {The maximum number of characters is # character.} other {The maximum number of characters is # characters.}}"
 msgstr "有一則或多則貼文內容過長，無法儲存為草稿。{MAX_DRAFT_GRAPHEME_LENGTH, plural, other {字數上限為 # 個字元。}}"
 
-#: src/view/com/composer/Composer.tsx:1039
+#: src/view/com/composer/Composer.tsx:1052
 msgid "One or more videos is missing alt text."
 msgstr "至少有一段影片缺少了替代文字。"
 
@@ -10691,7 +10845,7 @@ msgstr "只有{0}可以回覆。"
 #. placeholder {0}: result.accepted.length
 #. placeholder {1}: next.length
 #. placeholder {2}: next.length
-#: src/view/com/composer/Composer.tsx:250
+#: src/view/com/composer/Composer.tsx:260
 msgid "Only {0} of {1} {2, plural, one {image} other {images}} added; limit is {MAX_GALLERY_IMAGES}"
 msgstr "僅會保留前 {0} {2, plural, other {張圖片}}（您上傳了 {1} 張）；上限為 {MAX_GALLERY_IMAGES} 張圖片"
 
@@ -10717,7 +10871,7 @@ msgstr "只有跟隨者可以加入此群組對話。"
 msgid "Only followers who I follow"
 msgstr "僅限我回跟的跟隨者"
 
-#: src/lib/media/picker.shared.ts:35
+#: src/lib/media/picker.shared.ts:74
 msgid "Only image files are supported"
 msgstr "僅支援圖片檔案"
 
@@ -10789,7 +10943,7 @@ msgstr "開啟進階搜尋選項"
 msgid "Open avatar creator"
 msgstr "開啟大頭貼照建立工具"
 
-#: src/view/com/feeds/ComposerPrompt.tsx:215
+#: src/components/ComposerPromptMediaActions.tsx:138
 msgid "Open camera"
 msgstr "開啟相機"
 
@@ -10800,7 +10954,7 @@ msgstr "開啟相機"
 msgid "Open chat"
 msgstr "開啟對話"
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:144
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:159
 msgid "Open chat member options for {displayName}"
 msgstr "開啟 {displayName} 的對話成員選項列表"
 
@@ -10813,7 +10967,7 @@ msgstr ""
 msgid "Open conversation options"
 msgstr "開啟對話選項"
 
-#: src/view/com/composer/drafts/DraftItem.tsx:80
+#: src/view/com/composer/drafts/DraftItem.tsx:86
 msgid "Open draft"
 msgstr "開啟草稿"
 
@@ -10822,7 +10976,7 @@ msgid "Open drawer menu"
 msgstr "開啟側邊選單"
 
 #: src/screens/Messages/components/MessageComposer.tsx:268
-#: src/view/com/composer/Composer.tsx:2498
+#: src/view/com/composer/Composer.tsx:2568
 msgid "Open emoji picker"
 msgstr "開啟表情符號選擇器"
 
@@ -10961,7 +11115,8 @@ msgstr "開啟分享選單"
 msgid "Open starter pack"
 msgstr ""
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:631
+#: src/screens/StarterPack/StarterPackScreen.tsx:630
+#: src/screens/StarterPack/StarterPackScreen.tsx:635
 msgid "Open Starter Pack menu"
 msgstr "開啟新手包選單"
 
@@ -10992,7 +11147,7 @@ msgstr "開啟 {displayName} 動態源"
 msgid "Opens a date picker"
 msgstr ""
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:78
+#: src/view/com/composer/labels/LabelsBtn.tsx:81
 msgid "Opens a dialog to add a content warning to your post"
 msgstr "開啟對話框來向您的貼文加入內容警告"
 
@@ -11004,7 +11159,7 @@ msgstr ""
 msgid "Opens a dialog to change the app server"
 msgstr ""
 
-#: src/screens/Login/LoginForm.tsx:589
+#: src/screens/Login/LoginForm.tsx:593
 msgid "Opens a dialog to change the hosting provider you sign in to"
 msgstr "開啟對話框來變更您登入的託管服務提供者"
 
@@ -11057,12 +11212,12 @@ msgstr "開啟變更帳號代碼對話框"
 msgid "Opens composer"
 msgstr "開啟編輯器"
 
-#: src/view/com/feeds/ComposerPrompt.tsx:216
+#: src/components/ComposerPromptMediaActions.tsx:139
 msgid "Opens device camera"
 msgstr "開啟裝置相機"
 
 #. Accessibility hint for button in composer to add images, a video, or a GIF to a post.
-#: src/view/com/composer/SelectMediaButton.tsx:526
+#: src/view/com/composer/SelectMediaButton.tsx:529
 msgid "Opens device gallery to select up to {MAX_GALLERY_IMAGES, plural, other {# images}}, or a single video or GIF."
 msgstr "開啟裝置相簿以選擇最多 {MAX_GALLERY_IMAGES, plural, other {# 張圖片}}、一段影片或一張 GIF。"
 
@@ -11082,7 +11237,7 @@ msgstr "開啟登入現有 Bluesky 帳號的流程"
 msgid "Opens full image"
 msgstr "開啟完整圖片"
 
-#: src/view/com/feeds/ComposerPrompt.tsx:238
+#: src/components/ComposerPromptMediaActions.tsx:161
 msgid "Opens image picker"
 msgstr "開啟圖片選擇器"
 
@@ -11112,7 +11267,7 @@ msgstr "開啟尋找與邀請朋友的設定"
 msgid "Opens the GIF picker dialog"
 msgstr "開啟 GIF 選擇對話框"
 
-#: src/view/shell/Drawer.tsx:149
+#: src/view/shell/Drawer.tsx:148
 msgid "Opens the invite friends sheet to share your profile"
 msgstr "開啟朋友邀請畫面來分享您的個人檔案"
 
@@ -11121,15 +11276,19 @@ msgstr "開啟朋友邀請畫面來分享您的個人檔案"
 msgid "Opens the original and edited versions of this post"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:249
+#: src/features/polls/PollEditor.tsx:253
 msgid "Opens the poll duration picker"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:162
+#: src/view/com/feeds/ComposerPrompt.tsx:36
 msgid "Opens the post composer"
 msgstr "開啟貼文編輯器"
 
-#: src/view/com/composer/drafts/DraftItem.tsx:81
+#: src/view/com/composer/topics/TopicButton.tsx:70
+msgid "Opens the topic picker"
+msgstr ""
+
+#: src/view/com/composer/drafts/DraftItem.tsx:87
 msgid "Opens this draft in the composer"
 msgstr "在編輯器開啟這份草稿"
 
@@ -11145,26 +11304,26 @@ msgstr ""
 msgid "Opens your device's settings for chat notifications"
 msgstr ""
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:828
+#: src/screens/StarterPack/StarterPackScreen.tsx:824
 msgid "Opt out"
 msgstr "退出"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:264
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:272
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:363
-#: src/screens/StarterPack/StarterPackScreen.tsx:716
-#: src/screens/StarterPack/StarterPackScreen.tsx:724
-#: src/screens/StarterPack/StarterPackScreen.tsx:816
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:246
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:253
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:334
+#: src/screens/StarterPack/StarterPackScreen.tsx:707
+#: src/screens/StarterPack/StarterPackScreen.tsx:714
+#: src/screens/StarterPack/StarterPackScreen.tsx:812
 msgid "Opt out of Starter Pack"
 msgstr "退出新手包"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:342
-#: src/screens/StarterPack/StarterPackScreen.tsx:792
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:313
+#: src/screens/StarterPack/StarterPackScreen.tsx:788
 msgid "Opt out of this Starter Pack?"
 msgstr "要退出此新手包嗎？"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:85
-#: src/screens/StarterPack/StarterPackScreen.tsx:597
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:84
+#: src/screens/StarterPack/StarterPackScreen.tsx:601
 msgid "Opt-out undone"
 msgstr "已還原退出"
 
@@ -11172,8 +11331,8 @@ msgstr "已還原退出"
 msgid "Opted out"
 msgstr "已選擇退出"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:84
-#: src/screens/StarterPack/StarterPackScreen.tsx:596
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:83
+#: src/screens/StarterPack/StarterPackScreen.tsx:600
 msgid "Opted out of Starter Pack"
 msgstr "已退出新手包"
 
@@ -11181,7 +11340,7 @@ msgstr "已退出新手包"
 msgid "Opted out of this Starter Pack"
 msgstr "已選擇退出這個新手包"
 
-#: src/features/polls/PollEditor.tsx:450
+#: src/features/polls/PollEditor.tsx:454
 msgid "Option {position}"
 msgstr ""
 
@@ -11234,7 +11393,7 @@ msgstr "OTA 狀態：沒有更新"
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:237
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:241
-#: src/view/com/composer/labels/LabelsBtn.tsx:211
+#: src/view/com/composer/labels/LabelsBtn.tsx:214
 msgid "Other"
 msgstr "其他"
 
@@ -11362,7 +11521,7 @@ msgstr "暫停影片"
 
 #: src/screens/ProfileList/index.tsx:164
 #: src/screens/Search/SearchResults.tsx:102
-#: src/screens/StarterPack/StarterPackScreen.tsx:210
+#: src/screens/StarterPack/StarterPackScreen.tsx:214
 msgid "People"
 msgstr "使用者"
 
@@ -11375,12 +11534,12 @@ msgid "People {ownerName} follows can request to join"
 msgstr "被 {ownerName} 跟隨的人可以申請加入"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:309
+#: src/Navigation.tsx:310
 msgid "People followed by @{0}"
 msgstr "被 @{0} 跟隨的人"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:302
+#: src/Navigation.tsx:303
 msgid "People following @{0}"
 msgstr "跟隨 @{0} 的人"
 
@@ -11449,7 +11608,7 @@ msgstr ""
 msgid "Pet label"
 msgstr ""
 
-#: src/Navigation.tsx:593
+#: src/Navigation.tsx:599
 #: src/screens/Settings/PetLabelSettings.tsx:96
 msgid "Pet Label"
 msgstr ""
@@ -11492,7 +11651,7 @@ msgstr "攝影"
 msgid "Pick a color theme"
 msgstr "選擇一個顏色主題"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:196
+#: src/view/com/composer/labels/LabelsBtn.tsx:199
 msgid "Pictures meant for adults."
 msgstr "可能會引發性聯想的內容。"
 
@@ -11580,7 +11739,7 @@ msgstr "播放 GIF"
 msgid "Plays the video"
 msgstr "播放影片"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:135
+#: src/view/com/composer/labels/LabelsBtn.tsx:138
 msgid "Please add any content warning labels that are applicable for the media you are posting."
 msgstr "請為您所發布的媒體內容上加入適當的內容警告標記。"
 
@@ -11764,7 +11923,7 @@ msgstr ""
 msgid "Poll duration"
 msgstr ""
 
-#: src/features/polls/EndDatePicker/index.web.tsx:68
+#: src/features/polls/EndDatePicker/index.web.tsx:67
 msgid "Poll end date and time"
 msgstr ""
 
@@ -11774,7 +11933,7 @@ msgid "Poll ends {0}"
 msgstr ""
 
 #. placeholder {0}: formatDateTime(i18n, poll.end.endsAt, { dateStyle: 'medium', timeStyle: 'short', })
-#: src/features/polls/PollEditor.tsx:265
+#: src/features/polls/PollEditor.tsx:269
 msgid "Poll ends <0>{0}</0>"
 msgstr ""
 
@@ -11784,11 +11943,11 @@ msgid "Poll ends in {0}"
 msgstr ""
 
 #. placeholder {0}: formatPollDuration(poll.end.duration)
-#: src/features/polls/PollEditor.tsx:258
+#: src/features/polls/PollEditor.tsx:262
 msgid "Poll ends in <0>{0}</0>"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:449
+#: src/features/polls/PollEditor.tsx:453
 msgid "Poll option {position}"
 msgstr ""
 
@@ -11796,8 +11955,8 @@ msgstr ""
 msgid "Poll options"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1691
-#: src/view/com/composer/drafts/DraftsButton.tsx:123
+#: src/view/com/composer/Composer.tsx:1721
+#: src/view/com/composer/drafts/DraftsButton.tsx:126
 msgid "Polls aren’t saved in drafts."
 msgstr ""
 
@@ -11811,7 +11970,7 @@ msgstr ""
 msgid "Popular with people who like what you like"
 msgstr ""
 
-#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:39
+#: src/screens/Atmosphere/AppsTab/AppsForYou.tsx:125
 msgid "Popular with people you follow"
 msgstr ""
 
@@ -11820,7 +11979,7 @@ msgstr ""
 msgid "Popular with people you interact with"
 msgstr ""
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:182
+#: src/view/com/composer/labels/LabelsBtn.tsx:185
 msgid "Porn"
 msgstr "色情"
 
@@ -11832,7 +11991,7 @@ msgstr ""
 msgid "Post"
 msgstr "發布"
 
-#: src/view/com/composer/Composer.tsx:2101
+#: src/view/com/composer/Composer.tsx:2175
 msgctxt "action"
 msgid "Post"
 msgstr "發布"
@@ -11858,18 +12017,22 @@ msgstr "發布一張照片"
 msgid "Post a video"
 msgstr "發布一段影片"
 
+#: src/screens/TopicFeed.tsx:94
+msgid "Post about {topic}"
+msgstr ""
+
 #. Tab label in Notifications that shows new posts from accounts you get activity notifications for. Space is tight, so keep it as short as possible.
 #: src/screens/Notifications/index.tsx:146
 msgctxt "notifications tab"
 msgid "Post alerts"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2099
+#: src/view/com/composer/Composer.tsx:2173
 msgctxt "action"
 msgid "Post All"
 msgstr "全部發布"
 
-#: src/view/com/composer/Composer.tsx:1718
+#: src/view/com/composer/Composer.tsx:1748
 msgid "Post anyway"
 msgstr "仍然發布"
 
@@ -11884,11 +12047,11 @@ msgstr ""
 #. placeholder {0}: author.handle
 #. placeholder {0}: route.params.name
 #: src/lib/hooks/useSetPostTitle.ts:15
-#: src/Navigation.tsx:335
-#: src/Navigation.tsx:357
-#: src/Navigation.tsx:364
-#: src/Navigation.tsx:371
-#: src/Navigation.tsx:378
+#: src/Navigation.tsx:336
+#: src/Navigation.tsx:358
+#: src/Navigation.tsx:365
+#: src/Navigation.tsx:372
+#: src/Navigation.tsx:379
 msgid "Post by @{0}"
 msgstr "@{0} 的貼文"
 
@@ -11907,7 +12070,7 @@ msgstr "成功刪除貼文"
 msgid "Post failed to upload. Please check your Internet connection and try again."
 msgstr "貼文發布失敗。請檢查您的網路連線狀態後再試一次。"
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:142
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:144
 #: src/screens/PostThread/components/ThreadItemPost.tsx:124
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:114
 #: src/screens/VideoFeed/index.tsx:612
@@ -11928,7 +12091,7 @@ msgstr "這則貼文被您隱藏"
 msgid "Post impressions"
 msgstr ""
 
-#: src/Navigation.tsx:521
+#: src/Navigation.tsx:527
 #: src/screens/Settings/ViewTailorSettings/index.tsx:112
 #: src/screens/Settings/ViewTailorSettings/PostImpressions.tsx:135
 msgid "Post Impressions"
@@ -11938,7 +12101,7 @@ msgstr ""
 msgid "Post interaction settings"
 msgstr "貼文互動設定"
 
-#: src/Navigation.tsx:269
+#: src/Navigation.tsx:270
 #: src/screens/ModerationInteractionSettings/index.tsx:36
 msgid "Post Interaction Settings"
 msgstr "貼文互動設定"
@@ -11953,6 +12116,7 @@ msgstr "貼文語言選擇"
 msgid "Post link"
 msgstr "貼文連結"
 
+#: src/features/composer/messages.ts:84
 #: src/screens/Post/PostEditHistory.tsx:69
 #: src/screens/PostThread/components/ThreadError.tsx:33
 #: src/screens/PostThread/components/ThreadItemPostTombstone.tsx:25
@@ -11966,6 +12130,10 @@ msgstr "成功釘選貼文"
 
 #: src/components/atmosphere/AtmosphereShareMenu.tsx:118
 msgid "Post to Bluesky"
+msgstr ""
+
+#: src/screens/TopicFeed.tsx:253
+msgid "Post to this topic"
 msgstr ""
 
 #. Include search results with or without replies
@@ -12024,7 +12192,7 @@ msgstr ""
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:266
 #: src/screens/ProfileList/index.tsx:164
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:216
-#: src/screens/StarterPack/StarterPackScreen.tsx:213
+#: src/screens/StarterPack/StarterPackScreen.tsx:217
 #: src/view/screens/Profile.tsx:294
 msgid "Posts"
 msgstr "貼文"
@@ -12112,8 +12280,8 @@ msgstr "隱私"
 msgid "Privacy and security"
 msgstr "隱私與安全"
 
-#: src/Navigation.tsx:601
-#: src/Navigation.tsx:609
+#: src/Navigation.tsx:607
+#: src/Navigation.tsx:615
 #: src/screens/Settings/ActivityPrivacySettings.tsx:41
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:47
 msgid "Privacy and Security"
@@ -12126,12 +12294,12 @@ msgstr "隱私與安全設定"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:37
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:104
-#: src/Navigation.tsx:429
+#: src/Navigation.tsx:435
 #: src/screens/Settings/AboutSettings.tsx:126
 #: src/screens/Settings/AboutSettings.tsx:129
 #: src/view/screens/PrivacyPolicy.tsx:26
-#: src/view/shell/Drawer.tsx:824
-#: src/view/shell/Drawer.tsx:825
+#: src/view/shell/Drawer.tsx:829
+#: src/view/shell/Drawer.tsx:830
 msgid "Privacy Policy"
 msgstr "隱私權政策"
 
@@ -12143,15 +12311,15 @@ msgstr "侵犯未成年者隱私"
 msgid "Private"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2925
+#: src/view/com/composer/Composer.tsx:2995
 msgid "Processing GIF..."
 msgstr "正在處理 GIF……"
 
-#: src/view/com/composer/Composer.tsx:2927
+#: src/view/com/composer/Composer.tsx:2997
 msgid "Processing video..."
 msgstr "正在處理影片……"
 
-#: src/lib/api/index.ts:71
+#: src/lib/api/index.ts:67
 msgid "Processing..."
 msgstr "處理中……"
 
@@ -12164,9 +12332,9 @@ msgid "profile"
 msgstr "個人檔案"
 
 #: src/view/shell/bottom-bar/BottomBar.tsx:326
-#: src/view/shell/desktop/LeftNav.tsx:812
-#: src/view/shell/Drawer.tsx:118
-#: src/view/shell/Drawer.tsx:677
+#: src/view/shell/desktop/LeftNav.tsx:811
+#: src/view/shell/Drawer.tsx:117
+#: src/view/shell/Drawer.tsx:682
 msgid "Profile"
 msgstr "個人檔案"
 
@@ -12205,10 +12373,14 @@ msgstr "找不到個人檔案"
 msgid "Profile statistics"
 msgstr ""
 
-#: src/Navigation.tsx:529
+#: src/Navigation.tsx:535
 #: src/screens/Settings/ViewTailorSettings/index.tsx:121
 #: src/screens/Settings/ViewTailorSettings/ProfileStatistics.tsx:134
 msgid "Profile Statistics"
+msgstr ""
+
+#: src/screens/Search/components/SearchHistory.tsx:102
+msgid "Profile unavailable"
 msgstr ""
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:293
@@ -12258,22 +12430,22 @@ msgid "Publication: {0}"
 msgstr ""
 
 #. Accessibility label for button to publish a single post
-#: src/view/com/composer/Composer.tsx:2085
+#: src/view/com/composer/Composer.tsx:2159
 msgid "Publish post"
 msgstr "發布貼文"
 
 #. Accessibility label for button to publish multiple posts in a thread
-#: src/view/com/composer/Composer.tsx:2080
+#: src/view/com/composer/Composer.tsx:2154
 msgid "Publish posts"
 msgstr "發布貼文"
 
 #. Accessibility label for button to publish multiple replies in a thread
-#: src/view/com/composer/Composer.tsx:2069
+#: src/view/com/composer/Composer.tsx:2143
 msgid "Publish replies"
 msgstr "發布回覆"
 
 #. Accessibility label for button to publish a single reply
-#: src/view/com/composer/Composer.tsx:2074
+#: src/view/com/composer/Composer.tsx:2148
 msgid "Publish reply"
 msgstr "發布回覆"
 
@@ -12316,11 +12488,11 @@ msgid "QR code saved to your camera roll!"
 msgstr "QR Code 已儲存至您的裝置相簿！"
 
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:158
-#: src/components/PostControls/RepostButton.tsx:212
-#: src/components/PostControls/RepostButton.tsx:235
-#: src/components/PostControls/RepostButtonMenu.tsx:110
-#: src/components/PostControls/RepostButtonMenu.tsx:115
-#: src/view/com/composer/drafts/DraftItem.tsx:160
+#: src/components/PostControls/RepostButton.tsx:219
+#: src/components/PostControls/RepostButton.tsx:242
+#: src/components/PostControls/RepostButtonMenu.tsx:108
+#: src/components/PostControls/RepostButtonMenu.tsx:112
+#: src/view/com/composer/drafts/DraftItem.tsx:177
 msgid "Quote post"
 msgstr "引用貼文"
 
@@ -12333,10 +12505,10 @@ msgid "Quote post was successfully detached"
 msgstr "成功分離貼文引用"
 
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:158
-#: src/components/PostControls/RepostButton.tsx:211
-#: src/components/PostControls/RepostButton.tsx:233
-#: src/components/PostControls/RepostButtonMenu.tsx:110
-#: src/components/PostControls/RepostButtonMenu.tsx:115
+#: src/components/PostControls/RepostButton.tsx:218
+#: src/components/PostControls/RepostButton.tsx:240
+#: src/components/PostControls/RepostButtonMenu.tsx:108
+#: src/components/PostControls/RepostButtonMenu.tsx:112
 msgid "Quote posts disabled"
 msgstr "已拒絕引用貼文"
 
@@ -12475,14 +12647,19 @@ msgstr "接收應用程式內通知"
 msgid "Receive push notifications"
 msgstr "接收推播通知"
 
+#: src/screens/Search/components/SearchHistory.tsx:75
+msgctxt "Search history"
+msgid "Recent"
+msgstr ""
+
 #. Accessibility label for the icon-only pill that shows previously selected GIFs in the GIF picker.
 #: src/features/gifPicker/components/GifCategoryPills.tsx:35
 msgid "Recent GIFs"
 msgstr "最近使用的 GIFs"
 
-#: src/screens/Search/components/SearchHistory.tsx:67
-msgid "Recent searches"
-msgstr "最近的搜尋記錄"
+#: src/view/com/composer/topics/TopicButton.tsx:303
+msgid "Recent topics"
+msgstr ""
 
 #: src/components/dialogs/LanguageSelectDialog.tsx:249
 #: src/view/com/composer/tags/TagsBtn.tsx:327
@@ -12515,7 +12692,7 @@ msgstr ""
 
 #. Eyebrow introducing an individual recommendation in the Activity feed. A reason may appear on the line below.
 #: src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx:32
-#: src/screens/Atmosphere/ActivityTab/index.tsx:315
+#: src/screens/Atmosphere/ActivityTab/index.tsx:332
 msgid "Recommended for you"
 msgstr ""
 
@@ -12524,8 +12701,8 @@ msgstr ""
 msgid "Recommended gallery"
 msgstr ""
 
-#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:38
-#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:50
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:66
+#: src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx:78
 msgid "Recommended publications"
 msgstr ""
 
@@ -12590,7 +12767,7 @@ msgstr ""
 #: src/screens/Messages/ConversationSettings/Member.tsx:162
 #: src/screens/Messages/ConversationSettings/prompts.tsx:170
 #: src/screens/Moderation/index.tsx:546
-#: src/screens/Settings/Settings.tsx:717
+#: src/screens/Settings/Settings.tsx:725
 #: src/view/com/posts/PostFeedErrorMessage.tsx:219
 msgid "Remove"
 msgstr "刪除"
@@ -12604,7 +12781,7 @@ msgid "Remove {displayName} from Starter Pack"
 msgstr "從您的新手包刪除 {displayName}"
 
 #: src/screens/Messages/ConversationSettings/Member.tsx:157
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:236
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:246
 msgid "Remove {displayName} from this group chat"
 msgstr "把 {displayName} 從此群組移除"
 
@@ -12612,9 +12789,9 @@ msgstr "把 {displayName} 從此群組移除"
 msgid "Remove {displayName}?"
 msgstr "要移除 {displayName} 嗎？"
 
-#: src/screens/Search/components/SearchHistory.tsx:221
-msgid "Remove {q}"
-msgstr "移除 {q}"
+#: src/screens/Search/components/SearchRows.tsx:155
+msgid "Remove {name}"
+msgstr ""
 
 #: src/view/com/composer/tags/TagsBtn.tsx:251
 msgid "Remove {tag}"
@@ -12624,8 +12801,8 @@ msgstr ""
 msgid "Remove {tag} from recent tags"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:698
-#: src/screens/Settings/Settings.tsx:701
+#: src/screens/Settings/Settings.tsx:707
+#: src/screens/Settings/Settings.tsx:709
 msgid "Remove account"
 msgstr "移除帳號"
 
@@ -12681,20 +12858,20 @@ msgstr ""
 msgid "Remove first card"
 msgstr ""
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:240
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:249
 msgid "Remove from chat"
 msgstr "從對話中移除"
 
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:376
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:381
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:213
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:216
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:204
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:207
 #: src/screens/SavedFeeds.tsx:491
 #: src/screens/SavedFeeds.tsx:587
 msgid "Remove from my feeds"
 msgstr "從我的動態源中刪除"
 
-#: src/screens/Settings/Settings.tsx:711
+#: src/screens/Settings/Settings.tsx:719
 msgid "Remove from quick access?"
 msgstr "要從快速存取中移除嗎？"
 
@@ -12749,30 +12926,31 @@ msgstr "移除成員"
 msgid "Remove mute word from your list"
 msgstr "從您的列表中刪除靜音字詞"
 
-#: src/features/polls/PollEditor.tsx:491
+#: src/features/polls/PollEditor.tsx:495
 msgid "Remove option {position}"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:280
-#: src/features/polls/PollEditor.tsx:377
+#: src/features/polls/PollEditor.tsx:284
+#: src/features/polls/PollEditor.tsx:381
 msgid "Remove poll"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:375
+#: src/features/polls/PollEditor.tsx:379
 msgid "Remove poll?"
 msgstr ""
 
-#: src/screens/Search/components/SearchHistory.tsx:282
-msgid "Remove profile"
-msgstr "刪除個人檔案"
+#. placeholder {0}: entry.value
+#: src/screens/Search/components/SearchHistory.tsx:108
+msgid "Remove profile {0} from recent searches"
+msgstr ""
 
 #: src/screens/Profile/Header/PronounsDialog.tsx:229
 #: src/screens/Profile/Header/PronounsDialog.tsx:234
 msgid "Remove pronouns"
 msgstr ""
 
-#: src/components/PostControls/RepostButton.tsx:189
-#: src/components/PostControls/RepostButton.tsx:199
+#: src/components/PostControls/RepostButton.tsx:196
+#: src/components/PostControls/RepostButton.tsx:206
 msgid "Remove repost"
 msgstr "刪除轉發"
 
@@ -12788,6 +12966,10 @@ msgstr ""
 #: src/view/com/posts/PostFeedErrorMessage.tsx:217
 msgid "Remove this feed from your saved feeds"
 msgstr "將這個動態源從已儲存的動態源中刪除"
+
+#: src/view/com/composer/topics/TopicButton.tsx:274
+msgid "Remove topic {value}"
+msgstr ""
 
 #: src/screens/Moderation/index.tsx:542
 msgid "Remove unavailable moderation services"
@@ -12822,7 +13004,7 @@ msgid "Remove your verification for this account?"
 msgstr "要撤回您對這個帳號的驗證嗎？"
 
 #: src/components/Post/Embed/index.tsx:313
-#: src/features/postImage/components/StoryImage.tsx:1195
+#: src/features/postImage/components/StoryImage.tsx:1196
 msgid "Removed by author"
 msgstr "已被發布者刪除"
 
@@ -12854,7 +13036,7 @@ msgid "Removed from Starter Pack"
 msgstr "已從新手包刪除"
 
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:134
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:114
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:113
 #: src/view/com/posts/FeedShutdownMsg.tsx:45
 msgid "Removed from your feeds"
 msgstr "成功從您的動態源中刪除"
@@ -12888,7 +13070,7 @@ msgstr "續期靜音字詞"
 msgid "Reorder {0}"
 msgstr ""
 
-#: src/features/polls/PollEditor.tsx:431
+#: src/features/polls/PollEditor.tsx:435
 msgid "Reorder option {position}"
 msgstr ""
 
@@ -12977,7 +13159,7 @@ msgstr "這則貼文的回覆已關閉。"
 msgid "Reply"
 msgstr "回覆"
 
-#: src/view/com/composer/Composer.tsx:2097
+#: src/view/com/composer/Composer.tsx:2171
 msgctxt "action"
 msgid "Reply"
 msgstr "回覆"
@@ -13049,8 +13231,8 @@ msgstr "檢舉帳號"
 msgid "Report article"
 msgstr ""
 
-#: src/components/dms/ConvoMenu.tsx:295
-#: src/components/dms/ConvoMenu.tsx:299
+#: src/components/dms/ConvoMenu.tsx:377
+#: src/components/dms/ConvoMenu.tsx:378
 #: src/screens/Messages/components/RequestButtons.tsx:161
 #: src/screens/Messages/components/RequestButtons.tsx:164
 msgid "Report conversation"
@@ -13071,8 +13253,8 @@ msgstr "檢舉動態源"
 msgid "Report link"
 msgstr ""
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:248
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:251
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:234
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:236
 msgid "Report list"
 msgstr "檢舉列表"
 
@@ -13101,8 +13283,8 @@ msgstr ""
 msgid "Report sent"
 msgstr "已提交檢舉"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:704
-#: src/screens/StarterPack/StarterPackScreen.tsx:707
+#: src/screens/StarterPack/StarterPackScreen.tsx:695
+#: src/screens/StarterPack/StarterPackScreen.tsx:698
 msgid "Report Starter Pack"
 msgstr "檢舉新手包"
 
@@ -13181,24 +13363,23 @@ msgid "Reporting restricted"
 msgstr ""
 
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:157
-#: src/components/PostControls/RepostButton.tsx:190
-#: src/components/PostControls/RepostButton.tsx:201
-#: src/components/PostControls/RepostButtonMenu.tsx:96
-#: src/components/PostControls/RepostButtonMenu.tsx:103
+#: src/components/PostControls/RepostButton.tsx:197
+#: src/components/PostControls/RepostButton.tsx:208
+#: src/components/PostControls/RepostButtonMenu.tsx:95
+#: src/components/PostControls/RepostButtonMenu.tsx:102
 msgctxt "action"
 msgid "Repost"
 msgstr "轉發"
 
 #. Accessibility label for the repost button when the post has not been reposted, verb form followed by number of reposts and noun form
 #. placeholder {0}: repostCount || 0
-#: src/components/PostControls/RepostButton.tsx:85
+#: src/components/PostControls/RepostButton.tsx:92
 msgid "Repost ({0, plural, one {# repost} other {# reposts}})"
 msgstr "轉發（{0, plural, other {# 則轉發}}）"
 
-#: src/components/PostControls/RepostButton.tsx:167
+#: src/components/PostControls/RepostButton.tsx:174
 #: src/components/PostControls/RepostButtonMenu.tsx:51
-#: src/components/PostControls/RepostButtonMenu.tsx:128
-#: src/screens/StarterPack/StarterPackScreen.tsx:626
+#: src/components/PostControls/RepostButtonMenu.tsx:124
 msgid "Repost or quote post"
 msgstr "轉發或引用貼文"
 
@@ -13287,7 +13468,7 @@ msgstr "已送出申請"
 msgid "Requests"
 msgstr "邀請"
 
-#: src/Navigation.tsx:690
+#: src/Navigation.tsx:696
 #: src/screens/Messages/JoinRequests.tsx:57
 #: src/screens/Messages/JoinRequests.tsx:429
 msgid "Requests to join"
@@ -13347,8 +13528,8 @@ msgstr "重新傳送電子郵件"
 msgid "Resend Verification Email"
 msgstr "重新傳送驗證電子郵件"
 
-#: src/screens/Settings/Settings.tsx:533
-#: src/screens/Settings/Settings.tsx:535
+#: src/screens/Settings/Settings.tsx:539
+#: src/screens/Settings/Settings.tsx:541
 msgid "Reset activity subscription nudge"
 msgstr "重置動態訂閱通知提示"
 
@@ -13356,8 +13537,8 @@ msgstr "重置動態訂閱通知提示"
 msgid "Reset code"
 msgstr "重設驗證碼"
 
-#: src/screens/Settings/Settings.tsx:518
-#: src/screens/Settings/Settings.tsx:520
+#: src/screens/Settings/Settings.tsx:524
+#: src/screens/Settings/Settings.tsx:526
 msgid "Reset onboarding state"
 msgstr "重設入門引導進度"
 
@@ -13365,7 +13546,7 @@ msgstr "重設入門引導進度"
 msgid "Reset password"
 msgstr "重設密碼"
 
-#: src/screens/Login/LoginForm.tsx:408
+#: src/screens/Login/LoginForm.tsx:412
 msgid "Reset your password by sending a code to your email"
 msgstr "透過傳送驗證碼至您的電子郵件來重設密碼"
 
@@ -13399,7 +13580,7 @@ msgstr ""
 msgid "Resync contacts"
 msgstr "重新同步聯絡人"
 
-#: src/screens/Login/LoginForm.tsx:512
+#: src/screens/Login/LoginForm.tsx:516
 msgid "Retries signing in"
 msgstr "重試登入"
 
@@ -13418,8 +13599,8 @@ msgstr "重新執行上一個出現錯誤的動作"
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoFallback.tsx:56
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoFallback.tsx:59
 #: src/components/StarterPack/ProfileStarterPacks.tsx:371
-#: src/screens/Login/LoginForm.tsx:511
-#: src/screens/Login/LoginForm.tsx:517
+#: src/screens/Login/LoginForm.tsx:515
+#: src/screens/Login/LoginForm.tsx:521
 #: src/screens/Messages/ChatList.tsx:429
 #: src/screens/Messages/components/MessageListError.tsx:24
 #: src/screens/Messages/Inbox.tsx:211
@@ -13431,15 +13612,15 @@ msgstr "重新執行上一個出現錯誤的動作"
 #: src/screens/PostThread/components/ThreadError.tsx:81
 #: src/screens/PostThread/components/ThreadError.tsx:87
 #: src/screens/Signup/BackNextButtons.tsx:54
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:288
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:394
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:296
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:402
 #: src/view/com/util/error/ErrorMessage.tsx:55
 #: src/view/com/util/error/ErrorScreen.tsx:91
 #: src/view/screens/Storybook/Admonitions.tsx:67
 msgid "Retry"
 msgstr "重試"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:287
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:295
 msgid "Retry loading drafts"
 msgstr ""
 
@@ -13448,13 +13629,13 @@ msgstr ""
 msgid "Retry loading report options"
 msgstr "重新載入檢舉選項"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:389
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:397
 msgid "Retry refreshing drafts"
 msgstr ""
 
 #: src/components/Error.tsx:116
 #: src/screens/List/ListHiddenScreen.tsx:222
-#: src/screens/StarterPack/StarterPackScreen.tsx:917
+#: src/screens/StarterPack/StarterPackScreen.tsx:913
 msgid "Return to previous page"
 msgstr "返回上一頁"
 
@@ -13545,23 +13726,23 @@ msgstr "儲存出生日期"
 #: src/screens/SavedFeeds.tsx:130
 #: src/screens/SavedFeeds.tsx:322
 #: src/screens/SavedFeeds.tsx:328
-#: src/view/com/composer/Composer.tsx:1699
-#: src/view/com/composer/drafts/DraftsButton.tsx:130
+#: src/view/com/composer/Composer.tsx:1729
+#: src/view/com/composer/drafts/DraftsButton.tsx:133
 msgid "Save changes"
 msgstr "儲存變更"
 
-#: src/view/com/composer/Composer.tsx:1665
-#: src/view/com/composer/drafts/DraftsButton.tsx:92
+#: src/view/com/composer/Composer.tsx:1695
+#: src/view/com/composer/drafts/DraftsButton.tsx:95
 msgid "Save changes?"
 msgstr "儲存變更？"
 
-#: src/view/com/composer/Composer.tsx:1699
-#: src/view/com/composer/drafts/DraftsButton.tsx:130
+#: src/view/com/composer/Composer.tsx:1729
+#: src/view/com/composer/drafts/DraftsButton.tsx:133
 msgid "Save draft"
 msgstr "儲存草稿"
 
-#: src/view/com/composer/Composer.tsx:1667
-#: src/view/com/composer/drafts/DraftsButton.tsx:94
+#: src/view/com/composer/Composer.tsx:1697
+#: src/view/com/composer/drafts/DraftsButton.tsx:97
 msgid "Save draft?"
 msgstr "儲存草稿？"
 
@@ -13570,8 +13751,9 @@ msgid "Save edited post"
 msgstr ""
 
 #: src/components/Lightbox/chrome/Footer.tsx:68
-#: src/components/Lightbox/chrome/ImageMenu.tsx:142
-#: src/components/MediaPreview.tsx:237
+#: src/components/Lightbox/chrome/ImageMenu.tsx:37
+#: src/components/Lightbox/chrome/ImageMenu.tsx:38
+#: src/components/MediaPreview.tsx:238
 #: src/components/Post/Embed/ImageContextMenu.tsx:70
 #: src/components/StarterPack/ShareDialog.tsx:145
 #: src/components/StarterPack/ShareDialog.tsx:151
@@ -13620,8 +13802,8 @@ msgstr ""
 msgid "Saved"
 msgstr "收藏"
 
-#: src/view/shell/desktop/LeftNav.tsx:804
-#: src/view/shell/Drawer.tsx:652
+#: src/view/shell/desktop/LeftNav.tsx:803
+#: src/view/shell/Drawer.tsx:657
 msgctxt "link to bookmarks screen"
 msgid "Saved"
 msgstr "收藏"
@@ -13642,7 +13824,7 @@ msgstr ""
 msgid "Saved Feeds"
 msgstr "已儲存的動態源"
 
-#: src/Navigation.tsx:750
+#: src/Navigation.tsx:756
 #: src/screens/Bookmarks.tsx:78
 #: src/screens/Bookmarks.tsx:112
 msgid "Saved Posts"
@@ -13663,8 +13845,8 @@ msgstr "成功儲存到您的動態源"
 msgid "Saved: {0}. Fully close the app and reopen it to apply."
 msgstr ""
 
-#: src/view/com/composer/drafts/DraftsButton.tsx:71
-#: src/view/com/composer/drafts/DraftsButton.tsx:80
+#: src/view/com/composer/drafts/DraftsButton.tsx:73
+#: src/view/com/composer/drafts/DraftsButton.tsx:82
 msgid "Saving draft…"
 msgstr ""
 
@@ -13692,7 +13874,7 @@ msgstr "掃描"
 
 #: src/features/inviteFriends/InviteScannerScreen.tsx:86
 #: src/features/inviteFriends/InviteScannerScreen.web.tsx:23
-#: src/Navigation.tsx:409
+#: src/Navigation.tsx:410
 msgid "Scan QR code"
 msgstr "掃描 QR Code"
 
@@ -13728,7 +13910,7 @@ msgstr "捲動至此回覆所對應的訊息"
 msgid "Scroll to top"
 msgstr "捲動到頂部"
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:198
+#: src/screens/Atmosphere/ActivityTab/index.tsx:207
 msgid "Scroll to top and refresh"
 msgstr ""
 
@@ -13737,16 +13919,16 @@ msgstr ""
 #: src/components/forms/SearchInput.tsx:59
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:218
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:224
-#: src/screens/Search/Shell.tsx:573
-#: src/screens/Search/Shell.tsx:636
-#: src/screens/Search/Shell.tsx:778
+#: src/screens/Search/Shell.tsx:555
+#: src/screens/Search/Shell.tsx:618
+#: src/screens/Search/Shell.tsx:757
 #: src/view/shell/bottom-bar/BottomBar.tsx:220
 msgid "Search"
 msgstr "搜尋"
 
 #. placeholder {0}: profile.handle
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:328
+#: src/Navigation.tsx:329
 #: src/screens/Profile/ProfileSearch.tsx:37
 msgid "Search @{0}'s posts"
 msgstr "搜尋 @{0} 的貼文"
@@ -13768,6 +13950,11 @@ msgstr "搜尋聯絡人"
 msgid "Search feeds"
 msgstr "搜尋動態源"
 
+#. placeholder {0}: item.value
+#: src/screens/Search/components/SearchAutocompleteInput/renderResult.tsx:43
+msgid "Search for “{0}”"
+msgstr ""
+
 #. Accessibility label for a tab that searches for accounts in a category (e.g. Art, Video Games, Sports, etc.) that are suggested for the user to follow. The tab is not currently active and can be selected.
 #: src/components/ProgressGuide/FollowDialog.tsx:493
 msgid "Search for \"{interestsDisplayName}\""
@@ -13778,11 +13965,11 @@ msgstr "搜尋「{interestsDisplayName}」"
 msgid "Search for \"{interestsDisplayName}\" (active)"
 msgstr "搜尋「{interestsDisplayName}」（已選取）"
 
-#: src/screens/Search/components/AutocompleteResults.tsx:49
+#: src/screens/Search/components/AutocompleteResults.tsx:44
 msgid "Search for “{searchText}”"
 msgstr "搜尋「{searchText}」"
 
-#: src/screens/Search/components/SearchHistory.tsx:175
+#: src/screens/Search/components/SearchHistory.tsx:146
 msgid "Search for {q}"
 msgstr "搜尋 {q}"
 
@@ -13841,6 +14028,10 @@ msgstr "搜尋使用者"
 msgid "Search query"
 msgstr "搜尋關鍵字"
 
+#: src/view/com/composer/topics/TopicButton.tsx:191
+msgid "Search topics"
+msgstr ""
+
 #: src/screens/Profile/ProfileSearch.tsx:38
 msgid "Search..."
 msgstr "搜尋……"
@@ -13886,15 +14077,15 @@ msgstr "檢視此使用者包含 #{tag} 的貼文"
 msgid "See how often your posts were seen. No one else can see this number and it can be disabled from your content and media settings."
 msgstr ""
 
-#: src/components/FeedInterstitials.tsx:514
-#: src/components/FeedInterstitials.tsx:573
+#: src/components/FeedInterstitials.tsx:371
+#: src/components/FeedInterstitials.tsx:604
 #: src/components/interstitials/FeedTrendingTopics.tsx:117
 #: src/components/moderation/BlockDialog.tsx:198
 #: src/view/shell/desktop/SidebarTrendingTopics.tsx:83
 msgid "See more"
 msgstr "檢視更多"
 
-#: src/components/FeedInterstitials.tsx:494
+#: src/components/FeedInterstitials.tsx:351
 msgid "See more suggested profiles"
 msgstr "檢視更多建議個人檔案"
 
@@ -14117,7 +14308,7 @@ msgstr "選擇您在動態中翻譯的偏好目標語言。"
 msgid "Select your preferred notification channels"
 msgstr "選擇您偏好的通知類型"
 
-#: src/view/com/composer/SelectMediaButton.tsx:432
+#: src/view/com/composer/SelectMediaButton.tsx:435
 msgid "Selecting multiple media types is not supported."
 msgstr "不支援選擇多種媒體類型。"
 
@@ -14238,7 +14429,7 @@ msgstr "請在下方設定您的出生日期，我們很快就會讓您繼續四
 msgid "set your hosting provider manually"
 msgstr "手動選擇您的託管服務提供者"
 
-#: src/screens/Login/LoginForm.tsx:464
+#: src/screens/Login/LoginForm.tsx:468
 msgid "Set your hosting provider manually"
 msgstr "手動選擇您的託管服務提供者"
 
@@ -14250,10 +14441,10 @@ msgstr "設定用於重設密碼的電子郵件"
 msgid "Sets the poll’s color"
 msgstr ""
 
-#: src/Navigation.tsx:284
+#: src/Navigation.tsx:285
 #: src/screens/Settings/Settings.tsx:116
-#: src/view/shell/desktop/LeftNav.tsx:820
-#: src/view/shell/Drawer.tsx:703
+#: src/view/shell/desktop/LeftNav.tsx:819
+#: src/view/shell/Drawer.tsx:708
 msgid "Settings"
 msgstr "設定"
 
@@ -14316,7 +14507,7 @@ msgctxt "toast"
 msgid "Settings saved"
 msgstr "成功儲存設定"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:204
+#: src/view/com/composer/labels/LabelsBtn.tsx:207
 msgid "Sexual activity or erotic nudity."
 msgstr "明確的性行為或色情裸體。"
 
@@ -14327,7 +14518,7 @@ msgstr "性暗示"
 #: src/components/atmosphere/AtmosphereShareMenu.tsx:30
 #: src/components/atmosphere/AtmosphereShareMenu.tsx:92
 #: src/components/Link.tsx:449
-#: src/components/MediaPreview.tsx:243
+#: src/components/MediaPreview.tsx:244
 #: src/components/Post/Embed/ImageContextMenu.tsx:74
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:159
 #: src/components/StarterPack/QrCodeDialog.tsx:192
@@ -14335,8 +14526,7 @@ msgstr "性暗示"
 #: src/screens/Hashtag.tsx:132
 #: src/screens/Messages/components/InviteLinkDialog.tsx:413
 #: src/screens/Messages/components/InviteLinkDialog.tsx:424
-#: src/screens/StarterPack/StarterPackScreen.tsx:469
-#: src/screens/Topic.tsx:91
+#: src/screens/StarterPack/StarterPackScreen.tsx:473
 msgid "Share"
 msgstr "分享"
 
@@ -14350,7 +14540,7 @@ msgstr "仍然分享"
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:145
 #: src/features/postImage/PostImageScreen.tsx:317
-#: src/Navigation.tsx:342
+#: src/Navigation.tsx:343
 msgid "Share as image"
 msgstr ""
 
@@ -14376,9 +14566,10 @@ msgid "Share feedback about the Atmosphere"
 msgstr ""
 
 #: src/components/Lightbox/chrome/Footer.tsx:63
-#: src/components/Lightbox/chrome/ImageMenu.tsx:137
-#: src/components/Lightbox/Lightbox.web.tsx:287
-#: src/components/Lightbox/Lightbox.web.tsx:313
+#: src/components/Lightbox/chrome/ImageMenu.tsx:33
+#: src/components/Lightbox/chrome/ImageMenu.tsx:34
+#: src/components/Lightbox/Lightbox.web.tsx:286
+#: src/components/Lightbox/Lightbox.web.tsx:312
 msgid "Share image"
 msgstr "分享圖片"
 
@@ -14426,12 +14617,12 @@ msgstr ""
 msgid "Share this feed"
 msgstr "分享這個動態源"
 
-#: src/screens/Search/Shell.tsx:589
-#: src/screens/Search/Shell.tsx:658
+#: src/screens/Search/Shell.tsx:571
+#: src/screens/Search/Shell.tsx:641
 msgid "Share this search"
 msgstr "分享這個搜尋結果"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:462
+#: src/screens/StarterPack/StarterPackScreen.tsx:466
 msgid "Share this Starter Pack"
 msgstr "分享這個新手包"
 
@@ -14455,10 +14646,14 @@ msgstr ""
 msgid "Share to your Instagram Story"
 msgstr ""
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:197
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:203
-#: src/screens/StarterPack/StarterPackScreen.tsx:685
-#: src/screens/StarterPack/StarterPackScreen.tsx:693
+#: src/screens/TopicFeed.tsx:171
+msgid "Share topic"
+msgstr ""
+
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:195
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:198
+#: src/screens/StarterPack/StarterPackScreen.tsx:683
+#: src/screens/StarterPack/StarterPackScreen.tsx:687
 msgid "Share via..."
 msgstr "分享到……"
 
@@ -14475,7 +14670,7 @@ msgstr "分享您的聯絡人來尋找朋友"
 msgid "Share your thoughts…"
 msgstr "分享您的想法……"
 
-#: src/Navigation.tsx:414
+#: src/Navigation.tsx:420
 msgid "Shared Preferences Tester"
 msgstr "共用偏好測試器"
 
@@ -14682,7 +14877,7 @@ msgid "Show warning and filter from feeds"
 msgstr "顯示警告，並從動態中排除內容"
 
 #. placeholder {0}: tab.label
-#: src/screens/Atmosphere/AppsTab/index.tsx:183
+#: src/screens/Atmosphere/AppsTab/index.tsx:245
 msgid "Shows {0} apps"
 msgstr ""
 
@@ -14691,7 +14886,7 @@ msgstr ""
 msgid "Shows {0} notifications"
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:725
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:767
 msgid "Shows information about when this post was created"
 msgstr "顯示有關此貼文建立時間的資訊"
 
@@ -14711,8 +14906,8 @@ msgstr "顯示內容"
 #: src/screens/Login/index.tsx:143
 #: src/screens/Login/index.tsx:165
 #: src/screens/Login/LoginForm.tsx:272
-#: src/screens/Login/LoginForm.tsx:534
-#: src/screens/Login/LoginForm.tsx:540
+#: src/screens/Login/LoginForm.tsx:538
+#: src/screens/Login/LoginForm.tsx:544
 #: src/screens/Messages/JoinRequest.tsx:294
 #: src/screens/Messages/JoinRequest.tsx:300
 #: src/screens/Search/SearchResults.tsx:399
@@ -14776,8 +14971,8 @@ msgstr "登入以檢視貼文"
 #: src/screens/SignupQueued.tsx:102
 #: src/screens/Takendown.tsx:93
 #: src/view/shell/desktop/LeftNav.tsx:266
-#: src/view/shell/desktop/LeftNav.tsx:394
-#: src/view/shell/desktop/LeftNav.tsx:397
+#: src/view/shell/desktop/LeftNav.tsx:393
+#: src/view/shell/desktop/LeftNav.tsx:396
 msgid "Sign out"
 msgstr "登出"
 
@@ -14790,7 +14985,7 @@ msgstr "登出"
 msgid "Sign out?"
 msgstr "確定要登出嗎？"
 
-#: src/screens/Login/LoginForm.tsx:552
+#: src/screens/Login/LoginForm.tsx:556
 msgid "Sign up"
 msgstr "註冊"
 
@@ -14839,7 +15034,7 @@ msgstr "跳過"
 msgid "Skip contact sharing and continue to the app"
 msgstr "略過分享聯絡人並繼續使用應用程式"
 
-#: src/view/com/composer/Composer.tsx:1716
+#: src/view/com/composer/Composer.tsx:1746
 msgid "Skip empty posts?"
 msgstr "跳過空白貼文？"
 
@@ -14878,7 +15073,7 @@ msgstr ""
 msgid "Snoozes the reminder"
 msgstr "暫停提醒"
 
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:312
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:320
 msgid "So many thoughts, you should post one"
 msgstr "既然靈感這麼多，不如選一篇分享出來吧"
 
@@ -14920,7 +15115,7 @@ msgstr "列表中的部分內容管理服務已無法使用。"
 msgid "Some of your verifications are invalid."
 msgstr "您目前被授予的部分驗證無效。"
 
-#: src/components/FeedInterstitials.tsx:652
+#: src/components/FeedInterstitials.tsx:683
 msgid "Some other feeds you might like"
 msgstr "其他您可能喜歡的動態源"
 
@@ -15041,6 +15236,10 @@ msgstr "回覆排序方式"
 msgid "Sort replies to the same post by:"
 msgstr "貼文下的回覆顯示順序："
 
+#: src/screens/TopicFeed.tsx:102
+msgid "Sort topic posts: {sortLabel}"
+msgstr ""
+
 #: src/screens/Settings/AboutSettings.tsx:102
 #: src/screens/Settings/AboutSettings.tsx:105
 msgid "Source Code"
@@ -15114,8 +15313,8 @@ msgstr "與 {displayName} 開始對話"
 msgid "Start exploring here"
 msgstr ""
 
-#: src/Navigation.tsx:721
-#: src/Navigation.tsx:726
+#: src/Navigation.tsx:727
+#: src/Navigation.tsx:732
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:64
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:122
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:56
@@ -15159,7 +15358,7 @@ msgstr "來自 <0/> 的新手包"
 msgid "Starter Pack by you"
 msgstr "您的新手包"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:881
+#: src/screens/StarterPack/StarterPackScreen.tsx:877
 msgid "Starter Pack is invalid"
 msgstr "無效的新手包"
 
@@ -15199,7 +15398,7 @@ msgstr ""
 #. placeholder {0}: state.activeStepIndex + 1
 #. placeholder {1}: state.serviceDescription && !state.serviceDescription.phoneVerificationRequired ? '2' : '3'
 #. placeholder {1}: state.totalSteps
-#: src/screens/Onboarding/Layout.tsx:300
+#: src/screens/Onboarding/Layout.tsx:299
 #: src/screens/Signup/index.tsx:179
 msgid "Step {0} of {1}"
 msgstr "第 {0} 步（共 {1} 步）"
@@ -15217,7 +15416,7 @@ msgstr "儲存為安全代碼的一部分，以匹配其他人"
 msgid "Story"
 msgstr ""
 
-#: src/Navigation.tsx:399
+#: src/Navigation.tsx:400
 #: src/screens/Settings/Settings.tsx:499
 msgid "Storybook"
 msgstr "故事書"
@@ -15272,7 +15471,7 @@ msgstr "透過「檢舉非自願親密影像 (NCII)」表單提交您的檢舉"
 #: src/components/atmosphere/standardSite/PublicationCard.tsx:566
 #: src/components/ProfileCard.tsx:704
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:433
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:75
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:69
 msgid "Subscribe"
 msgstr "套用"
 
@@ -15314,7 +15513,7 @@ msgstr ""
 msgid "Subscribe to this labeler"
 msgstr "訂閱這個標記服務"
 
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:63
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:57
 msgid "Subscribe to this list"
 msgstr "套用這個列表"
 
@@ -15369,13 +15568,18 @@ msgid "Suggested accounts"
 msgstr "建議帳號"
 
 #. Accounts suggested to the user for them to follow
-#: src/components/FeedInterstitials.tsx:491
+#: src/components/FeedInterstitials.tsx:348
+#: src/components/FeedInterstitials.tsx:401
 #: src/screens/Onboarding/StepSuggestedAccounts/index.tsx:186
 msgid "Suggested for you"
 msgstr "為您推薦"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:162
-#: src/view/com/composer/labels/LabelsBtn.tsx:167
+#: src/view/com/composer/topics/TopicButton.tsx:316
+msgid "Suggested topics"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:165
+#: src/view/com/composer/labels/LabelsBtn.tsx:170
 msgid "Suggestive"
 msgstr "性暗示"
 
@@ -15383,7 +15587,7 @@ msgstr "性暗示"
 msgid "Sunlight"
 msgstr "陽光"
 
-#: src/Navigation.tsx:424
+#: src/Navigation.tsx:430
 #: src/view/screens/Support.tsx:25
 #: src/view/screens/Support.tsx:28
 msgid "Support"
@@ -15423,7 +15627,7 @@ msgstr "已停權的帳號無法參與對話。"
 #: src/components/dialogs/SwitchAccount.tsx:50
 #: src/screens/Settings/Settings.tsx:140
 #: src/screens/Settings/Settings.tsx:152
-#: src/screens/Settings/Settings.tsx:658
+#: src/screens/Settings/Settings.tsx:664
 #: src/view/shell/desktop/LeftNav.tsx:351
 msgid "Switch account"
 msgstr "切換帳號"
@@ -15465,7 +15669,7 @@ msgstr "系統記錄"
 msgid "Tab visibility"
 msgstr ""
 
-#: src/Navigation.tsx:497
+#: src/Navigation.tsx:503
 msgid "Tab Visibility Settings"
 msgstr ""
 
@@ -15640,12 +15844,12 @@ msgstr "條款"
 #: src/components/dialogs/BirthDateSettings.tsx:181
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:31
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:99
-#: src/Navigation.tsx:434
+#: src/Navigation.tsx:440
 #: src/screens/Settings/AboutSettings.tsx:118
 #: src/screens/Settings/AboutSettings.tsx:121
 #: src/view/screens/TermsOfService.tsx:25
-#: src/view/shell/Drawer.tsx:817
-#: src/view/shell/Drawer.tsx:819
+#: src/view/shell/Drawer.tsx:822
+#: src/view/shell/Drawer.tsx:824
 msgid "Terms of Service"
 msgstr "服務條款"
 
@@ -15705,10 +15909,10 @@ msgstr "其中包含以下內容："
 msgid "That doesn’t look like a link. Try something like yoursite.com."
 msgstr ""
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:117
-#: src/screens/StarterPack/StarterPackScreen.tsx:118
-#: src/screens/StarterPack/StarterPackScreen.tsx:162
-#: src/screens/StarterPack/StarterPackScreen.tsx:163
+#: src/screens/StarterPack/StarterPackScreen.tsx:121
+#: src/screens/StarterPack/StarterPackScreen.tsx:122
+#: src/screens/StarterPack/StarterPackScreen.tsx:166
+#: src/screens/StarterPack/StarterPackScreen.tsx:167
 #: src/screens/StarterPack/Wizard/index.tsx:109
 #: src/screens/StarterPack/Wizard/index.tsx:119
 msgid "That Starter Pack could not be found."
@@ -15823,9 +16027,17 @@ msgstr "以下設定將自動套用到新的貼文，您也可以針對個別貼
 msgid "The gallery fills whatever width it has. Inside a bleed ancestor, the first and last items line up with the padded content while the rest run to the outer edge."
 msgstr ""
 
+#: src/features/composer/messages.ts:59
+msgid "The image could not be processed or uploaded."
+msgstr ""
+
 #: src/components/ageAssurance/useAgeAssuranceCopy.ts:23
 msgid "The laws in your region require you to verify you're an adult to access certain features. Tap to learn more."
 msgstr "受限於您所在地區的法律規定，您必須在證明已成年後才能使用部分功能。輕觸以瞭解詳情。"
+
+#: src/features/composer/messages.ts:86
+msgid "The link could not be resolved. Please try again."
+msgstr ""
 
 #: src/components/intents/GroupChatJoinDialog.tsx:163
 #: src/screens/Messages/JoinRequests.tsx:206
@@ -15852,10 +16064,19 @@ msgstr "隱私權政策已移動到 <0/>"
 msgid "The processed video is too large. Please try again with a smaller file."
 msgstr "處理後的影片太大，請使用較小的檔案再試一次。"
 
+#: src/features/composer/messages.ts:31
+msgid "The selected file could not be read."
+msgstr ""
+
+#: src/features/composer/messages.ts:29
+msgid "The selected image has invalid dimensions."
+msgstr ""
+
 #: src/view/com/composer/state/video.ts:463
 msgid "The selected video could not be encoded."
 msgstr "無法編碼所選的影片。"
 
+#: src/features/composer/messages.ts:50
 #: src/view/com/composer/state/video.ts:453
 msgid "The selected video could not be processed."
 msgstr "無法處理所選的影片。"
@@ -15864,15 +16085,25 @@ msgstr "無法處理所選的影片。"
 msgid "The selected video has an unsupported aspect ratio."
 msgstr "不支援所選影片的長寬比。"
 
+#: src/features/composer/messages.ts:35
+msgid "The selected video has invalid dimensions."
+msgstr ""
+
 #: src/view/com/composer/state/video.ts:499
 #: src/view/com/composer/state/video.ts:538
 msgid "The selected video is larger than {VIDEO_MAX_SIZE_MB} MB. Please try again with a smaller file."
 msgstr "您選擇的影片檔案大小大於 {VIDEO_MAX_SIZE_MB} MB。請使用較小的檔案再試一次。"
 
+#: src/features/composer/messages.ts:40
+msgid "The selected video is too large. Please try again with a smaller file."
+msgstr ""
+
+#: src/features/composer/messages.ts:37
 #: src/view/com/composer/state/video.ts:481
 msgid "The selected video is too long."
 msgstr "所選的影片過長。"
 
+#: src/features/composer/messages.ts:33
 #: src/view/com/composer/state/video.ts:485
 msgid "The selected video uses an unsupported format."
 msgstr "所選影片使用不支援的格式。"
@@ -15882,7 +16113,7 @@ msgstr "所選影片使用不支援的格式。"
 msgid "The server appears to be experiencing issues. Please try again in a few moments."
 msgstr "伺服器似乎遇到問題。請稍後再試。"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:891
+#: src/screens/StarterPack/StarterPackScreen.tsx:887
 msgid "The Starter Pack that you are trying to view is invalid. You may delete this Starter Pack instead."
 msgstr "您要檢視的新手包已失效。可以考慮刪除這個新手包。"
 
@@ -15915,6 +16146,10 @@ msgstr "您所使用的驗證碼無效。請檢查您是否使用了正確的驗
 #: src/components/contacts/screens/VerifyNumber.tsx:170
 msgid "The verification provider was unable to send a code to your phone number. Please check your phone number and try again."
 msgstr "驗證服務提供者無法向您的電話號碼傳送驗證碼。請檢查您的電話號碼後再試一次。"
+
+#: src/features/composer/messages.ts:53
+msgid "The video could not be processed or uploaded."
+msgstr ""
 
 #: src/view/com/composer/state/video.ts:466
 msgid "The video could not be uploaded to your hosting provider. Please try again."
@@ -15954,7 +16189,7 @@ msgstr "您的網路連線發生了一些問題，請再試一次"
 
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:190
 #: src/screens/ProfileList/components/Header.tsx:96
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:116
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:115
 #: src/screens/SavedFeeds.tsx:103
 #: src/screens/SavedFeeds.tsx:289
 msgid "There was an issue contacting the server"
@@ -16012,8 +16247,8 @@ msgstr "更新動態源時發生問題，請檢查您的網路連線狀態後再
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:467
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:489
 #: src/screens/Messages/ConversationSettings/Member.tsx:71
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:114
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:129
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:128
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:143
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:122
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:135
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:95
@@ -16037,10 +16272,10 @@ msgstr "發生問題！{0}"
 #: src/screens/List/ListHiddenScreen.tsx:103
 #: src/screens/ProfileList/components/Header.tsx:111
 #: src/screens/ProfileList/components/Header.tsx:125
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:161
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:173
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:38
-#: src/screens/ProfileList/components/SubscribeMenu.tsx:53
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:160
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:172
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:35
+#: src/screens/ProfileList/components/SubscribeMenu.tsx:48
 msgid "There was an issue. Please check your internet connection and try again."
 msgstr "發生問題了。請檢查您的網路連線狀態後再試一次。"
 
@@ -16177,7 +16412,7 @@ msgstr "該作者已限制僅限已登入使用者可以檢視其貼文。"
 msgid "This button lets others open the Germ DM app to send you a message. You can manage its visibility from the Germ DM app, or you can disconnect your Bluesky account from Germ DM altogether by clicking the button below."
 msgstr "這個按鈕可讓其他人開啟 Germ DM 應用程式傳送訊息給您。您可以透過 Germ DM 應用程式管理此按鈕的顯示狀態，或者點選下方按鈕以解除您的 Bluesky 帳號與 Germ DM 之間的連結。"
 
-#: src/screens/Search/components/SearchHistory.tsx:149
+#: src/screens/Search/components/SearchHistory.tsx:169
 msgid "This can’t be undone, and all of your recent searches will be removed."
 msgstr ""
 
@@ -16250,7 +16485,7 @@ msgstr "此對話已鎖定。"
 msgid "This conversation is with a deleted or a deactivated account. Press for options"
 msgstr "此對話的參與者已停用或刪除帳號。點此以檢視選項"
 
-#: src/view/com/composer/drafts/DraftItem.tsx:264
+#: src/view/com/composer/drafts/DraftItem.tsx:283
 msgid "This draft will be permanently deleted."
 msgstr "這份草稿將被永久刪除。"
 
@@ -16279,9 +16514,13 @@ msgstr "使用應用程式專用密碼時，無法使用此功能。請改用您
 msgid "This feature is not available while using an App Password. Please sign in with your main password."
 msgstr "使用應用程式專用密碼時，無法使用此功能。請改用您的主密碼登入。"
 
+#: src/screens/TopicFeed.tsx:98
+msgid "This feed brings together posts about {topic}, so you can keep up without following everyone in the conversation. Anything you post here is added to the topic and shows its name."
+msgstr ""
+
 #. Under the “Recommended for you” heading in the Activity feed, which follows the viewer’s activity.
 #: src/screens/Atmosphere/ActivityTab/components/FeedHint.tsx:42
-#: src/screens/Atmosphere/ActivityTab/index.tsx:317
+#: src/screens/Atmosphere/ActivityTab/index.tsx:334
 msgid "This feed is built from who you follow. Follow more to see their content here."
 msgstr ""
 
@@ -16427,7 +16666,7 @@ msgstr "這項內容管理服務目前無法使用，更多資訊請參見下方
 msgid "This person is blocking you"
 msgstr "這個使用者封鎖了您"
 
-#: src/features/polls/PollEditor.tsx:208
+#: src/features/polls/PollEditor.tsx:212
 msgid "This poll’s end time has passed. Choose a new one."
 msgstr ""
 
@@ -16441,7 +16680,7 @@ msgstr ""
 
 #. placeholder {0}: niceDate(i18n, createdAt)
 #. placeholder {1}: niceDate(i18n, indexedAt)
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:765
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:807
 msgid "This post claims to have been created on <0>{0}</0>, but was first seen by Bluesky on <1>{1}</1>."
 msgstr "這則貼文宣告的發布時間為 <0>{0}</0>，但首次出現在 Bluesky 的時間是 <1>{1}</1>。"
 
@@ -16461,8 +16700,9 @@ msgstr "這則貼文已被發布者刪除"
 msgid "This post will be hidden from feeds and threads. This cannot be undone."
 msgstr "這則貼文將會從動態及討論串中隱藏，之後將無法取消。"
 
-#: src/view/com/composer/Composer.tsx:418
-#: src/view/com/composer/Composer.tsx:1253
+#: src/features/composer/messages.ts:78
+#: src/view/com/composer/Composer.tsx:431
+#: src/view/com/composer/Composer.tsx:1278
 msgid "This post's author has disabled quote posts."
 msgstr "這則貼文的發布者拒絕引用貼文。"
 
@@ -16519,6 +16759,10 @@ msgstr ""
 
 #: src/screens/ModerationInbox/Notice.tsx:362
 msgid "This subject has already been appealed."
+msgstr ""
+
+#: src/screens/TopicFeed.tsx:69
+msgid "This topic is unavailable."
 msgstr ""
 
 #: src/components/verification/VerificationCreatePrompt.tsx:94
@@ -16588,11 +16832,11 @@ msgid "This will irreversibly delete your Bluesky account <0>{currentHandle}</0>
 msgstr "這會永久刪除您的 Bluesky 帳號 <0>{currentHandle}</0> 和所有相關的資料。請注意，這也會影響這個帳號其他任何使用 <1>AT 協議 (AT Protocol)</1> 的服務。"
 
 #. placeholder {0}: account.handle
-#: src/screens/Settings/Settings.tsx:712
+#: src/screens/Settings/Settings.tsx:720
 msgid "This will remove @{0} from the quick access list."
 msgstr "這將從快速存取列表中移除 @{0}。"
 
-#: src/features/polls/PollEditor.tsx:376
+#: src/features/polls/PollEditor.tsx:380
 msgid "This will remove the poll from your post. Your post text won’t be affected."
 msgstr ""
 
@@ -16619,7 +16863,7 @@ msgstr "討論串選項"
 msgid "Threaded"
 msgstr "樹狀模式"
 
-#: src/Navigation.tsx:467
+#: src/Navigation.tsx:473
 msgid "Threads Preferences"
 msgstr "討論串選項"
 
@@ -16726,7 +16970,7 @@ msgstr "太多聯絡人了——您匯入的聯絡人數量已超過尋找朋友
 #: src/screens/Hashtag.tsx:88
 #: src/screens/Post/PostQuotes.tsx:84
 #: src/screens/Search/SearchResults.tsx:78
-#: src/screens/Topic.tsx:60
+#: src/screens/TopicFeed.tsx:99
 msgid "Top"
 msgstr "熱門"
 
@@ -16737,9 +16981,19 @@ msgstr "熱門"
 msgid "Top replies first"
 msgstr "熱門回覆優先"
 
-#: src/Navigation.tsx:674
+#: src/Navigation.tsx:680
+#: src/screens/Search/components/SearchRows.tsx:271
+#: src/screens/TopicFeed.tsx:66
 msgid "Topic"
 msgstr "話題"
+
+#: src/screens/Search/components/SearchRows.tsx:269
+msgid "Topic · {posts}"
+msgstr ""
+
+#: src/screens/TopicFeed.tsx:95
+msgid "Topic feed"
+msgstr ""
 
 #: src/components/dms/MessageContextMenu.tsx:191
 #: src/components/dms/MessageContextMenu.tsx:194
@@ -16795,6 +17049,10 @@ msgstr ""
 msgid "Trending options"
 msgstr "流行趨勢選項"
 
+#: src/screens/TopicFeed.tsx:95
+msgid "Trending topic feed"
+msgstr ""
+
 #: src/components/TrendingTopics.tsx:31
 msgid "Trending topics"
 msgstr "流行趨勢"
@@ -16825,6 +17083,8 @@ msgstr "嘗試搜尋不同關鍵字。"
 
 #: src/features/inviteFriends/InviteScannerScreen.tsx:225
 #: src/features/inviteFriends/InviteScannerScreen.tsx:230
+#: src/view/com/composer/topics/TopicButton.tsx:352
+#: src/view/com/composer/topics/TopicButton.tsx:357
 msgid "Try again"
 msgstr "再試一次"
 
@@ -16900,7 +17160,7 @@ msgstr "無法連線到您的服務，請檢查您的網路連線狀態，然後
 msgid "Unable to contact your service. Please check your Internet connection."
 msgstr "無法連線到服務，請檢查您的網路連線狀態。"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:764
+#: src/screens/StarterPack/StarterPackScreen.tsx:760
 msgid "Unable to delete"
 msgstr "無法刪除"
 
@@ -16926,11 +17186,11 @@ msgstr "無法載入您的帳號"
 msgid "Unable to resolve handle"
 msgstr "無法解析帳號代碼"
 
-#: src/screens/Settings/Settings.tsx:558
+#: src/screens/Settings/Settings.tsx:564
 msgid "Unapply Pull Request"
 msgstr "取消套用拉取請求 (Pull Request)"
 
-#: src/screens/Settings/Settings.tsx:560
+#: src/screens/Settings/Settings.tsx:566
 msgid "Unapply Pull Request {currentChannel}"
 msgstr "取消套用拉取請求 (PR) {currentChannel}"
 
@@ -16948,7 +17208,7 @@ msgstr "無法取得動態源資訊"
 #: src/components/moderation/BlockDialog.tsx:140
 #: src/components/moderation/BlockDialog.tsx:216
 #: src/components/moderation/BlockDialog.tsx:220
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:229
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:239
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:213
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:372
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:464
@@ -16962,12 +17222,12 @@ msgctxt "action"
 msgid "Unblock"
 msgstr "解除封鎖"
 
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:217
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:227
 msgid "Unblock {displayName}"
 msgstr "解除封鎖 {displayName}"
 
-#: src/components/dms/ConvoMenu.tsx:284
-#: src/components/dms/ConvoMenu.tsx:288
+#: src/components/dms/ConvoMenu.tsx:368
+#: src/components/dms/ConvoMenu.tsx:369
 #: src/view/com/profile/ProfileMenu.tsx:516
 #: src/view/com/profile/ProfileMenu.tsx:522
 msgid "Unblock account"
@@ -16982,8 +17242,8 @@ msgstr "解除封鎖帳號？"
 msgid "Unblock Account?"
 msgstr "要解除封鎖嗎？"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:304
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:307
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:280
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:282
 msgid "Unblock list"
 msgstr "解除封鎖列表"
 
@@ -17007,33 +17267,33 @@ msgctxt "Button label to undo saving/removing a post from saved posts."
 msgid "Undo"
 msgstr "取消"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:270
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:362
-#: src/screens/StarterPack/StarterPackScreen.tsx:722
-#: src/screens/StarterPack/StarterPackScreen.tsx:815
-#: src/screens/StarterPack/StarterPackScreen.tsx:826
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:252
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:333
+#: src/screens/StarterPack/StarterPackScreen.tsx:713
+#: src/screens/StarterPack/StarterPackScreen.tsx:811
+#: src/screens/StarterPack/StarterPackScreen.tsx:822
 msgid "Undo opt-out"
 msgstr "取消退出"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:263
-#: src/screens/StarterPack/StarterPackScreen.tsx:715
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:245
+#: src/screens/StarterPack/StarterPackScreen.tsx:706
 msgid "Undo opt-out from Starter Pack"
 msgstr "取消退出新手包"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:340
-#: src/screens/StarterPack/StarterPackScreen.tsx:790
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:311
+#: src/screens/StarterPack/StarterPackScreen.tsx:786
 msgid "Undo opt-out?"
 msgstr "要取消退出嗎？"
 
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:156
-#: src/components/PostControls/RepostButtonMenu.tsx:95
-#: src/components/PostControls/RepostButtonMenu.tsx:102
+#: src/components/PostControls/RepostButtonMenu.tsx:94
+#: src/components/PostControls/RepostButtonMenu.tsx:101
 msgid "Undo repost"
 msgstr "取消轉發"
 
 #. Accessibility label for the repost button when the post has been reposted, verb followed by number of reposts and noun
 #. placeholder {0}: repostCount || 0
-#: src/components/PostControls/RepostButton.tsx:75
+#: src/components/PostControls/RepostButton.tsx:82
 msgid "Undo repost ({0, plural, one {# repost} other {# reposts}})"
 msgstr "取消轉發（{0, plural, other {# 則轉發}}）"
 
@@ -17121,12 +17381,12 @@ msgstr "取消靜音 {0}"
 msgid "Unmute account"
 msgstr "取消靜音帳號"
 
-#: src/components/dms/ConvoMenu.tsx:272
+#: src/components/dms/ConvoMenu.tsx:357
 msgid "Unmute conversation"
 msgstr "取消靜音對話"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:314
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:317
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:288
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:290
 msgid "Unmute list"
 msgstr "取消靜音列表"
 
@@ -17165,8 +17425,8 @@ msgstr "從首頁取消釘選"
 msgid "Unpin from profile"
 msgstr "從您的個人檔案中取消釘選"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:287
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:290
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:265
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:268
 msgid "Unpin moderation list"
 msgstr "取消釘選內容管理列表"
 
@@ -17179,7 +17439,7 @@ msgstr "成功從首頁取消釘選 {0}"
 msgid "Unpinned from your feeds"
 msgstr "成功從您的動態源中取消釘選"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:146
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:145
 msgid "Unpinned list"
 msgstr "成功取消釘選列表"
 
@@ -17188,8 +17448,8 @@ msgctxt "moderation-report-filter"
 msgid "Unread"
 msgstr "未讀"
 
-#: src/screens/Settings/Settings.tsx:525
-#: src/screens/Settings/Settings.tsx:527
+#: src/screens/Settings/Settings.tsx:531
+#: src/screens/Settings/Settings.tsx:533
 msgid "Unsnooze email reminder"
 msgstr "取消暫停電子郵件提醒"
 
@@ -17238,11 +17498,11 @@ msgstr ""
 msgid "Unsubscribed from list"
 msgstr "成功取消套用列表"
 
-#: src/view/com/composer/text-input/TextInput.tsx:130
+#: src/view/com/composer/text-input/TextInput.tsx:131
 msgid "Unsupported clipboard content"
 msgstr "不支援的剪貼簿內容"
 
-#: src/view/com/composer/Composer.tsx:1820
+#: src/view/com/composer/Composer.tsx:1856
 msgid "Unsupported video type: {mimeType}"
 msgstr "不支援的影片類型：{mimeType}"
 
@@ -17335,21 +17595,21 @@ msgstr "從檔案上傳"
 msgid "Upload from Library"
 msgstr "從相簿上傳"
 
-#: src/view/com/composer/Composer.tsx:2918
+#: src/view/com/composer/Composer.tsx:2988
 msgid "Uploading GIF..."
 msgstr "正在上傳 GIF……"
 
-#: src/lib/api/index.ts:358
-#: src/lib/api/index.ts:385
+#: src/lib/api/index.ts:335
+#: src/lib/api/index.ts:362
 msgid "Uploading images..."
 msgstr "正在上傳圖片……"
 
-#: src/lib/api/index.ts:458
-#: src/lib/api/index.ts:482
+#: src/lib/api/index.ts:435
+#: src/lib/api/index.ts:459
 msgid "Uploading link thumbnail..."
 msgstr "正在上傳連結縮圖……"
 
-#: src/view/com/composer/Composer.tsx:2920
+#: src/view/com/composer/Composer.tsx:2990
 msgid "Uploading video..."
 msgstr "正在上傳影片……"
 
@@ -17393,7 +17653,7 @@ msgstr "新增建議的動態源"
 msgid "Use site icon"
 msgstr ""
 
-#: src/screens/Settings/components/AddAppPasswordDialog.tsx:191
+#: src/screens/Settings/components/AddAppPasswordDialog.tsx:190
 msgid "Use this to sign in to the other app along with your handle."
 msgstr "使用這個和您的帳號代碼一起登入其他應用程式。"
 
@@ -17515,7 +17775,7 @@ msgstr "無法授予驗證，請再試一次。"
 msgid "Verification settings"
 msgstr "驗證設定"
 
-#: src/Navigation.tsx:277
+#: src/Navigation.tsx:278
 #: src/screens/Moderation/VerificationSettings.tsx:34
 msgid "Verification Settings"
 msgstr "驗證設定"
@@ -17629,7 +17889,7 @@ msgstr "影片"
 msgid "Video failed to process"
 msgstr "影片處理失敗"
 
-#: src/Navigation.tsx:742
+#: src/Navigation.tsx:748
 msgid "Video Feed"
 msgstr "影片動態源"
 
@@ -17664,7 +17924,7 @@ msgstr "找不到影片。"
 msgid "Video settings"
 msgstr "影片設定"
 
-#: src/view/com/composer/Composer.tsx:2938
+#: src/view/com/composer/Composer.tsx:3008
 msgid "Video uploaded"
 msgstr "影片上傳成功"
 
@@ -17677,13 +17937,13 @@ msgstr "影片：{0}"
 msgid "Videos"
 msgstr "影片"
 
-#: src/view/com/composer/Composer.tsx:527
-#: src/view/com/composer/Composer.tsx:659
-#: src/view/com/composer/SelectMediaButton.tsx:446
+#: src/view/com/composer/Composer.tsx:540
+#: src/view/com/composer/Composer.tsx:672
+#: src/view/com/composer/SelectMediaButton.tsx:449
 msgid "Videos must be 10 minutes or less."
 msgstr "影片長度必須在 10 分鐘以內。"
 
-#: src/view/com/composer/Composer.tsx:1362
+#: src/view/com/composer/Composer.tsx:1387
 msgctxt "Action to view the post the user just created"
 msgid "View"
 msgstr "檢視"
@@ -17702,10 +17962,8 @@ msgid "View {0}'s avatar"
 msgstr "檢視 {0} 的大頭貼照"
 
 #. placeholder {0}: info.creatorHandle
-#. placeholder {0}: profile.handle
 #. placeholder {0}: sanitizeDisplayName( post.author.displayName || post.author.handle, )
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:553
-#: src/screens/Search/components/SearchProfileCard.tsx:37
 #: src/screens/VideoFeed/index.tsx:1064
 msgid "View {0}'s profile"
 msgstr "檢視 {0} 的個人檔案"
@@ -17716,7 +17974,7 @@ msgid "View {0}’s profile"
 msgstr "檢視 {0} 的個人檔案"
 
 #: src/components/dms/MessagesListHeader.tsx:119
-#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:190
+#: src/screens/Messages/ConversationSettings/MemberMenu.tsx:204
 msgid "View {displayName}’s profile"
 msgstr "檢視 {displayName} 的個人檔案"
 
@@ -17773,7 +18031,7 @@ msgstr ""
 msgid "View author profile"
 msgstr ""
 
-#: src/components/ProfileHoverCard/index.web.tsx:512
+#: src/components/ProfileHoverCard/index.web.tsx:511
 msgid "View blocked user's profile"
 msgstr "檢視已封鎖使用者的個人檔案"
 
@@ -17849,8 +18107,8 @@ msgstr ""
 msgid "View more"
 msgstr "檢視更多"
 
-#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:204
-#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:205
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:230
+#: src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx:231
 msgid "View more apps"
 msgstr ""
 
@@ -17868,24 +18126,28 @@ msgstr ""
 msgid "View photo"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1355
+#: src/view/com/composer/Composer.tsx:1380
 msgid "View post"
 msgstr "檢視貼文"
 
 #: src/components/atmosphere/apps/AppDialog.tsx:125
 #: src/components/atmosphere/apps/AppDialog.tsx:135
-#: src/components/ProfileHoverCard/index.web.tsx:499
-#: src/components/ProfileHoverCard/index.web.tsx:518
-#: src/components/ProfileHoverCard/index.web.tsx:545
+#: src/components/ProfileHoverCard/index.web.tsx:498
+#: src/components/ProfileHoverCard/index.web.tsx:517
+#: src/components/ProfileHoverCard/index.web.tsx:544
 #: src/view/com/posts/PostFeedErrorMessage.tsx:181
-#: src/view/com/util/PostMeta.tsx:100
-#: src/view/com/util/PostMeta.tsx:128
+#: src/view/com/util/PostMeta.tsx:85
+#: src/view/com/util/PostMeta.tsx:112
 msgid "View profile"
 msgstr "檢視個人檔案"
 
 #: src/screens/Profile/Header/Shell.tsx:174
 msgid "View profile banner"
 msgstr "檢視個人檔案橫幅"
+
+#: src/screens/Search/components/SearchRows.tsx:210
+msgid "View profile for {name}, {handle}"
+msgstr ""
 
 #: src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx:214
 msgid "View profile of {handle}"
@@ -17908,7 +18170,7 @@ msgstr "檢視檢舉詳細資訊：{subject}"
 msgid "View tailor"
 msgstr ""
 
-#: src/Navigation.tsx:513
+#: src/Navigation.tsx:519
 #: src/screens/Settings/Settings.tsx:243
 #: src/screens/Settings/ViewTailorSettings/index.tsx:91
 msgid "View Tailor"
@@ -17930,6 +18192,24 @@ msgstr "檢視由 @{0} 提供的標記服務"
 #: src/components/verification/VerificationCheckButton.tsx:103
 msgid "View this user's verifications"
 msgstr "檢視此使用者的驗證"
+
+#: src/components/Post/PostTopic.tsx:45
+#: src/screens/Search/components/SearchRows.tsx:254
+msgid "View topic {value}"
+msgstr ""
+
+#: src/components/Autocomplete/AutocompleteItemTopic.tsx:67
+msgid "View topic {value}, {countLabel}"
+msgstr ""
+
+#: src/components/Post/PostTopic.tsx:45
+#: src/screens/Search/components/SearchRows.tsx:253
+msgid "View trending topic {value}"
+msgstr ""
+
+#: src/components/Autocomplete/AutocompleteItemTopic.tsx:66
+msgid "View trending topic {value}, {countLabel}"
+msgstr ""
 
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:584
 msgid "View users who like this feed"
@@ -18065,9 +18345,9 @@ msgstr "我們找不到符合該使用者名稱的帳號。請確認輸入無誤
 msgid "We couldn't find any results for that tag."
 msgstr "我們找不到任何與該標籤相關的結果。"
 
-#: src/screens/Topic.tsx:168
-msgid "We couldn't find any results for that topic."
-msgstr "我們找不到任何與該話題相關的結果。"
+#: src/components/Post/TopicPostList.tsx:72
+msgid "We couldn’t find any results for that topic."
+msgstr ""
 
 #: src/screens/Messages/Conversation.tsx:137
 msgid "We couldn't load this conversation"
@@ -18093,7 +18373,7 @@ msgstr ""
 msgid "We couldn’t use that image. Try a different one."
 msgstr ""
 
-#: src/screens/Login/LoginForm.tsx:460
+#: src/screens/Login/LoginForm.tsx:464
 msgid "We couldn’t verify your hosting provider. Check your internet connection, or <0>set your hosting provider manually</0>."
 msgstr "我們無法確認您的託管服務提供者。請檢查您的網際網路連線，或<0>手動選擇您的服務提供者</0>。"
 
@@ -18265,7 +18545,7 @@ msgstr "很抱歉，無法完成您的搜尋要求。請稍後幾分鐘再試一
 msgid "We're sorry, you cannot access this screen at this time."
 msgstr "很抱歉，您目前無權存取這個頁面。"
 
-#: src/view/com/composer/Composer.tsx:1251
+#: src/view/com/composer/Composer.tsx:1276
 msgid "We're sorry! The post you are replying to has been deleted."
 msgstr "很抱歉！您要回覆的貼文已被刪除。"
 
@@ -18357,8 +18637,8 @@ msgstr "有什麼新鮮事"
 
 #: src/features/editPost/EditPostComposer.tsx:360
 #: src/view/com/auth/SplashScreen.web.tsx:98
-#: src/view/com/composer/Composer.tsx:1783
-#: src/view/com/feeds/ComposerPrompt.tsx:206
+#: src/view/com/composer/Composer.tsx:1820
+#: src/view/com/feeds/ComposerPrompt.tsx:71
 msgid "What's up?"
 msgstr "發生了什麼新鮮事？"
 
@@ -18475,11 +18755,11 @@ msgstr "需要封鎖此帳號、刪除整個對話，或兩者一併執行嗎？
 msgid "Would you like to block this user and/or leave this conversation?"
 msgstr "需要封鎖此帳號、退出對話，或兩者一併執行嗎？"
 
-#: src/view/com/composer/drafts/DraftsButton.tsx:109
+#: src/view/com/composer/drafts/DraftsButton.tsx:112
 msgid "Would you like to save this as a draft before viewing your drafts?"
 msgstr "在檢視其他草稿前，需要先儲存現有內容嗎？"
 
-#: src/view/com/composer/Composer.tsx:1681
+#: src/view/com/composer/Composer.tsx:1711
 msgid "Would you like to save this as a draft to edit later?"
 msgstr "需要把現有內容儲存為草稿，以供日後編輯嗎？"
 
@@ -18488,12 +18768,12 @@ msgstr "需要把現有內容儲存為草稿，以供日後編輯嗎？"
 msgid "Write a post"
 msgstr "撰寫一篇貼文"
 
-#: src/view/com/composer/Composer.tsx:1882
+#: src/view/com/composer/Composer.tsx:1953
 msgid "Write post"
 msgstr "撰寫貼文"
 
 #: src/screens/PostThread/components/ThreadComposePrompt.tsx:98
-#: src/view/com/composer/Composer.tsx:1781
+#: src/view/com/composer/Composer.tsx:1818
 msgid "Write your reply"
 msgstr "撰寫您的回覆"
 
@@ -18536,7 +18816,7 @@ msgstr "是，停用帳號"
 msgid "Yes, delete my account"
 msgstr "是，刪除我的帳號"
 
-#: src/screens/StarterPack/StarterPackScreen.tsx:776
+#: src/screens/StarterPack/StarterPackScreen.tsx:772
 msgid "Yes, delete this Starter Pack"
 msgstr "是，刪除這個新手包"
 
@@ -18663,23 +18943,23 @@ msgid "You can now sign in with your new password."
 msgstr "您可以使用新密碼登入了。"
 
 #. Toast shown when the user tries to add more images but the post gallery is already at the cap
-#: src/view/com/composer/Composer.tsx:237
+#: src/view/com/composer/Composer.tsx:247
 msgid "You can only add up to {MAX_GALLERY_IMAGES, plural, other {# images}} per post"
 msgstr "貼文最多只能加入 {MAX_GALLERY_IMAGES, plural, other {# 張圖片}}"
 
-#: src/view/com/composer/Composer.tsx:1686
+#: src/view/com/composer/Composer.tsx:1716
 msgid "You can only save drafts up to 1000 characters."
 msgstr "您只能儲存最多 1000 個字元的草稿。"
 
-#: src/view/com/composer/drafts/DraftsButton.tsx:115
+#: src/view/com/composer/drafts/DraftsButton.tsx:118
 msgid "You can only save drafts up to 1000 characters. Would you like to discard this post before viewing your drafts?"
 msgstr "您只能儲存最多 1000 個字元的草稿。請問您要在檢視其他草稿之前放棄這則貼文內容嗎？"
 
-#: src/view/com/composer/SelectMediaButton.tsx:449
+#: src/view/com/composer/SelectMediaButton.tsx:452
 msgid "You can only select one GIF at a time."
 msgstr "您一次只能選擇一個 GIF。"
 
-#: src/view/com/composer/SelectMediaButton.tsx:443
+#: src/view/com/composer/SelectMediaButton.tsx:446
 msgid "You can only select one video at a time."
 msgstr "您一次只能選擇一段影片。"
 
@@ -18692,7 +18972,7 @@ msgid "You can read chat history but can’t send new messages."
 msgstr "您仍可以檢視聊天記錄，但無法傳送新的訊息。"
 
 #. Error message for maximum number of images that can be selected to add to a post.
-#: src/view/com/composer/SelectMediaButton.tsx:435
+#: src/view/com/composer/SelectMediaButton.tsx:438
 msgid "You can select up to {MAX_GALLERY_IMAGES, plural, other {# images}} in total."
 msgstr "您最多可以選擇 {MAX_GALLERY_IMAGES, plural, other {# 張圖片}}。"
 
@@ -18820,15 +19100,16 @@ msgstr "已經到底啦！"
 msgid "You have successfully verified your email address. You can close this dialog."
 msgstr "您已成功驗證電子郵件地址。現在您可以關閉此對話框。"
 
-#: src/lib/media/video/upload.shared.ts:110
+#: src/features/composer/messages.ts:46
+#: src/lib/media/video/upload.shared.ts:112
 msgid "You have temporarily reached the limit for video uploads. Please try again later."
 msgstr "您已暫時達到影片上傳的限制。請稍後再試。"
 
-#: src/view/com/composer/Composer.tsx:1676
+#: src/view/com/composer/Composer.tsx:1706
 msgid "You have unsaved changes to this draft, would you like to save them?"
 msgstr "您的草稿還有尚未儲存的變更，需要儲存嗎？"
 
-#: src/view/com/composer/drafts/DraftsButton.tsx:104
+#: src/view/com/composer/drafts/DraftsButton.tsx:107
 msgid "You have unsaved changes. Would you like to save them before viewing your drafts?"
 msgstr "您有尚未儲存的變更。在檢視其他草稿前，需要先儲存現有內容嗎？"
 
@@ -18926,7 +19207,7 @@ msgstr "您必須跟隨至少 7 個人才能產生新手包。"
 msgid "You must grant access to your photo library to save a QR code"
 msgstr "您必須授予相簿權限才能儲存 QR Code"
 
-#: src/view/com/composer/SelectMediaButton.tsx:478
+#: src/view/com/composer/SelectMediaButton.tsx:481
 msgid "You need to allow access to your media library."
 msgstr "您必須授予權限以存取媒體內容。"
 
@@ -18979,8 +19260,8 @@ msgstr "您回覆了自己"
 msgid "You requested to join"
 msgstr "您已申請加入"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:347
-#: src/screens/StarterPack/StarterPackScreen.tsx:797
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:318
+#: src/screens/StarterPack/StarterPackScreen.tsx:793
 msgid "You will be eligible to appear in this Starter Pack again."
 msgstr "您將再次符合出現在此新手包中的資格。"
 
@@ -18989,8 +19270,8 @@ msgstr "您將再次符合出現在此新手包中的資格。"
 msgid "You will be signed out of all your accounts."
 msgstr "您即將登出所有帳號。"
 
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:351
-#: src/screens/StarterPack/StarterPackScreen.tsx:801
+#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:322
+#: src/screens/StarterPack/StarterPackScreen.tsx:797
 msgid "You will no longer appear in this Starter Pack. The creator will be able to see that you've opted out and remove you if they wish."
 msgstr "您將不會再出現在此新手包中。建立者可以看到您選擇退出，並可依其意願將您移出。"
 
@@ -19050,7 +19331,7 @@ msgstr "您將開始收到 {0} 的動態通知！"
 msgid "You'll stay updated with these feeds"
 msgstr "您將透過這些動態源接收最新動態"
 
-#: src/screens/Atmosphere/ActivityTab/index.tsx:316
+#: src/screens/Atmosphere/ActivityTab/index.tsx:333
 msgid "You’re all caught up"
 msgstr ""
 
@@ -19100,8 +19381,8 @@ msgstr "您已到達內容的尾端。"
 msgid "You've reached the end of your feed! Find some more accounts to follow."
 msgstr "您已經瀏覽完所有的貼文了！不妨試著再跟隨一些帳號吧。"
 
-#: src/view/com/composer/Composer.tsx:812
-#: src/view/com/composer/drafts/DraftsListDialog.tsx:150
+#: src/view/com/composer/Composer.tsx:825
+#: src/view/com/composer/drafts/DraftsListDialog.tsx:157
 msgid "You've reached the maximum number of drafts"
 msgstr "您已達到草稿數量上限"
 
@@ -19345,7 +19626,7 @@ msgstr "您的託管服務提供者不支援這麼大的影片，請使用較小
 msgid "Your hosting provider is detected automatically from the username you enter."
 msgstr "系統會根據您輸入的使用者名稱自動偵測您的託管服務提供者。"
 
-#: src/Navigation.tsx:646
+#: src/Navigation.tsx:652
 #: src/screens/Search/modules/ExploreInterestsCard.tsx:62
 #: src/screens/Settings/ContentAndMediaSettings.tsx:135
 #: src/screens/Settings/ContentAndMediaSettings.tsx:138
@@ -19399,7 +19680,7 @@ msgstr "您的貼文已被刪除"
 msgid "Your post was restored"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1351
+#: src/view/com/composer/Composer.tsx:1376
 msgid "Your post was sent"
 msgstr "已發布您的貼文"
 
@@ -19411,7 +19692,7 @@ msgstr ""
 msgid "Your posts"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1348
+#: src/view/com/composer/Composer.tsx:1373
 msgid "Your posts were sent"
 msgstr "已發布您的貼文"
 
@@ -19444,11 +19725,11 @@ msgstr ""
 msgid "Your removed post has been restored"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1350
+#: src/view/com/composer/Composer.tsx:1375
 msgid "Your reply was sent"
 msgstr "已發布您的回覆"
 
-#: src/Navigation.tsx:243
+#: src/Navigation.tsx:244
 #: src/screens/ModerationInbox/Report.tsx:113
 msgid "Your report"
 msgstr "您的檢舉紀錄"
@@ -19479,7 +19760,7 @@ msgstr "您選擇的興趣主題可以協助我們提供更多您想看到的內
 msgid "Your stuff stays yours"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1717
+#: src/view/com/composer/Composer.tsx:1747
 msgid "Your thread has empty posts that will be skipped. The remaining posts will be published as a thread."
 msgstr "您的討論串中包含空白貼文，繼續發布將跳過這些內容。其餘貼文會重新整理成完整的討論串發布。"
 

@@ -14,6 +14,7 @@ import {Heart2_Filled_Stroke2_Corner0_Rounded as HeartIcon} from '#/components/i
 import {Repost_Stroke2_Corner3_Rounded as RepostIcon} from '#/components/icons/Repost'
 import {useFormatPostStatCount} from '#/components/PostControls/util'
 import {Text} from '#/components/Typography'
+import {useAnalytics} from '#/analytics'
 import {IS_IPAD} from '#/env'
 import {
   PostControlButton,
@@ -22,12 +23,18 @@ import {
 } from './PostControlButton'
 import {RepostButtonMenu, type RepostButtonProps} from './RepostButtonMenu'
 
-let RepostButton = (props: RepostButtonProps): React.ReactNode =>
-  IS_IPAD ? (
-    <RepostButtonMenu {...props} longPressToQuote />
+let RepostButton = (props: RepostButtonProps): React.ReactNode => {
+  const ax = useAnalytics()
+  return IS_IPAD ? (
+    <RepostButtonMenu
+      {...props}
+      // A native menu opens on long press itself, so only the sheet needs this
+      longPressToQuote={!ax.features.enabled(ax.features.NativeMenusEnable)}
+    />
   ) : (
     <RepostButtonDialog {...props} />
   )
+}
 
 RepostButton = memo(RepostButton)
 export {RepostButton}

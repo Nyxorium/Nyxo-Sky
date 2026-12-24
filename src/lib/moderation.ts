@@ -94,7 +94,7 @@ export function lookupLabelValueDefinition(
   if (!labelValue.startsWith('!') && customDefs) {
     def = customDefs.find(d => d.identifier === labelValue)
   }
-  if (!def) {
+  if (!def && Object.hasOwn(LABELS, labelValue)) {
     def = LABELS[labelValue as keyof typeof LABELS]
   }
   return def

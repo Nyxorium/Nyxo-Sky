@@ -5,19 +5,14 @@ import {
   toDatetimeString,
   type UriString,
 } from '@atproto/syntax'
-import {RichText} from '@bsky/sdk/richtext'
 import {t} from '@lingui/core/macro'
 import {type QueryClient} from '@tanstack/react-query'
 
 import {type LinkResolvers} from '#/lib/api/resolve'
+import {resolveRichText} from '#/lib/api/resolveRichText'
 import {withCreator} from '#/lib/at-card'
 import {IMAGE_SIZE_CONFIG_POSTS} from '#/lib/constants'
 import {isNetworkError} from '#/lib/strings/errors'
-import {
-  extractMarkdownLinks,
-  mergeMarkdownLinkFacets,
-} from '#/lib/strings/markdown-links'
-import {shortenLinks, stripInvalidMentions} from '#/lib/strings/rich-text-manip'
 import {logger} from '#/logger'
 import {compressImage} from '#/state/gallery'
 import {
@@ -43,6 +38,7 @@ export {uploadBlob}
 
 interface PostOpts {
   thread: ThreadDraft
+  includeTopics: boolean
   replyTo?: string
   onStateChange?: (state: string) => void
   langs?: string[]
@@ -97,7 +93,10 @@ export async function post(queryClient: QueryClient, opts: PostOpts) {
     const draft = thread.posts[i]
 
     // Not awaited to avoid waterfalls.
-    const rtPromise = resolveRT(opts.appviewClient, draft.richtext)
+    const rtPromise = resolveRichText({
+      appviewClient: opts.appviewClient,
+      text: draft.richtext.text,
+    })
     const embedPromise = resolveEmbed(
       opts.appviewClient,
       opts.chatClient,
@@ -134,6 +133,7 @@ export async function post(queryClient: QueryClient, opts: PostOpts) {
       createdAt: toDatetimeString(now),
       text: rt.text,
       facets: rt.facets,
+      topic: opts.includeTopics ? draft.topic : undefined,
       reply,
       embed,
       langs,
@@ -212,29 +212,6 @@ export async function post(queryClient: QueryClient, opts: PostOpts) {
   }
 
   return {uris}
-}
-
-/**
- * Trims the text, detects and resolves facets, shortens links, and drops
- * mentions that didn't resolve, as for a post about to be published.
- */
-export async function resolveRT(appviewClient: Client, richtext: RichText) {
-  const trimmedText = richtext.text
-    // Trim leading whitespace-only lines (but don't break ASCII art).
-    .replace(/^(\s*\n)+/, '')
-    // Trim any trailing whitespace.
-    .trimEnd()
-  const cleaned = new RichText({text: trimmedText}, {cleanNewlines: true})
-  const {text, links} = extractMarkdownLinks(cleaned.text)
-  let rt = text !== cleaned.text ? new RichText({text}) : cleaned
-  await rt.detectFacets(appviewClient)
-  if (links.length) {
-    rt.facets = mergeMarkdownLinkFacets(rt.facets, links)
-  }
-
-  rt = shortenLinks(rt)
-  rt = stripInvalidMentions(rt)
-  return rt
 }
 
 export class ReplyDeletedError extends Error {
