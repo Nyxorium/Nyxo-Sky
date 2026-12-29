@@ -39,7 +39,12 @@ export function FeatureGatesSettingsScreen({}: Props) {
         <SettingsList.Container>
           <SettingsList.Item>
             <Text
-              style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>
+              style={[
+                a.flex_1,
+                a.text_sm,
+                a.leading_snug,
+                t.atoms.text_contrast_medium,
+              ]}>
               <Trans>
                 These settings let you override feature flags set by Bluesky.
                 Auto follows whatever Bluesky has enabled for your account.
