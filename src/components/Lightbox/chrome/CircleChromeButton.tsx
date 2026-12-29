@@ -33,9 +33,9 @@ type Props = {
  * Apple's minimum tap size. The image options button is a native menu trigger
  * on iOS, where `hitSlop` doesn't apply, so the circle itself is the target.
  */
-const SIZE = 44
+const SIZE = 32 // 44
 const RADIUS = SIZE / 2
-const ICON = 24
+const ICON = 18 // 24
 
 export function CircleChromeButton({
   icon: Icon,
