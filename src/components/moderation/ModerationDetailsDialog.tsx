@@ -10,10 +10,12 @@ import {useModerationCauseDescription} from '#/lib/moderation/useModerationCause
 import {makeProfileLink} from '#/lib/routes/links'
 import {listUriToHref} from '#/lib/strings/url-helpers'
 import {useSession} from '#/state/session'
+import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useBreakpoints, useGutters, useTheme, web} from '#/alf'
 import {Admonition} from '#/components/Admonition'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
+import {Divider} from '#/components/Divider'
 import {InlineLinkText} from '#/components/Link'
 import {AppealForm} from '#/components/moderation/AppealForm'
 import {type AppModerationCause} from '#/components/Pills'
@@ -332,6 +334,13 @@ function ModerationLabelListInner({
   const {_} = useLingui()
 
   const labelCauses = causes.filter((c): c is LabelCause => c.type === 'label')
+  const singleSource =
+    labelCauses.length > 1 &&
+    labelCauses.every(c => c.label.src === labelCauses[0].label.src)
+
+  if (singleSource) {
+    return <SingleSourceLabelList causes={labelCauses} control={control} />
+  }
 
   return (
     <Dialog.ScrollableInner
@@ -432,6 +441,158 @@ function LabelCard({
           </View>
         )}
       </View>
+    </View>
+  )
+}
+
+function SingleSourceLabelList({
+  causes,
+  control,
+}: {
+  causes: LabelCause[]
+  control: Dialog.DialogOuterProps['control']
+}) {
+  const {_} = useLingui()
+  const {currentAccount} = useSession()
+  const [appealingLabel, setAppealingLabel] = useState<
+    LabelCause['label'] | undefined
+  >(undefined)
+
+  if (appealingLabel) {
+    return (
+      <Dialog.ScrollableInner
+        label={_(msg`Appeal label`)}
+        style={web({maxWidth: 460})}>
+        <AppealForm
+          label={appealingLabel}
+          control={control}
+          onPressBack={() => setAppealingLabel(undefined)}
+        />
+        <Dialog.Close />
+      </Dialog.ScrollableInner>
+    )
+  }
+
+  return (
+    <Dialog.ScrollableInner
+      label={_(msg`Labels applied to this content`)}
+      style={web({maxWidth: 460})}>
+      <View>
+        <SourceHeader cause={causes[0]} control={control} />
+        <View style={[a.pt_sm]}>
+          {causes.map((c, i) => (
+            <View key={`${c.label.val}:${c.label.uri}`}>
+              {i > 0 && <Divider />}
+              <GroupedLabelRow
+                cause={c}
+                onPressAppeal={
+                  canAppealLabel(c, currentAccount)
+                    ? () => setAppealingLabel(c.label)
+                    : undefined
+                }
+              />
+            </View>
+          ))}
+        </View>
+      </View>
+      {IS_NATIVE && <View style={{height: 40}} />}
+      <Dialog.Close />
+    </Dialog.ScrollableInner>
+  )
+}
+
+function canAppealLabel(
+  modcause: LabelCause,
+  currentAccount: {did: string} | undefined,
+) {
+  return (
+    !!currentAccount &&
+    modcause.label.src !== currentAccount.did &&
+    (modcause.label.uri === currentAccount.did ||
+      modcause.label.uri.startsWith(`at://${currentAccount.did}/`))
+  )
+}
+
+function SourceHeader({
+  cause,
+  control,
+}: {
+  cause: LabelCause
+  control: Dialog.DialogOuterProps['control']
+}) {
+  const t = useTheme()
+  const {_} = useLingui()
+  const desc = useModerationCauseDescription(cause)
+
+  if (cause.source.type === 'user') {
+    return (
+      <Text style={[t.atoms.text, a.text_xl, a.font_bold]}>
+        <Trans>Applied by the author</Trans>
+      </Text>
+    )
+  }
+
+  const name =
+    desc.sourceDisplayName || desc.source || _(msg`an unknown labeler`)
+
+  return (
+    <View style={[a.flex_row, a.align_center, a.gap_md, a.pr_3xl]}>
+      <UserAvatar avatar={desc.sourceAvi} type="labeler" size={40} />
+      <View style={[a.flex_1]}>
+        <Text
+          emoji
+          numberOfLines={1}
+          style={[t.atoms.text, a.text_lg, a.font_bold, a.leading_tight]}>
+          {name}
+        </Text>
+        {desc.sourceDisplayName && desc.source ? (
+          <InlineLinkText
+            label={desc.source}
+            to={makeProfileLink({did: cause.label.src, handle: ''})}
+            onPress={() => control.close()}
+            numberOfLines={1}
+            style={[a.text_sm]}>
+            {desc.source}
+          </InlineLinkText>
+        ) : null}
+      </View>
+    </View>
+  )
+}
+
+function GroupedLabelRow({
+  cause,
+  onPressAppeal,
+}: {
+  cause: LabelCause
+  onPressAppeal?: () => void
+}) {
+  const t = useTheme()
+  const {_} = useLingui()
+  const desc = useModerationCauseDescription(cause)
+
+  return (
+    <View style={[a.py_md, a.flex_row, a.align_center, a.gap_md]}>
+      <View style={[a.flex_1, a.gap_xs]}>
+        <Text style={[t.atoms.text, a.text_md, a.font_bold]}>{desc.name}</Text>
+        {desc.description ? (
+          <Text
+            style={[t.atoms.text_contrast_medium, a.text_sm, a.leading_snug]}>
+            {desc.description}
+          </Text>
+        ) : null}
+      </View>
+      {onPressAppeal && (
+        <Button
+          color="primary_subtle"
+          size="small"
+          label={_(msg`Appeal this label`)}
+          onPress={onPressAppeal}>
+          <ButtonText>
+            <Trans>Appeal</Trans>
+          </ButtonText>
+        </Button>
+      )}
     </View>
   )
 }

@@ -1,10 +1,14 @@
 import {useMemo} from 'react'
+import {Children, isValidElement} from 'react'
 import {View} from 'react-native'
 import {api} from '@bsky/sdk'
 import {type ModerationCause} from '@bsky/sdk/moderation'
 import {Trans, useLingui} from '@lingui/react/macro'
 
+import {useGlobalLabelStrings} from '#/lib/moderation/useGlobalLabelStrings'
+import {getDefinition, getLabelStrings} from '#/lib/moderation/useLabelInfo'
 import {useModerationCauseDescription} from '#/lib/moderation/useModerationCauseDescription'
+import {useLabelDefinitions} from '#/state/preferences'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, type ViewStyleProp} from '#/alf'
 import {Button} from '#/components/Button'
@@ -14,6 +18,7 @@ import {
   useModerationDetailsDialogControl,
 } from '#/components/moderation/ModerationDetailsDialog'
 import {Text} from '#/components/Typography'
+import {useDevMode} from '#/storage/hooks/dev-mode'
 
 export type AppModerationCause =
   | ModerationCause
@@ -34,6 +39,7 @@ export function Row({
   size = 'sm',
 }: {children: React.ReactNode | React.ReactNode[]} & CommonProps &
   ViewStyleProp) {
+  const [devModeEnabled] = useDevMode()
   const styles = useMemo(() => {
     switch (size) {
       case 'lg':
@@ -45,7 +51,7 @@ export function Row({
   }, [size])
   return (
     <View style={[a.flex_row, a.flex_wrap, a.gap_xs, styles, style]}>
-      {children}
+      {devModeEnabled ? groupLabels(children) : children}
     </View>
   )
 }
@@ -157,6 +163,7 @@ export function LabelBase({
     <Button
       disabled={disabled}
       label={label}
+      style={{maxWidth: '100%'}}
       onPress={e => {
         e.preventDefault()
         e.stopPropagation()
@@ -168,6 +175,7 @@ export function LabelBase({
             a.flex_row,
             a.align_center,
             a.rounded_full,
+            a.flex_shrink,
             outer,
             (hovered || pressed) && t.atoms.bg_contrast_50,
           ]}>
@@ -237,5 +245,104 @@ export function MutedOnlyReposts(props: CommonProps) {
       disabled={true}
       onPress={() => {}}
     />
+  )
+}
+
+type LabelCause = Extract<ModerationCause, {type: 'label'}>
+
+function asLabelElement(node: React.ReactNode) {
+  if (!isValidElement<LabelProps>(node) || node.type !== Label) return
+  const {cause} = node.props
+  return cause.type === 'label' ? {props: node.props, cause} : undefined
+}
+
+function groupLabels(children: React.ReactNode) {
+  const nodes = Children.toArray(children)
+
+  const groups = new Map<string, LabelCause[]>()
+  for (const node of nodes) {
+    const el = asLabelElement(node)
+    if (!el) continue
+    const list = groups.get(el.cause.label.src)
+    if (list) list.push(el.cause)
+    else groups.set(el.cause.label.src, [el.cause])
+  }
+
+  const emitted = new Set<string>()
+  return nodes.map(node => {
+    const el = asLabelElement(node)
+    const group = el && groups.get(el.cause.label.src)
+    if (!el || !group || group.length < 2) return node
+    const src = el.cause.label.src
+    if (emitted.has(src)) return null
+    emitted.add(src)
+    return (
+      <GroupedLabel
+        key={src}
+        causes={group}
+        size={el.props.size}
+        noBg={el.props.noBg}
+        disableDetailsDialog={el.props.disableDetailsDialog}
+      />
+    )
+  })
+}
+
+function GroupedLabel({
+  causes,
+  size = 'sm',
+  disableDetailsDialog,
+  noBg,
+}: {causes: LabelCause[]} & Omit<LabelProps, 'cause'>) {
+  const t = useTheme()
+  const {i18n} = useLingui()
+  const control = useModerationDetailsDialogControl()
+  const {labelDefs} = useLabelDefinitions()
+  const globalLabelStrings = useGlobalLabelStrings()
+  const first = useModerationCauseDescription(causes[0])
+
+  const joined = useMemo(
+    () =>
+      causes
+        .map(
+          cause =>
+            getLabelStrings(
+              i18n.locale,
+              globalLabelStrings,
+              cause.labelDef || getDefinition(labelDefs, cause.label),
+            ).name,
+        )
+        .join(', '),
+    [causes, labelDefs, globalLabelStrings, i18n.locale],
+  )
+
+  const isLabeler = Boolean(first.sourceType && first.sourceDid)
+  const isBlueskyLabel =
+    first.sourceType === 'labeler' && first.sourceDid === api.moderation.did
+  const avi = size === 'lg' ? 16 : 12
+  const sourceName = first.sourceDisplayName || first.source || ''
+
+  return (
+    <>
+      <LabelBase
+        label={`${joined} (${sourceName})`}
+        cta={joined}
+        size={size}
+        noBg={noBg}
+        disabled={disableDetailsDialog}
+        onPress={() => control.open()}
+        icon={
+          isBlueskyLabel || !isLabeler ? (
+            <first.icon width={avi} fill={t.atoms.text_contrast_medium.color} />
+          ) : (
+            <UserAvatar avatar={first.sourceAvi} type="user" size={avi} />
+          )
+        }
+      />
+
+      {!disableDetailsDialog && (
+        <ModerationDetailsDialog control={control} modcauses={causes} />
+      )}
+    </>
   )
 }
