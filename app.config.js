@@ -25,6 +25,8 @@ module.exports = function (_config) {
   const IS_DEV = !IS_TESTFLIGHT && !IS_PRODUCTION
 
   const ASSOCIATED_DOMAINS = [
+    'applinks:nyxosky.app',
+    'applinks:nyxosky.pages.dev',
     'applinks:bsky.app',
     'applinks:staging.bsky.app',
     'appclips:bsky.app',
@@ -220,10 +222,9 @@ module.exports = function (_config) {
             action: 'VIEW',
             autoVerify: true,
             data: [
-              {
-                scheme: 'https',
-                host: 'bsky.app',
-              },
+              {scheme: 'https', host: 'bsky.app'},
+              {scheme: 'https', host: 'nyxosky.app'},
+              {scheme: 'https', host: 'nyxosky.pages.dev'},
               ...(IS_DEV
                 ? [
                     {
