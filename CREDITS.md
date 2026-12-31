@@ -31,3 +31,5 @@ Icons in [`assets/icons/lucide`](./assets/icons/lucide/LICENSE): [Lucide](https:
   - Edited post indicator ([source](https://github.com/eurosky-social/eurosky-social-app/pull/18))
 - [atproto-pronouns](https://github.com/skydeval/atproto-pronouns/)
   - Some pronoun placements
+- [Parfait Social](https://parfait.social)
+  - Grouping labels from a single source concept
